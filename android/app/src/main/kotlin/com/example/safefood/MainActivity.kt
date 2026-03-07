@@ -1,4 +1,4 @@
-package com.example.safefood_home
+package com.example.safefood
 
 import io.flutter.embedding.android.FlutterActivity
 

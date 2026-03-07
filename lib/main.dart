@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:safefood_home/l10n/app_localizations.dart';
+import 'package:safefood/l10n/app_localizations.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/scanner_screen.dart';
 
