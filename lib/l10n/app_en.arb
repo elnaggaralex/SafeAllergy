@@ -1,0 +1,61 @@
+{
+    "appTitle": "SafeFood",
+    "helloName": "Hello, {name}!",
+    "@helloName": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "profileSafePercentage": "Your profile is {percentage}% safe",
+    "@profileSafePercentage": {
+        "placeholders": {
+            "percentage": {
+                "type": "String"
+            }
+        }
+    },
+    "scanNow": "Scan Now",
+    "scanNowDesc": "Instantly check if a product is safe for your allergies.",
+    "openScanner": "Open Scanner",
+    "allergyProfile": "YOUR ALLERGY PROFILE",
+    "edit": "Edit",
+    "peanuts": "Peanuts",
+    "dairy": "Dairy",
+    "eggs": "Eggs",
+    "add": "Add",
+    "recommendedForYou": "Recommended for You",
+    "seeAll": "See All",
+    "latestTips": "Latest Tips",
+    "home": "Home",
+    "discover": "Discover",
+    "saved": "Saved",
+    "profile": "Profile",
+    "skip": "Skip",
+    "next": "Next",
+    "getStarted": "Get Started",
+    "eatWithConfidence": "Eat with Confidence",
+    "eatWithConfidenceDesc": "Navigate menus, scan labels, and discover safe dining options tailored specifically to your unique allergy profile.",
+    "scanAndVerify": "Scan & Verify",
+    "scanAndVerifyDesc": "Instantly check any product barcode to see if it's safe for your specific allergy profile.",
+    "findSafePlaces": "Find Safe Places",
+    "findSafePlacesDesc": "Discover restaurants and stores nearby that cater specifically to your allergy needs with verified menus.",
+    "scanProduct": "Scan Product",
+    "positionBarcode": "Position barcode within the frame",
+    "goodLighting": "Good lighting",
+    "stayCentered": "Stay centered",
+    "safeForYou": "SAFE FOR YOU",
+    "peanutFree": "PEANUT-FREE",
+    "organicAlmondMilk": "Organic Almond Milk",
+    "pureNatureFoods": "PureNature Foods • 1L",
+    "calories": "Calories",
+    "sugar": "Sugar",
+    "fats": "Fats",
+    "viewFullIngredientList": "View Full Ingredient List",
+    "history": "History",
+    "cameraPermission": "Camera Permission",
+    "cameraPermissionRequired": "Camera permission is required to scan product barcodes for allergens. Please enable it in your device settings.",
+    "settings": "Settings",
+    "cancel": "Cancel"
+}

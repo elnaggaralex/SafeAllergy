@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeFood - Product Scanner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scanner-frame {
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+        }
+        .scanner-corner {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 4px solid #13ec5b;
+        }
+        .top-left { top: -4px; left: -4px; border-right: 0; border-bottom: 0; border-top-left-radius: 8px; }
+        .top-right { top: -4px; right: -4px; border-left: 0; border-bottom: 0; border-top-right-radius: 8px; }
+        .bottom-left { bottom: -4px; left: -4px; border-right: 0; border-top: 0; border-bottom-left-radius: 8px; }
+        .bottom-right { bottom: -4px; right: -4px; border-left: 0; border-top: 0; border-bottom-right-radius: 8px; }
+        
+        .scan-line {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #13ec5b, transparent);
+            box-shadow: 0 0 15px #13ec5b;
+            width: 100%;
+            position: absolute;
+            top: 50%;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111813] dark:text-white">
+<!-- Main Container -->
+<div class="relative flex h-screen w-full flex-col overflow-hidden">
+<!-- Background Mock Viewfinder (Gradient to simulate camera) -->
+<div class="absolute inset-0 bg-neutral-900 z-0">
+<div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/60"></div>
+<img class="w-full h-full object-cover opacity-50" data-alt="Grocery store shelves with various food products" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYn92LPdgWMwq3WPE6QJBhllHjipBdDffLiCWEbYT6-i-F2y0sHoBlxNx1UNsQKVAJ7TS9J-fhLNI3fKoMCW__zQ-NjODE9YpmTiR30q66lLTrDJAbQEHbw_pXStGeAVmky6J23KXGRxdVCXT78jfPalI1vW8zXCNpl6cCxJrjlexPP7PtjEkyjX6gQSlE2z6E_CGu7AA73yaQgv4l4E4WU8UYK5Vf-2h4ASEXoHCR0-rRgbuao2Fu1vdZiS_Sx1aptmCLuo2wX_o"/>
+</div>
+<!-- Top App Bar -->
+<div class="relative z-10 flex items-center p-4 justify-between bg-black/20 backdrop-blur-md">
+<div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-white">
+<span class="material-symbols-outlined">close</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">Scan Product</h2>
+<div class="flex w-10 items-center justify-end">
+<button class="flex size-10 items-center justify-center rounded-full bg-white/10 text-white">
+<span class="material-symbols-outlined">flashlight_on</span>
+</button>
+</div>
+</div>
+<!-- Center Scanning UI -->
+<div class="relative flex-1 flex flex-col items-center justify-center z-10 px-6">
+<h4 class="text-white text-sm font-bold leading-normal tracking-[0.015em] mb-8 bg-black/40 px-4 py-1.5 rounded-full backdrop-blur-sm">
+                Position barcode within the frame
+            </h4>
+<div class="scanner-frame w-72 h-48 rounded-lg">
+<div class="scanner-corner top-left"></div>
+<div class="scanner-corner top-right"></div>
+<div class="scanner-corner bottom-left"></div>
+<div class="scanner-corner bottom-right"></div>
+<div class="scan-line"></div>
+</div>
+<!-- Quick Tips Grid -->
+<div class="grid grid-cols-2 gap-3 w-full max-w-sm mt-12">
+<div class="flex flex-1 gap-3 rounded-xl border border-white/20 bg-black/40 backdrop-blur-sm p-3 items-center">
+<div class="text-primary">
+<span class="material-symbols-outlined text-[20px]">light_mode</span>
+</div>
+<h2 class="text-white text-xs font-bold leading-tight">Good lighting</h2>
+</div>
+<div class="flex flex-1 gap-3 rounded-xl border border-white/20 bg-black/40 backdrop-blur-sm p-3 items-center">
+<div class="text-primary">
+<span class="material-symbols-outlined text-[20px]">center_focus_strong</span>
+</div>
+<h2 class="text-white text-xs font-bold leading-tight">Stay centered</h2>
+</div>
+</div>
+</div>
+<!-- Detection Slide-up Panel (Bottom Sheet) -->
+<div class="relative z-20 flex flex-col items-stretch bg-background-light dark:bg-background-dark rounded-t-3xl shadow-[0_-8px_30px_rgb(0,0,0,0.12)]">
+<!-- Handle -->
+<button class="flex h-6 w-full items-center justify-center">
+<div class="h-1.5 w-12 rounded-full bg-[#dbe6df] dark:bg-neutral-700"></div>
+</button>
+<!-- Detection Result Content -->
+<div class="p-5 pt-2">
+<div class="flex items-center gap-4 mb-6 p-4 rounded-2xl bg-primary/10 border border-primary/20">
+<div class="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary text-black">
+<span class="material-symbols-outlined text-[32px] font-bold">check_circle</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold uppercase tracking-wider text-primary-700 dark:text-primary">Safe for You</span>
+<span class="text-[10px] px-1.5 py-0.5 rounded bg-primary/20 text-primary-800 dark:text-primary font-bold">PEANUT-FREE</span>
+</div>
+<h3 class="text-xl font-bold leading-tight">Organic Almond Milk</h3>
+<p class="text-sm text-neutral-500 dark:text-neutral-400">PureNature Foods • 1L</p>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-3 mb-6">
+<div class="flex flex-col items-center justify-center p-3 bg-white dark:bg-neutral-800 rounded-xl border border-neutral-100 dark:border-neutral-700">
+<span class="text-xs text-neutral-500 mb-1">Calories</span>
+<span class="font-bold">45 kcal</span>
+</div>
+<div class="flex flex-col items-center justify-center p-3 bg-white dark:bg-neutral-800 rounded-xl border border-neutral-100 dark:border-neutral-700">
+<span class="text-xs text-neutral-500 mb-1">Sugar</span>
+<span class="font-bold">0g</span>
+</div>
+<div class="flex flex-col items-center justify-center p-3 bg-white dark:bg-neutral-800 rounded-xl border border-neutral-100 dark:border-neutral-700">
+<span class="text-xs text-neutral-500 mb-1">Fats</span>
+<span class="font-bold">3.5g</span>
+</div>
+</div>
+<button class="w-full bg-primary text-black font-bold py-4 rounded-xl shadow-lg shadow-primary/20 active:scale-[0.98] transition-transform">
+                    View Full Ingredient List
+                </button>
+</div>
+<!-- Bottom Camera Controls (Overlaying Navbar-ish area) -->
+<div class="flex items-center justify-center gap-8 p-4 border-t border-neutral-100 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-xl">
+<button class="flex flex-col items-center gap-1 text-neutral-400">
+<span class="material-symbols-outlined">history</span>
+<span class="text-[10px] font-medium">History</span>
+</button>
+<button class="flex shrink-0 items-center justify-center rounded-full size-16 bg-primary text-black shadow-xl shadow-primary/30 -mt-8 border-4 border-white dark:border-neutral-900">
+<span class="material-symbols-outlined text-[32px]">barcode_scanner</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-neutral-400">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</button>
+</div>
+<!-- Safe Area Spacer -->
+<div class="h-8 bg-white dark:bg-neutral-900"></div>
+</div>
+</div>
+</body></html>
