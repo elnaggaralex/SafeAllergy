@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:safefood/l10n/app_localizations.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:safefood/screens/product_details_screen.dart';
+import 'package:safefood/services/food_service.dart';
+import 'package:openfoodfacts/openfoodfacts.dart';
 
 class ScannerScreen extends StatefulWidget {
   const ScannerScreen({super.key});
@@ -16,6 +19,10 @@ class _ScannerScreenState extends State<ScannerScreen>
   late Animation<double> _animation;
   final MobileScannerController _scannerController = MobileScannerController();
   bool _isPermissionGranted = false;
+  Product? _detectedProduct;
+  bool _isLoading = false;
+  String? _errorMessage;
+  bool _isPanelVisible = false;
 
   final Color _primaryColor = const Color(0xFF13EC5B);
 
@@ -100,8 +107,11 @@ class _ScannerScreenState extends State<ScannerScreen>
                     onDetect: (capture) {
                       final List<Barcode> barcodes = capture.barcodes;
                       for (final barcode in barcodes) {
-                        debugPrint('Barcode found! ${barcode.rawValue}');
-                        // Handle barcode detection here (e.g., look up product)
+                        final rawValue = barcode.rawValue;
+                        if (rawValue != null && rawValue.isNotEmpty) {
+                          debugPrint('Barcode found! $rawValue');
+                          _fetchProductData(rawValue);
+                        }
                       }
                     },
                   )
@@ -297,7 +307,8 @@ class _ScannerScreenState extends State<ScannerScreen>
                 ),
 
                 // Detection Slide-up Panel
-                _buildDetectionPanel(context),
+                if (_isPanelVisible || _isLoading || _errorMessage != null)
+                  _buildDetectionPanel(context),
               ],
             ),
           ),
@@ -380,233 +391,335 @@ class _ScannerScreenState extends State<ScannerScreen>
     );
   }
 
+  Future<void> _fetchProductData(String barcode) async {
+    if (_isLoading) return;
+
+    setState(() {
+      _isLoading = true;
+      _errorMessage = null;
+      _detectedProduct = null;
+      _isPanelVisible = true;
+    });
+
+    try {
+      debugPrint('Initiating fetch for barcode: $barcode');
+      final product = await FoodService.getProduct(barcode);
+      if (!mounted) return;
+
+      setState(() {
+        _isLoading = false;
+        if (product != null) {
+          debugPrint('Product successfully fetched: ${product.productName}');
+          _detectedProduct = product;
+        } else {
+          debugPrint('Product fetch returned null for barcode: $barcode');
+          _errorMessage = 'Product not found';
+        }
+      });
+    } catch (e) {
+      if (!mounted) return;
+      debugPrint('Exception during fetch: $e');
+      setState(() {
+        _isLoading = false;
+        _errorMessage = 'Error fetching product';
+      });
+    }
+  }
+
   Widget _buildDetectionPanel(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     var isDark = Theme.of(context).brightness == Brightness.dark;
-    return Container(
-      decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF102216) : const Color(0xFFF6F8F6),
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.12),
-            offset: const Offset(0, -8),
-            blurRadius: 30,
-          ),
-        ],
-      ),
-      child: Column(
-        children: [
-          // Handle
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12.0),
-            child: Container(
-              width: 48,
-              height: 6,
-              decoration: BoxDecoration(
-                color: isDark ? Colors.grey[700] : const Color(0xFFDBE6DF),
-                borderRadius: BorderRadius.circular(3),
+    return GestureDetector(
+      onVerticalDragEnd: (details) {
+        if (details.primaryVelocity! > 500) {
+          // Swiped down
+          setState(() {
+            _isPanelVisible = false;
+            _errorMessage = null;
+          });
+        }
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: isDark ? const Color(0xFF102216) : const Color(0xFFF6F8F6),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.12),
+              offset: const Offset(0, -8),
+              blurRadius: 30,
+            ),
+          ],
+        ),
+        child: Column(
+          children: [
+            // Handle
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8.0),
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 8.0),
+                      child: IconButton(
+                        icon: const Icon(Icons.close),
+                        onPressed: () {
+                          setState(() {
+                            _isPanelVisible = false;
+                            _errorMessage = null;
+                          });
+                        },
+                      ),
+                    ),
+                  ),
+                  Container(
+                    width: 48,
+                    height: 6,
+                    decoration: BoxDecoration(
+                      color: isDark
+                          ? Colors.grey[700]
+                          : const Color(0xFFDBE6DF),
+                      borderRadius: BorderRadius.circular(3),
+                    ),
+                  ),
+                ],
               ),
             ),
-          ),
-
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 20.0,
-              vertical: 8.0,
-            ),
-            child: Column(
-              children: [
-                // Detection Result
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: _primaryColor.withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: _primaryColor.withOpacity(0.2)),
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 56,
-                        height: 56,
-                        decoration: BoxDecoration(
-                          color: _primaryColor,
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(
-                          Icons.check_circle,
-                          size: 32,
-                          color: Colors.black,
-                        ),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 20.0,
+                vertical: 8.0,
+              ),
+              child: Column(
+                children: [
+                  if (_isLoading)
+                    const Center(child: CircularProgressIndicator())
+                  else if (_errorMessage != null)
+                    Center(
+                      child: Text(
+                        _errorMessage!,
+                        style: const TextStyle(color: Colors.red),
                       ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                    )
+                  else if (_detectedProduct != null)
+                    // Detection Result
+                    InkWell(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => ProductDetailsScreen(
+                              product: _detectedProduct!,
+                            ),
+                          ),
+                        );
+                      },
+                      borderRadius: BorderRadius.circular(16),
+                      child: Container(
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: _primaryColor.withOpacity(0.1),
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: _primaryColor.withOpacity(0.2),
+                          ),
+                        ),
+                        child: Row(
                           children: [
-                            Row(
-                              children: [
-                                Text(
-                                  l10n.safeForYou,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.bold,
-                                    color: isDark
-                                        ? _primaryColor
-                                        : Colors.green[800],
-                                    letterSpacing: 1,
+                            Container(
+                              width: 56,
+                              height: 56,
+                              decoration: BoxDecoration(
+                                color: _primaryColor,
+                                shape: BoxShape.circle,
+                              ),
+                              child: _detectedProduct?.imageFrontUrl != null
+                                  ? ClipRRect(
+                                      borderRadius: BorderRadius.circular(28),
+                                      child: Image.network(
+                                        _detectedProduct!.imageFrontUrl!,
+                                        fit: BoxFit.cover,
+                                      ),
+                                    )
+                                  : const Icon(
+                                      Icons.check_circle,
+                                      size: 32,
+                                      color: Colors.black,
+                                    ),
+                            ),
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Text(
+                                        l10n.safeForYou,
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.bold,
+                                          color: isDark
+                                              ? _primaryColor
+                                              : Colors.green[800],
+                                          letterSpacing: 1,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                ),
-                                const SizedBox(width: 8),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 6,
-                                    vertical: 2,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: _primaryColor.withOpacity(0.2),
-                                    borderRadius: BorderRadius.circular(4),
-                                  ),
-                                  child: Text(
-                                    l10n.peanutFree,
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    _detectedProduct?.productName ??
+                                        'Unknown Product',
                                     style: TextStyle(
-                                      fontSize: 10,
+                                      fontSize: 20,
                                       fontWeight: FontWeight.bold,
                                       color: isDark
-                                          ? _primaryColor
-                                          : Colors.green[800],
+                                          ? Colors.white
+                                          : Colors.black87,
                                     ),
                                   ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              l10n.organicAlmondMilk,
-                              style: TextStyle(
-                                fontSize: 20,
-                                fontWeight: FontWeight.bold,
-                                color: isDark ? Colors.white : Colors.black87,
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              l10n.pureNatureFoods,
-                              style: TextStyle(
-                                fontSize: 14,
-                                color: isDark
-                                    ? Colors.grey[400]
-                                    : Colors.grey[500],
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    _detectedProduct?.brands ?? 'Unknown Brand',
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      color: isDark
+                                          ? Colors.grey[400]
+                                          : Colors.grey[500],
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ],
                         ),
                       ),
-                    ],
-                  ),
-                ),
+                    ),
 
-                const SizedBox(height: 24),
+                  const SizedBox(height: 24),
 
-                // Nutrition Grid
-                Row(
-                  children: [
-                    Expanded(
-                      child: _buildNutritionBox(
-                        l10n.calories,
-                        '45 kcal',
-                        isDark,
-                      ),
+                  if (_detectedProduct != null) ...[
+                    // Nutrition Grid
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _buildNutritionBox(
+                            l10n.calories,
+                            '${_detectedProduct?.nutriments?.getValue(Nutrient.energyKCal, PerSize.oneHundredGrams)?.toInt() ?? 'N/A'} kcal',
+                            isDark,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: _buildNutritionBox(
+                            l10n.sugar,
+                            '${_detectedProduct?.nutriments?.getValue(Nutrient.sugars, PerSize.oneHundredGrams)?.toStringAsFixed(1) ?? 'N/A'}g',
+                            isDark,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: _buildNutritionBox(
+                            l10n.fats,
+                            '${_detectedProduct?.nutriments?.getValue(Nutrient.fat, PerSize.oneHundredGrams)?.toStringAsFixed(1) ?? 'N/A'}g',
+                            isDark,
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: _buildNutritionBox(l10n.sugar, '0g', isDark),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: _buildNutritionBox(l10n.fats, '3.5g', isDark),
-                    ),
+                    const SizedBox(height: 24),
                   ],
-                ),
 
-                const SizedBox(height: 24),
-
-                // View Full list Button
-                SizedBox(
-                  width: double.infinity,
-                  height: 56,
-                  child: ElevatedButton(
-                    onPressed: () {},
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: _primaryColor,
-                      foregroundColor: Colors.black,
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                  // View Full list Button
+                  SizedBox(
+                    width: double.infinity,
+                    height: 56,
+                    child: ElevatedButton(
+                      onPressed: _detectedProduct == null
+                          ? null
+                          : () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => ProductDetailsScreen(
+                                    product: _detectedProduct!,
+                                  ),
+                                ),
+                              );
+                            },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: _primaryColor,
+                        foregroundColor: Colors.black,
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
                       ),
-                    ),
-                    child: Text(
-                      l10n.viewFullIngredientList,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
+                      child: Text(
+                        l10n.viewFullIngredientList,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 24),
-              ],
-            ),
-          ),
-
-          // Bottom Camera Controls Overlay
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-            decoration: BoxDecoration(
-              color: isDark
-                  ? Colors.black.withOpacity(0.8)
-                  : Colors.white.withOpacity(0.8),
-              border: Border(
-                top: BorderSide(
-                  color: isDark ? Colors.grey[800]! : Colors.grey[200]!,
-                ),
+                  const SizedBox(height: 24),
+                ],
               ),
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                _buildBottomControl(Icons.history, l10n.history, isDark),
-                Container(
-                  width: 64,
-                  height: 64,
-                  transform: Matrix4.translationValues(0, -24, 0),
-                  decoration: BoxDecoration(
-                    color: _primaryColor,
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: isDark ? Colors.black : Colors.white,
-                      width: 4,
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: _primaryColor.withOpacity(0.3),
-                        blurRadius: 15,
-                        offset: const Offset(0, 5),
-                      ),
-                    ],
-                  ),
-                  child: const Icon(
-                    Icons.document_scanner,
-                    size: 32,
-                    color: Colors.black,
+
+            // Bottom Camera Controls Overlay
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+              decoration: BoxDecoration(
+                color: isDark
+                    ? Colors.black.withOpacity(0.8)
+                    : Colors.white.withOpacity(0.8),
+                border: Border(
+                  top: BorderSide(
+                    color: isDark ? Colors.grey[800]! : Colors.grey[200]!,
                   ),
                 ),
-                _buildBottomControl(Icons.person, l10n.profile, isDark),
-              ],
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _buildBottomControl(Icons.history, l10n.history, isDark),
+                  Container(
+                    width: 64,
+                    height: 64,
+                    transform: Matrix4.translationValues(0, -24, 0),
+                    decoration: BoxDecoration(
+                      color: _primaryColor,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: isDark ? Colors.black : Colors.white,
+                        width: 4,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: _primaryColor.withOpacity(0.3),
+                          blurRadius: 15,
+                          offset: const Offset(0, 5),
+                        ),
+                      ],
+                    ),
+                    child: const Icon(
+                      Icons.document_scanner,
+                      size: 32,
+                      color: Colors.black,
+                    ),
+                  ),
+                  _buildBottomControl(Icons.person, l10n.profile, isDark),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
