@@ -3,6 +3,7 @@ import 'package:safefood/l10n/app_localizations.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/scanner_screen.dart';
+import 'screens/profile_screen.dart';
 
 void main() {
   OpenFoodAPIConfiguration.userAgent = UserAgent(name: 'SafeFood');
@@ -597,17 +598,28 @@ class HomeScreen extends StatelessWidget {
             _buildNavItem(Icons.explore, l10n.discover, false),
             const SizedBox(width: 40), // Spacing for floating action button
             _buildNavItem(Icons.bookmark, l10n.saved, false),
-            _buildNavItem(Icons.person, l10n.profile, false),
+            _buildNavItem(
+              Icons.person,
+              l10n.profile,
+              false,
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => const ProfileScreen(),
+                  ),
+                );
+              },
+            ),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildNavItem(IconData icon, String label, bool isSelected) {
+  Widget _buildNavItem(IconData icon, String label, bool isSelected, {VoidCallback? onTap}) {
     final color = isSelected ? const Color(0xFF10C44B) : Colors.grey[400];
     return InkWell(
-      onTap: () {},
+      onTap: onTap ?? () {},
       child: Column(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,

@@ -98,6 +98,8 @@ class _ScannerScreenState extends State<ScannerScreen>
 
     return Scaffold(
       backgroundColor: Colors.black,
+      extendBody: true,
+      bottomNavigationBar: _buildBottomCameraControls(),
       body: Stack(
         children: [
           // Background VIEW - Live Camera or Mock
@@ -673,75 +675,79 @@ class _ScannerScreenState extends State<ScannerScreen>
               ),
             ),
 
-            // Bottom Camera Controls Overlay
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-              decoration: BoxDecoration(
-                color: isDark
-                    ? Colors.black.withOpacity(0.8)
-                    : Colors.white.withOpacity(0.8),
-                border: Border(
-                  top: BorderSide(
-                    color: isDark ? Colors.grey[800]! : Colors.grey[200]!,
-                  ),
-                ),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  _buildBottomControl(
-                    Icon(Icons.history, color: Colors.grey[400]),
-                    l10n.history,
-                    isDark,
-                  ),
-                  Container(
-                    width: 64,
-                    height: 64,
-                    transform: Matrix4.translationValues(0, -24, 0),
-                    decoration: BoxDecoration(
-                      color: _primaryColor,
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: isDark ? Colors.black : Colors.white,
-                        width: 4,
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: _primaryColor.withOpacity(0.3),
-                          blurRadius: 15,
-                          offset: const Offset(0, 5),
-                        ),
-                      ],
-                    ),
-                    child: const Icon(
-                      Icons.document_scanner,
-                      size: 32,
-                      color: Colors.black,
-                    ),
-                  ),
-                  _buildBottomControl(
-                    const CircleAvatar(
-                      radius: 12,
-                      backgroundImage: NetworkImage(
-                        'https://i.pravatar.cc/150?img=11',
-                      ),
-                    ),
-                    l10n.profile,
-                    isDark,
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ProfileScreen(),
-                        ),
-                      );
-                    },
-                  ),
-                ],
-              ),
-            ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildBottomCameraControls() {
+    final l10n = AppLocalizations.of(context)!;
+    var isDark = Theme.of(context).brightness == Brightness.dark;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+      decoration: BoxDecoration(
+        color: isDark
+            ? Colors.black.withOpacity(0.8)
+            : Colors.white.withOpacity(0.8),
+        border: Border(
+          top: BorderSide(
+            color: isDark ? Colors.grey[800]! : Colors.grey[200]!,
+          ),
+        ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          _buildBottomControl(
+            Icon(Icons.history, color: Colors.grey[400]),
+            l10n.history,
+            isDark,
+          ),
+          Container(
+            width: 64,
+            height: 64,
+            transform: Matrix4.translationValues(0, -24, 0),
+            decoration: BoxDecoration(
+              color: _primaryColor,
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: isDark ? Colors.black : Colors.white,
+                width: 4,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: _primaryColor.withOpacity(0.3),
+                  blurRadius: 15,
+                  offset: const Offset(0, 5),
+                ),
+              ],
+            ),
+            child: const Icon(
+              Icons.document_scanner,
+              size: 32,
+              color: Colors.black,
+            ),
+          ),
+          _buildBottomControl(
+            const CircleAvatar(
+              radius: 12,
+              backgroundImage: NetworkImage(
+                'https://i.pravatar.cc/150?img=11',
+              ),
+            ),
+            l10n.profile,
+            isDark,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const ProfileScreen(),
+                ),
+              );
+            },
+          ),
+        ],
       ),
     );
   }
