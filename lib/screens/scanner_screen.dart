@@ -3,6 +3,7 @@ import 'package:safefood/l10n/app_localizations.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:safefood/screens/product_details_screen.dart';
+import 'package:safefood/screens/profile_screen.dart';
 import 'package:safefood/services/food_service.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 
@@ -688,7 +689,11 @@ class _ScannerScreenState extends State<ScannerScreen>
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  _buildBottomControl(Icons.history, l10n.history, isDark),
+                  _buildBottomControl(
+                    Icon(Icons.history, color: Colors.grey[400]),
+                    l10n.history,
+                    isDark,
+                  ),
                   Container(
                     width: 64,
                     height: 64,
@@ -714,7 +719,24 @@ class _ScannerScreenState extends State<ScannerScreen>
                       color: Colors.black,
                     ),
                   ),
-                  _buildBottomControl(Icons.person, l10n.profile, isDark),
+                  _buildBottomControl(
+                    const CircleAvatar(
+                      radius: 12,
+                      backgroundImage: NetworkImage(
+                        'https://i.pravatar.cc/150?img=11',
+                      ),
+                    ),
+                    l10n.profile,
+                    isDark,
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const ProfileScreen(),
+                        ),
+                      );
+                    },
+                  ),
                 ],
               ),
             ),
@@ -751,21 +773,29 @@ class _ScannerScreenState extends State<ScannerScreen>
     );
   }
 
-  Widget _buildBottomControl(IconData icon, String label, bool isDark) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, color: Colors.grey[400]),
-        const SizedBox(height: 4),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 10,
-            fontWeight: FontWeight.w500,
-            color: Colors.grey[400],
+  Widget _buildBottomControl(
+    Widget iconWidget,
+    String label,
+    bool isDark, {
+    VoidCallback? onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          iconWidget,
+          const SizedBox(height: 4),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 10,
+              fontWeight: FontWeight.w500,
+              color: Colors.grey[400],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

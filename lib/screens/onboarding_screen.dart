@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:safefood/l10n/app_localizations.dart';
-import '../main.dart';
+import 'allergy_selection_screen.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -218,14 +218,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       );
     } else {
       Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (context) => const HomeScreen()),
+        MaterialPageRoute(builder: (context) => const AllergySelectionScreen()),
       );
     }
   }
 
   void _onSkip() {
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (context) => const HomeScreen()),
+      MaterialPageRoute(builder: (context) => const AllergySelectionScreen()),
     );
   }
 
