@@ -178,4 +178,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get viewMap => 'View Map';
+
+  @override
+  String get createAccount => 'Create your account';
+
+  @override
+  String get joinCommunity =>
+      'Join our community to ensure your food is always safe.';
+
+  @override
+  String get emailAddress => 'Email Address';
+
+  @override
+  String get emailPlaceholder => 'name@example.com';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get signUp => 'Sign Up';
+
+  @override
+  String get orText => 'OR';
+
+  @override
+  String get google => 'Google';
+
+  @override
+  String get apple => 'Apple';
+
+  @override
+  String get alreadyHaveAccount => 'Already have an account?';
+
+  @override
+  String get logInText => 'Log In';
+
+  @override
+  String get securePrivate => 'Secure & Private';
+
+  @override
+  String get securePrivateDesc =>
+      'Your food data is encrypted and never shared without permission.';
+
+  @override
+  String get termsPrivacyText =>
+      'BY SIGNING UP, YOU AGREE TO OUR TERMS OF SERVICE & PRIVACY POLICY';
 }

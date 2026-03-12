@@ -66,5 +66,19 @@
     "nearbySafeChoices": "Nearby Safe Choices",
     "safeFoodVerified": "SAFE FOOD VERIFIED",
     "viewDetails": "View Details",
-    "viewMap": "View Map"
+    "viewMap": "View Map",
+    "createAccount": "Create your account",
+    "joinCommunity": "Join our community to ensure your food is always safe.",
+    "emailAddress": "Email Address",
+    "emailPlaceholder": "name@example.com",
+    "password": "Password",
+    "signUp": "Sign Up",
+    "orText": "OR",
+    "google": "Google",
+    "apple": "Apple",
+    "alreadyHaveAccount": "Already have an account?",
+    "logInText": "Log In",
+    "securePrivate": "Secure & Private",
+    "securePrivateDesc": "Your food data is encrypted and never shared without permission.",
+    "termsPrivacyText": "BY SIGNING UP, YOU AGREE TO OUR TERMS OF SERVICE & PRIVACY POLICY"
 }

@@ -421,6 +421,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View Map'**
   String get viewMap;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get createAccount;
+
+  /// No description provided for @joinCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Join our community to ensure your food is always safe.'**
+  String get joinCommunity;
+
+  /// No description provided for @emailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Address'**
+  String get emailAddress;
+
+  /// No description provided for @emailPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'name@example.com'**
+  String get emailPlaceholder;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @signUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Up'**
+  String get signUp;
+
+  /// No description provided for @orText.
+  ///
+  /// In en, this message translates to:
+  /// **'OR'**
+  String get orText;
+
+  /// No description provided for @google.
+  ///
+  /// In en, this message translates to:
+  /// **'Google'**
+  String get google;
+
+  /// No description provided for @apple.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple'**
+  String get apple;
+
+  /// No description provided for @alreadyHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get alreadyHaveAccount;
+
+  /// No description provided for @logInText.
+  ///
+  /// In en, this message translates to:
+  /// **'Log In'**
+  String get logInText;
+
+  /// No description provided for @securePrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure & Private'**
+  String get securePrivate;
+
+  /// No description provided for @securePrivateDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your food data is encrypted and never shared without permission.'**
+  String get securePrivateDesc;
+
+  /// No description provided for @termsPrivacyText.
+  ///
+  /// In en, this message translates to:
+  /// **'BY SIGNING UP, YOU AGREE TO OUR TERMS OF SERVICE & PRIVACY POLICY'**
+  String get termsPrivacyText;
 }
 
 class _AppLocalizationsDelegate

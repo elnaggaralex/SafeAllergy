@@ -178,4 +178,48 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get viewMap => 'عرض الخريطة';
+
+  @override
+  String get createAccount => 'أنشئ حسابك';
+
+  @override
+  String get joinCommunity => 'انضم إلى مجتمعنا لضمان سلامة طعامك دائمًا.';
+
+  @override
+  String get emailAddress => 'البريد الإلكتروني';
+
+  @override
+  String get emailPlaceholder => 'name@example.com';
+
+  @override
+  String get password => 'كلمة المرور';
+
+  @override
+  String get signUp => 'اشتراك';
+
+  @override
+  String get orText => 'أو';
+
+  @override
+  String get google => 'جوجل';
+
+  @override
+  String get apple => 'أبل';
+
+  @override
+  String get alreadyHaveAccount => 'هل لديك حساب بالفعل؟';
+
+  @override
+  String get logInText => 'تسجيل الدخول';
+
+  @override
+  String get securePrivate => 'آمن وخاص';
+
+  @override
+  String get securePrivateDesc =>
+      'بيانات طعامك مشفرة ولا تتم مشاركتها أبدًا دون إذن.';
+
+  @override
+  String get termsPrivacyText =>
+      'بالتسجيل، فإنك توافق على شروط الخدمة وسياسة الخصوصية الخاصة بنا';
 }

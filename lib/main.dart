@@ -5,6 +5,7 @@ import 'screens/onboarding_screen.dart';
 import 'screens/scanner_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/discover_screen.dart';
+import 'screens/signup_screen.dart';
 
 void main() {
   OpenFoodAPIConfiguration.userAgent = UserAgent(name: 'SafeFood');
@@ -43,6 +44,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _currentIndex = 0;
+  bool _isLoggedIn = false; // Toggle to true to see the regular profile screen
 
   @override
   Widget build(BuildContext context) {
@@ -58,7 +60,7 @@ class _HomeScreenState extends State<HomeScreen> {
         activeScreen = const Center(child: Text("Saved feature coming soon..."));
         break;
       case 3:
-        activeScreen = const ProfileScreen();
+        activeScreen = _isLoggedIn ? const ProfileScreen() : const SignupScreen();
         break;
       default:
         activeScreen = _buildHomeContent(context);
