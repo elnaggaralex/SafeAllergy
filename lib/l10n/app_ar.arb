@@ -43,5 +43,14 @@
     "cameraPermission": "إذن الكاميرا",
     "cameraPermissionRequired": "إذن الكاميرا مطلوب لمسح الباركود الخاص بالمنتجات للكشف عن مسببات الحساسية. يرجى تفعيله من إعدادات جهازك.",
     "settings": "الإعدادات",
-    "cancel": "إلغاء"
+    "cancel": "إلغاء",
+    "safePlacesFinder": "مكتشف الأماكن الآمنة",
+    "searchSafeRestaurants": "ابحث عن مطاعم أو متاجر آمنة",
+    "nutFree": "خالٍ من المكسرات",
+    "glutenFree": "خالٍ من الجلوتين",
+    "dairyFree": "خالٍ من الألبان",
+    "nearbySafeChoices": "خيارات آمنة قريبة",
+    "safeFoodVerified": "طعام آمن معتمد",
+    "viewDetails": "عرض التفاصيل",
+    "viewMap": "عرض الخريطة"
 }

@@ -367,6 +367,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get cancel;
+
+  /// No description provided for @safePlacesFinder.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe Places Finder'**
+  String get safePlacesFinder;
+
+  /// No description provided for @searchSafeRestaurants.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for safe restaurants or stores'**
+  String get searchSafeRestaurants;
+
+  /// No description provided for @nutFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Nut-Free'**
+  String get nutFree;
+
+  /// No description provided for @glutenFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Gluten-Free'**
+  String get glutenFree;
+
+  /// No description provided for @dairyFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Dairy-Free'**
+  String get dairyFree;
+
+  /// No description provided for @nearbySafeChoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby Safe Choices'**
+  String get nearbySafeChoices;
+
+  /// No description provided for @safeFoodVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'SAFE FOOD VERIFIED'**
+  String get safeFoodVerified;
+
+  /// No description provided for @viewDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'View Details'**
+  String get viewDetails;
+
+  /// No description provided for @viewMap.
+  ///
+  /// In en, this message translates to:
+  /// **'View Map'**
+  String get viewMap;
 }
 
 class _AppLocalizationsDelegate

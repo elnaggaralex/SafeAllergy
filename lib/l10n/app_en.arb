@@ -57,5 +57,14 @@
     "cameraPermission": "Camera Permission",
     "cameraPermissionRequired": "Camera permission is required to scan product barcodes for allergens. Please enable it in your device settings.",
     "settings": "Settings",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "safePlacesFinder": "Safe Places Finder",
+    "searchSafeRestaurants": "Search for safe restaurants or stores",
+    "nutFree": "Nut-Free",
+    "glutenFree": "Gluten-Free",
+    "dairyFree": "Dairy-Free",
+    "nearbySafeChoices": "Nearby Safe Choices",
+    "safeFoodVerified": "SAFE FOOD VERIFIED",
+    "viewDetails": "View Details",
+    "viewMap": "View Map"
 }

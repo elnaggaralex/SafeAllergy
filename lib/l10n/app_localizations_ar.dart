@@ -151,4 +151,31 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cancel => 'إلغاء';
+
+  @override
+  String get safePlacesFinder => 'مكتشف الأماكن الآمنة';
+
+  @override
+  String get searchSafeRestaurants => 'ابحث عن مطاعم أو متاجر آمنة';
+
+  @override
+  String get nutFree => 'خالٍ من المكسرات';
+
+  @override
+  String get glutenFree => 'خالٍ من الجلوتين';
+
+  @override
+  String get dairyFree => 'خالٍ من الألبان';
+
+  @override
+  String get nearbySafeChoices => 'خيارات آمنة قريبة';
+
+  @override
+  String get safeFoodVerified => 'طعام آمن معتمد';
+
+  @override
+  String get viewDetails => 'عرض التفاصيل';
+
+  @override
+  String get viewMap => 'عرض الخريطة';
 }

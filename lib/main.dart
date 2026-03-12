@@ -4,6 +4,7 @@ import 'package:openfoodfacts/openfoodfacts.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/scanner_screen.dart';
 import 'screens/profile_screen.dart';
+import 'screens/discover_screen.dart';
 
 void main() {
   OpenFoodAPIConfiguration.userAgent = UserAgent(name: 'SafeFood');
@@ -33,27 +34,38 @@ class SafeFoodApp extends StatelessWidget {
   }
 }
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
   @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int _currentIndex = 0;
+
+  @override
   Widget build(BuildContext context) {
+    Widget activeScreen;
+    switch (_currentIndex) {
+      case 0:
+        activeScreen = _buildHomeContent(context);
+        break;
+      case 1:
+        activeScreen = const DiscoverScreen();
+        break;
+      case 2:
+        activeScreen = const Center(child: Text("Saved feature coming soon..."));
+        break;
+      case 3:
+        activeScreen = const ProfileScreen();
+        break;
+      default:
+        activeScreen = _buildHomeContent(context);
+    }
+
     return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildHeader(context),
-              _buildScanNowCard(context),
-              _buildAllergyProfile(context),
-              _buildRecommended(context),
-              _buildLatestTips(context),
-              const SizedBox(height: 100), // Space for bottom nav
-            ],
-          ),
-        ),
-      ),
+      body: activeScreen,
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           Navigator.of(context).push(
@@ -67,6 +79,24 @@ class HomeScreen extends StatelessWidget {
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       bottomNavigationBar: _buildBottomNavigationBar(context),
+    );
+  }
+
+  Widget _buildHomeContent(BuildContext context) {
+    return SafeArea(
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildHeader(context),
+            _buildScanNowCard(context),
+            _buildAllergyProfile(context),
+            _buildRecommended(context),
+            _buildLatestTips(context),
+            const SizedBox(height: 100), // Space for bottom nav
+          ],
+        ),
+      ),
     );
   }
 
@@ -594,20 +624,27 @@ class HomeScreen extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: <Widget>[
-            _buildNavItem(Icons.home, l10n.home, true),
-            _buildNavItem(Icons.explore, l10n.discover, false),
+            _buildNavItem(Icons.home, l10n.home, _currentIndex == 0, onTap: () {
+              setState(() => _currentIndex = 0);
+            }),
+            _buildNavItem(
+              Icons.explore,
+              l10n.discover,
+              _currentIndex == 1,
+              onTap: () {
+                setState(() => _currentIndex = 1);
+              },
+            ),
             const SizedBox(width: 40), // Spacing for floating action button
-            _buildNavItem(Icons.bookmark, l10n.saved, false),
+            _buildNavItem(Icons.bookmark, l10n.saved, _currentIndex == 2, onTap: () {
+              setState(() => _currentIndex = 2);
+            }),
             _buildNavItem(
               Icons.person,
               l10n.profile,
-              false,
+              _currentIndex == 3,
               onTap: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (context) => const ProfileScreen(),
-                  ),
-                );
+                setState(() => _currentIndex = 3);
               },
             ),
           ],

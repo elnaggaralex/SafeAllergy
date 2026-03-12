@@ -151,4 +151,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cancel => 'Cancel';
+
+  @override
+  String get safePlacesFinder => 'Safe Places Finder';
+
+  @override
+  String get searchSafeRestaurants => 'Search for safe restaurants or stores';
+
+  @override
+  String get nutFree => 'Nut-Free';
+
+  @override
+  String get glutenFree => 'Gluten-Free';
+
+  @override
+  String get dairyFree => 'Dairy-Free';
+
+  @override
+  String get nearbySafeChoices => 'Nearby Safe Choices';
+
+  @override
+  String get safeFoodVerified => 'SAFE FOOD VERIFIED';
+
+  @override
+  String get viewDetails => 'View Details';
+
+  @override
+  String get viewMap => 'View Map';
 }
