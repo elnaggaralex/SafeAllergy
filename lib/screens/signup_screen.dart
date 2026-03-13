@@ -12,6 +12,7 @@ class SignupScreen extends StatefulWidget {
 class _SignupScreenState extends State<SignupScreen> {
   bool _obscurePassword = true;
   bool _isLoading = false;
+  bool _isLoginMode = false; // false = Sign Up, true = Log In
 
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
@@ -46,7 +47,8 @@ class _SignupScreenState extends State<SignupScreen> {
           .createUserWithEmailAndPassword(email: email, password: password);
       // Save the display name on the newly created user
       await credential.user?.updateDisplayName(name);
-      // authStateChanges in main.dart automatically navigates to HomeScreen.
+      // Pop back to root so the StreamBuilder in main.dart can show HomeScreen.
+      if (mounted) Navigator.of(context).popUntil((route) => route.isFirst);
     } on FirebaseAuthException catch (e) {
       _showError(_friendlyError(e.code));
     } catch (e) {
@@ -56,18 +58,66 @@ class _SignupScreenState extends State<SignupScreen> {
     }
   }
 
+  Future<void> _signIn() async {
+    final email = _emailController.text.trim();
+    final password = _passwordController.text.trim();
+
+    if (email.isEmpty || password.isEmpty) {
+      _showError('Please enter your email and password.');
+      return;
+    }
+
+    setState(() => _isLoading = true);
+
+    try {
+      await FirebaseAuth.instance
+          .signInWithEmailAndPassword(email: email, password: password);
+      // Pop back to root so the StreamBuilder in main.dart can show HomeScreen.
+      if (mounted) Navigator.of(context).popUntil((route) => route.isFirst);
+    } on FirebaseAuthException catch (e) {
+      _showError(_friendlyError(e.code));
+    } catch (e) {
+      _showError('Something went wrong. Please try again.');
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  void _toggleMode() {
+    setState(() {
+      _isLoginMode = !_isLoginMode;
+      // Clear fields and errors when switching modes
+      _nameController.clear();
+      _emailController.clear();
+      _passwordController.clear();
+    });
+  }
+
   String _friendlyError(String code) {
     switch (code) {
+      // Sign-up errors
       case 'email-already-in-use':
         return 'This email is already registered. Please log in.';
-      case 'invalid-email':
-        return 'Please enter a valid email address.';
       case 'weak-password':
         return 'Password must be at least 6 characters.';
       case 'operation-not-allowed':
         return 'Email/password sign-up is not enabled. Contact support.';
+      // Login errors
+      case 'user-not-found':
+      case 'wrong-password':
+      case 'invalid-credential':
+        return 'Incorrect email or password. Please try again.';
+      case 'user-disabled':
+        return 'This account has been disabled. Contact support.';
+      case 'too-many-requests':
+        return 'Too many attempts. Please wait a moment and try again.';
+      // Shared
+      case 'invalid-email':
+        return 'Please enter a valid email address.';
       default:
-        return 'Sign-up failed. Please try again.';
+        return _isLoginMode
+            ? 'Login failed. Please try again.'
+            : 'Sign-up failed. Please try again.';
     }
   }
 
@@ -137,7 +187,7 @@ class _SignupScreenState extends State<SignupScreen> {
               const SizedBox(height: 40),
 
               Text(
-                l10n.createAccount,
+                _isLoginMode ? 'Welcome Back!' : l10n.createAccount,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 22,
@@ -149,7 +199,9 @@ class _SignupScreenState extends State<SignupScreen> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16.0),
                 child: Text(
-                  l10n.joinCommunity,
+                  _isLoginMode
+                      ? 'Sign in to your account to continue'
+                      : l10n.joinCommunity,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontSize: 14,
@@ -161,47 +213,48 @@ class _SignupScreenState extends State<SignupScreen> {
 
               const SizedBox(height: 32),
 
-              // Full Name field
-              const Text(
-                'Full Name',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFF334155),
-                ),
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                controller: _nameController,
-                keyboardType: TextInputType.name,
-                textCapitalization: TextCapitalization.words,
-                textInputAction: TextInputAction.next,
-                enabled: !_isLoading,
-                decoration: InputDecoration(
-                  hintText: 'John Doe',
-                  hintStyle: const TextStyle(color: Color(0xFF94A3B8)),
-                  prefixIcon: const Icon(Icons.person_outline,
-                      color: Color(0xFF94A3B8)),
-                  filled: true,
-                  fillColor: Colors.white,
-                  contentPadding: const EdgeInsets.symmetric(vertical: 16),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide:
-                        const BorderSide(color: Color(0xFF13EC5B), width: 2),
+              // Full Name field — only shown in Sign Up mode
+              if (!_isLoginMode) ...[  
+                const Text(
+                  'Full Name',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF334155),
                   ),
                 ),
-              ),
-
-              const SizedBox(height: 20),
+                const SizedBox(height: 8),
+                TextField(
+                  controller: _nameController,
+                  keyboardType: TextInputType.name,
+                  textCapitalization: TextCapitalization.words,
+                  textInputAction: TextInputAction.next,
+                  enabled: !_isLoading,
+                  decoration: InputDecoration(
+                    hintText: 'John Doe',
+                    hintStyle: const TextStyle(color: Color(0xFF94A3B8)),
+                    prefixIcon: const Icon(Icons.person_outline,
+                        color: Color(0xFF94A3B8)),
+                    filled: true,
+                    fillColor: Colors.white,
+                    contentPadding: const EdgeInsets.symmetric(vertical: 16),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide:
+                          const BorderSide(color: Color(0xFF13EC5B), width: 2),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 20),
+              ],
 
               // Email field
               Text(
@@ -259,7 +312,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 obscureText: _obscurePassword,
                 textInputAction: TextInputAction.done,
                 enabled: !_isLoading,
-                onSubmitted: (_) => _signUp(),
+                onSubmitted: (_) => _isLoginMode ? _signIn() : _signUp(),
                 decoration: InputDecoration(
                   hintText: '••••••••',
                   hintStyle: const TextStyle(color: Color(0xFF94A3B8)),
@@ -297,9 +350,9 @@ class _SignupScreenState extends State<SignupScreen> {
 
               const SizedBox(height: 24),
 
-              // Sign Up Button
+              // Submit Button
               ElevatedButton(
-                onPressed: _isLoading ? null : _signUp,
+                onPressed: _isLoading ? null : (_isLoginMode ? _signIn : _signUp),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF13EC5B),
                   foregroundColor: Colors.white,
@@ -325,7 +378,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            l10n.signUp,
+                            _isLoginMode ? l10n.logInText : l10n.signUp,
                             style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
@@ -386,21 +439,21 @@ class _SignupScreenState extends State<SignupScreen> {
 
               const SizedBox(height: 32),
 
-              // Already have an account
+              // Toggle between Sign Up and Log In
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    '${l10n.alreadyHaveAccount} ',
+                    _isLoginMode
+                        ? "Don't have an account? "
+                        : '${l10n.alreadyHaveAccount} ',
                     style: const TextStyle(
                         color: Color(0xFF64748B), fontSize: 14),
                   ),
                   GestureDetector(
-                    onTap: _isLoading
-                        ? null
-                        : () {}, // TODO: Navigate to Login screen
+                    onTap: _isLoading ? null : _toggleMode,
                     child: Text(
-                      l10n.logInText,
+                      _isLoginMode ? l10n.signUp : l10n.logInText,
                       style: const TextStyle(
                         color: Color(0xFF13EC5B),
                         fontWeight: FontWeight.bold,
