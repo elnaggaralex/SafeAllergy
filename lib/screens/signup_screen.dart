@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart' as g_auth;
 import 'package:safefood/l10n/app_localizations.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -91,6 +92,29 @@ class _SignupScreenState extends State<SignupScreen> {
       _emailController.clear();
       _passwordController.clear();
     });
+  }
+
+  Future<void> _signInWithGoogle() async {
+    setState(() => _isLoading = true);
+    try {
+      final googleSignIn = g_auth.GoogleSignIn.instance;
+      await googleSignIn.initialize();
+      final googleUser = await googleSignIn.authenticate();
+
+      final googleAuth = googleUser.authentication;
+      final credential = GoogleAuthProvider.credential(
+        idToken: googleAuth.idToken,
+        accessToken: null,
+      );
+
+      await FirebaseAuth.instance.signInWithCredential(credential);
+      if (mounted) Navigator.of(context).popUntil((route) => route.isFirst);
+    } catch (e) {
+      debugPrint('Google Sign-In Error: $e');
+      _showError('Google Sign-In failed. Please try again.');
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
   }
 
   String _friendlyError(String code) {
@@ -421,7 +445,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       label: l10n.google,
                       iconColor: Colors.red,
                       onPressed:
-                          _isLoading ? null : () {}, // TODO: Google Sign-In
+                          _isLoading ? null : _signInWithGoogle,
                     ),
                   ),
                   const SizedBox(width: 16),

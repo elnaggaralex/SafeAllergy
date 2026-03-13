@@ -63,6 +63,8 @@ class DefaultFirebaseOptions {
     messagingSenderId: '767760661542',
     projectId: 'safefood-10016',
     storageBucket: 'safefood-10016.firebasestorage.app',
+    iosClientId: '767760661542-qe4n0g9h5u29n4av40p5ohgcs4fq5tld.apps.googleusercontent.com',
     iosBundleId: 'com.example.safefoodHome',
   );
+
 }
