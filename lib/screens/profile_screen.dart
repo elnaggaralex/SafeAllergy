@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:safefood/l10n/app_localizations.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -12,10 +13,51 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   final Color _primaryColor = const Color(0xFF13EC5B);
 
+  Future<void> _handleLogout(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: const Text(
+          'Log Out',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+        content: const Text('Are you sure you want to log out?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel', style: TextStyle(color: Colors.grey)),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text(
+              'Log Out',
+              style: TextStyle(
+                color: Colors.red,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true) {
+      await FirebaseAuth.instance.signOut();
+      // authStateChanges in main.dart automatically routes to OnboardingScreen.
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     // If we want localized messages, we can try to fetch them. If not available, we use English fallbacks.
     final l10n = AppLocalizations.of(context);
+    final user = FirebaseAuth.instance.currentUser;
+    final displayName = (user?.displayName?.isNotEmpty == true)
+        ? user!.displayName!
+        : (user?.email?.split('@').first ?? 'User');
+    final email = user?.email ?? '';
+    final photoUrl = user?.photoURL;
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F9FA),
@@ -63,13 +105,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       border: Border.all(color: Colors.white, width: 4),
-                      color: const Color(0xFFD4E7D6), // Soft green/teal
-                      image: const DecorationImage(
-                        image: NetworkImage(
-                          'https://i.pravatar.cc/150?img=11',
-                        ), // Generic placeholder avatar
-                        fit: BoxFit.cover,
-                      ),
+                      color: const Color(0xFFD4E7D6),
+                    ),
+                    child: ClipOval(
+                      child: photoUrl != null
+                          ? Image.network(photoUrl, fit: BoxFit.cover)
+                          : Container(
+                              color: const Color(0xFFD4E7D6),
+                              alignment: Alignment.center,
+                              child: Text(
+                                displayName[0].toUpperCase(),
+                                style: TextStyle(
+                                  fontSize: 40,
+                                  fontWeight: FontWeight.bold,
+                                  color: _primaryColor,
+                                ),
+                              ),
+                            ),
                     ),
                   ),
                   Container(
@@ -90,13 +142,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
             const SizedBox(height: 16),
-            const Text(
-              'Alex Johnson',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            Text(
+              displayName,
+              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 4),
             Text(
-              'San Francisco, CA',
+              email,
               style: TextStyle(fontSize: 14, color: Colors.grey[600]),
             ),
             const SizedBox(height: 16),
@@ -252,7 +304,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   _buildActionTile(
                     'Email Address',
                     Icons.email,
-                    trailingText: 'alex.j@example.com',
+                    trailingText: email.isNotEmpty ? email : null,
                   ),
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   _buildActionTile(
@@ -266,6 +318,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Icons.logout,
                     textColor: Colors.red,
                     iconColor: Colors.red,
+                    onTap: () => _handleLogout(context),
                   ),
                 ],
               ),
@@ -354,8 +407,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
     IconData? trailingIcon,
     Color? textColor,
     Color? iconColor,
+    VoidCallback? onTap,
   }) {
     return ListTile(
+      onTap: onTap,
       leading: Icon(icon, color: iconColor ?? Colors.grey[400]),
       title: Text(
         title,

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "767760661542",
+    "project_id": "safefood-10016",
+    "storage_bucket": "safefood-10016.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:767760661542:android:e5d85e7b46a1a68e85bae7",
+        "android_client_info": {
+          "package_name": "com.example.safefood"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA0Xe8x3KQj-kXqpDhYvv5AH3_96F-c06s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

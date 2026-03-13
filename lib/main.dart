@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:safefood/l10n/app_localizations.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart' show FirebaseAuth;
+import 'firebase_options.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/scanner_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/discover_screen.dart';
 import 'screens/signup_screen.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   OpenFoodAPIConfiguration.userAgent = UserAgent(name: 'SafeFood');
   runApp(const SafeFoodApp());
 }
@@ -30,7 +35,20 @@ class SafeFoodApp extends StatelessWidget {
         fontFamily: 'Inter',
         useMaterial3: true,
       ),
-      home: const OnboardingScreen(),
+      home: StreamBuilder(
+        stream: FirebaseAuth.instance.authStateChanges(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Scaffold(
+              body: Center(child: CircularProgressIndicator()),
+            );
+          }
+          if (snapshot.hasData) {
+            return const HomeScreen();
+          }
+          return const OnboardingScreen();
+        },
+      ),
     );
   }
 }
@@ -44,7 +62,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _currentIndex = 0;
-  bool _isLoggedIn = false; // Toggle to true to see the regular profile screen
+  bool get _isLoggedIn => FirebaseAuth.instance.currentUser != null;
 
   @override
   Widget build(BuildContext context) {
@@ -104,6 +122,13 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildHeader(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final user = FirebaseAuth.instance.currentUser;
+    // Use displayName, falling back to the part before '@' in the email.
+    final displayName = (user?.displayName?.isNotEmpty == true)
+        ? user!.displayName!
+        : (user?.email?.split('@').first ?? 'User');
+    final photoUrl = user?.photoURL;
+
     return Padding(
       padding: const EdgeInsets.all(16.0),
       child: Row(
@@ -114,12 +139,22 @@ class _HomeScreenState extends State<HomeScreen> {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(color: const Color(0xFF13EC5B), width: 2),
-              image: const DecorationImage(
-                image: NetworkImage(
-                  'https://lh3.googleusercontent.com/aida-public/AB6AXuD8Pg7CthBQrBgwQOt03MsycGt1UV43mXHcw3BEbDYRG9eRQBRQtXIyLZSvEFpSOFJPoyfru1mfPXh69IsiLEJQrw3MGl_13D0GJLo27n9hjIjoxApuwSQ5NV8Cf78fTzlnqqMdrV8j6JqWt51PNphrqRirXBQo0pyEffPuYYhghg_wmFrrilrp2BipiFFnrWIs-1IKu44OlX2EjkkZGIFjAWEsJejajqS7OI46naHNenSTGdUBsY-AnUzxQkQz-K2wpa4CHV1QBBk',
-                ),
-                fit: BoxFit.cover,
-              ),
+            ),
+            child: ClipOval(
+              child: photoUrl != null
+                  ? Image.network(photoUrl, fit: BoxFit.cover)
+                  : Container(
+                      color: const Color(0xFFD4E7D6),
+                      alignment: Alignment.center,
+                      child: Text(
+                        displayName[0].toUpperCase(),
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF13EC5B),
+                        ),
+                      ),
+                    ),
             ),
           ),
           const SizedBox(width: 12),
@@ -128,7 +163,7 @@ class _HomeScreenState extends State<HomeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  l10n.helloName('Alex'),
+                  l10n.helloName(displayName),
                   style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,

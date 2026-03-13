@@ -1,0 +1,30 @@
+{
+    "flutter": {
+        "platforms": {
+            "android": {
+                "default": {
+                    "projectId": "safefood-10016",
+                    "appId": "1:767760661542:android:e5d85e7b46a1a68e85bae7",
+                    "fileOutput": "android/app/google-services.json"
+                }
+            },
+            "ios": {
+                "default": {
+                    "projectId": "safefood-10016",
+                    "appId": "1:767760661542:ios:fc8528894bfaff9885bae7",
+                    "uploadDebugSymbols": false,
+                    "fileOutput": "ios/Runner/GoogleService-Info.plist"
+                }
+            },
+            "dart": {
+                "lib/firebase_options.dart": {
+                    "projectId": "safefood-10016",
+                    "configurations": {
+                        "android": "1:767760661542:android:e5d85e7b46a1a68e85bae7",
+                        "ios": "1:767760661542:ios:fc8528894bfaff9885bae7"
+                    }
+                }
+            }
+        }
+    }
+}
