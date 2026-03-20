@@ -47,6 +47,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get eggs => 'بيض';
 
   @override
+  String get shellfish => 'قشريات';
+
+  @override
+  String get soy => 'صويا';
+
+  @override
+  String get treeNuts => 'مكسرات';
+
+  @override
+  String get gluten => 'جلوتين';
+
+  @override
+  String get other => 'آخر';
+
+  @override
   String get add => 'إضافة';
 
   @override
@@ -186,6 +201,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get joinCommunity => 'انضم إلى مجتمعنا لضمان سلامة طعامك دائمًا.';
 
   @override
+  String get fullName => 'الاسم الكامل';
+
+  @override
+  String get fullNameHint => 'أحمد محمد';
+
+  @override
   String get emailAddress => 'البريد الإلكتروني';
 
   @override
@@ -210,7 +231,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get alreadyHaveAccount => 'هل لديك حساب بالفعل؟';
 
   @override
+  String get dontHaveAccount => 'ليس لديك حساب؟';
+
+  @override
   String get logInText => 'تسجيل الدخول';
+
+  @override
+  String get welcomeBack => 'مرحباً بعودتك!';
+
+  @override
+  String get signInSubtitle => 'سجل الدخول إلى حسابك للمتابعة';
 
   @override
   String get securePrivate => 'آمن وخاص';
@@ -222,4 +252,72 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get termsPrivacyText =>
       'بالتسجيل، فإنك توافق على شروط الخدمة وسياسة الخصوصية الخاصة بنا';
+
+  @override
+  String get enterFullNameError => 'يرجى إدخال اسمك الكامل.';
+
+  @override
+  String get enterEmailPassError =>
+      'يرجى إدخال البريد الإلكتروني وكلمة المرور.';
+
+  @override
+  String get somethingWentWrong => 'حدث خطأ ما. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get invalidEmailError => 'يرجى إدخال بريد إلكتروني صحيح.';
+
+  @override
+  String get emailInUseError =>
+      'هذا البريد الإلكتروني مسجل بالفعل. يرجى تسجيل الدخول.';
+
+  @override
+  String get weakPasswordError =>
+      'يجب أن تتكون كلمة المرور من ٦ أحرف على الأقل.';
+
+  @override
+  String get incorrectEmailPassError =>
+      'البريد الإلكتروني أو كلمة المرور غير صحيحة. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get accountDisabledError => 'تم تعطيل هذا الحساب. اتصل بالدعم.';
+
+  @override
+  String get tooManyRequestsError =>
+      'محاولات كثيرة جداً. يرجى الانتظار قليلاً والمحاولة مرة أخرى.';
+
+  @override
+  String get changePhoto => 'تغيير الصورة';
+
+  @override
+  String get myAllergies => 'حساسيتي';
+
+  @override
+  String get addNewAllergy => 'إضافة حساسية جديدة';
+
+  @override
+  String get safetyAlerts => 'تنبيهات السلامة';
+
+  @override
+  String get proximityAlerts => 'تنبيهات القرب';
+
+  @override
+  String get proximityAlertsDesc => 'تنبيه عند التواجد بالقرب من مطاعم آمنة';
+
+  @override
+  String get productRecalls => 'سحب المنتجات';
+
+  @override
+  String get productRecallsDesc => 'تنبيهات للحالات الحساسية المحفوظة لديك';
+
+  @override
+  String get account => 'الحساب';
+
+  @override
+  String get logoutConfirmTitle => 'تسجيل الخروج';
+
+  @override
+  String get logoutConfirmMessage => 'هل أنت متأكد أنك تريد تسجيل الخروج؟';
+
+  @override
+  String get logOutText => 'تسجيل الخروج';
 }

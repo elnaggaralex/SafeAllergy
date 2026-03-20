@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:safefood/l10n/app_localizations.dart';
+import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'allergy_selection_screen.dart';
+import 'signup_screen.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -363,6 +364,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           const SizedBox(width: 8),
                           const Icon(Icons.arrow_forward),
                         ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  TextButton(
+                    onPressed: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(builder: (context) => const SignupScreen()),
+                      );
+                    },
+                    child: Text(
+                      '${l10n.alreadyHaveAccount} ${l10n.logInText}',
+                      style: TextStyle(
+                        color: isDark ? Colors.grey[400] : Colors.grey[600],
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),

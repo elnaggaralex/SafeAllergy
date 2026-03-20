@@ -47,6 +47,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eggs => 'Eggs';
 
   @override
+  String get shellfish => 'Shellfish';
+
+  @override
+  String get soy => 'Soy';
+
+  @override
+  String get treeNuts => 'Tree Nuts';
+
+  @override
+  String get gluten => 'Gluten';
+
+  @override
+  String get other => 'Other';
+
+  @override
   String get add => 'Add';
 
   @override
@@ -187,6 +202,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Join our community to ensure your food is always safe.';
 
   @override
+  String get fullName => 'Full Name';
+
+  @override
+  String get fullNameHint => 'John Doe';
+
+  @override
   String get emailAddress => 'Email Address';
 
   @override
@@ -211,7 +232,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get alreadyHaveAccount => 'Already have an account?';
 
   @override
+  String get dontHaveAccount => 'Don\'t have an account?';
+
+  @override
   String get logInText => 'Log In';
+
+  @override
+  String get welcomeBack => 'Welcome Back!';
+
+  @override
+  String get signInSubtitle => 'Sign in to your account to continue';
 
   @override
   String get securePrivate => 'Secure & Private';
@@ -223,4 +253,71 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get termsPrivacyText =>
       'BY SIGNING UP, YOU AGREE TO OUR TERMS OF SERVICE & PRIVACY POLICY';
+
+  @override
+  String get enterFullNameError => 'Please enter your full name.';
+
+  @override
+  String get enterEmailPassError => 'Please enter your email and password.';
+
+  @override
+  String get somethingWentWrong => 'Something went wrong. Please try again.';
+
+  @override
+  String get invalidEmailError => 'Please enter a valid email address.';
+
+  @override
+  String get emailInUseError =>
+      'This email is already registered. Please log in.';
+
+  @override
+  String get weakPasswordError => 'Password must be at least 6 characters.';
+
+  @override
+  String get incorrectEmailPassError =>
+      'Incorrect email or password. Please try again.';
+
+  @override
+  String get accountDisabledError =>
+      'This account has been disabled. Contact support.';
+
+  @override
+  String get tooManyRequestsError =>
+      'Too many attempts. Please wait a moment and try again.';
+
+  @override
+  String get changePhoto => 'Change Photo';
+
+  @override
+  String get myAllergies => 'My Allergies';
+
+  @override
+  String get addNewAllergy => 'Add New Allergy';
+
+  @override
+  String get safetyAlerts => 'Safety Alerts';
+
+  @override
+  String get proximityAlerts => 'Proximity Alerts';
+
+  @override
+  String get proximityAlertsDesc => 'Notify when near safe restaurants';
+
+  @override
+  String get productRecalls => 'Product Recalls';
+
+  @override
+  String get productRecallsDesc => 'Alerts for your saved allergies';
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get logoutConfirmTitle => 'Log Out';
+
+  @override
+  String get logoutConfirmMessage => 'Are you sure you want to log out?';
+
+  @override
+  String get logOutText => 'Log Out';
 }

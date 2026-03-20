@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:safefood/l10n/app_localizations.dart';
+import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
-import 'package:safefood/screens/product_details_screen.dart';
-import 'package:safefood/screens/profile_screen.dart';
-import 'package:safefood/services/food_service.dart';
+import 'package:safe_allergy/screens/product_details_screen.dart';
+import 'package:safe_allergy/screens/profile_screen.dart';
+import 'package:safe_allergy/services/food_service.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 
 class ScannerScreen extends StatefulWidget {

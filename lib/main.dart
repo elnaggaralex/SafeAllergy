@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:safefood/l10n/app_localizations.dart';
+import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart' show FirebaseAuth;

@@ -164,6 +164,36 @@ abstract class AppLocalizations {
   /// **'Eggs'**
   String get eggs;
 
+  /// No description provided for @shellfish.
+  ///
+  /// In en, this message translates to:
+  /// **'Shellfish'**
+  String get shellfish;
+
+  /// No description provided for @soy.
+  ///
+  /// In en, this message translates to:
+  /// **'Soy'**
+  String get soy;
+
+  /// No description provided for @treeNuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Tree Nuts'**
+  String get treeNuts;
+
+  /// No description provided for @gluten.
+  ///
+  /// In en, this message translates to:
+  /// **'Gluten'**
+  String get gluten;
+
+  /// No description provided for @other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get other;
+
   /// No description provided for @add.
   ///
   /// In en, this message translates to:
@@ -434,6 +464,18 @@ abstract class AppLocalizations {
   /// **'Join our community to ensure your food is always safe.'**
   String get joinCommunity;
 
+  /// No description provided for @fullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Name'**
+  String get fullName;
+
+  /// No description provided for @fullNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'John Doe'**
+  String get fullNameHint;
+
   /// No description provided for @emailAddress.
   ///
   /// In en, this message translates to:
@@ -482,11 +524,29 @@ abstract class AppLocalizations {
   /// **'Already have an account?'**
   String get alreadyHaveAccount;
 
+  /// No description provided for @dontHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account?'**
+  String get dontHaveAccount;
+
   /// No description provided for @logInText.
   ///
   /// In en, this message translates to:
   /// **'Log In'**
   String get logInText;
+
+  /// No description provided for @welcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome Back!'**
+  String get welcomeBack;
+
+  /// No description provided for @signInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to your account to continue'**
+  String get signInSubtitle;
 
   /// No description provided for @securePrivate.
   ///
@@ -505,6 +565,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'BY SIGNING UP, YOU AGREE TO OUR TERMS OF SERVICE & PRIVACY POLICY'**
   String get termsPrivacyText;
+
+  /// No description provided for @enterFullNameError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your full name.'**
+  String get enterFullNameError;
+
+  /// No description provided for @enterEmailPassError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your email and password.'**
+  String get enterEmailPassError;
+
+  /// No description provided for @somethingWentWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get somethingWentWrong;
+
+  /// No description provided for @invalidEmailError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid email address.'**
+  String get invalidEmailError;
+
+  /// No description provided for @emailInUseError.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is already registered. Please log in.'**
+  String get emailInUseError;
+
+  /// No description provided for @weakPasswordError.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 6 characters.'**
+  String get weakPasswordError;
+
+  /// No description provided for @incorrectEmailPassError.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect email or password. Please try again.'**
+  String get incorrectEmailPassError;
+
+  /// No description provided for @accountDisabledError.
+  ///
+  /// In en, this message translates to:
+  /// **'This account has been disabled. Contact support.'**
+  String get accountDisabledError;
+
+  /// No description provided for @tooManyRequestsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Please wait a moment and try again.'**
+  String get tooManyRequestsError;
+
+  /// No description provided for @changePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Photo'**
+  String get changePhoto;
+
+  /// No description provided for @myAllergies.
+  ///
+  /// In en, this message translates to:
+  /// **'My Allergies'**
+  String get myAllergies;
+
+  /// No description provided for @addNewAllergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Add New Allergy'**
+  String get addNewAllergy;
+
+  /// No description provided for @safetyAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety Alerts'**
+  String get safetyAlerts;
+
+  /// No description provided for @proximityAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Proximity Alerts'**
+  String get proximityAlerts;
+
+  /// No description provided for @proximityAlertsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify when near safe restaurants'**
+  String get proximityAlertsDesc;
+
+  /// No description provided for @productRecalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Recalls'**
+  String get productRecalls;
+
+  /// No description provided for @productRecallsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts for your saved allergies'**
+  String get productRecallsDesc;
+
+  /// No description provided for @account.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get account;
+
+  /// No description provided for @logoutConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Out'**
+  String get logoutConfirmTitle;
+
+  /// No description provided for @logoutConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to log out?'**
+  String get logoutConfirmMessage;
+
+  /// No description provided for @logOutText.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Out'**
+  String get logOutText;
 }
 
 class _AppLocalizationsDelegate

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:safefood/l10n/app_localizations.dart';
+import 'package:safe_allergy/l10n/app_localizations.dart';
 
 class DiscoverScreen extends StatefulWidget {
   const DiscoverScreen({super.key});

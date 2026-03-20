@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart' as g_auth;
-import 'package:safefood/l10n/app_localizations.dart';
+import 'package:safe_allergy/l10n/app_localizations.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -31,13 +31,14 @@ class _SignupScreenState extends State<SignupScreen> {
     final name = _nameController.text.trim();
     final email = _emailController.text.trim();
     final password = _passwordController.text.trim();
+    final l10n = AppLocalizations.of(context)!;
 
     if (name.isEmpty) {
-      _showError('Please enter your full name.');
+      _showError(l10n.enterFullNameError);
       return;
     }
     if (email.isEmpty || password.isEmpty) {
-      _showError('Please enter your email and password.');
+      _showError(l10n.enterEmailPassError);
       return;
     }
 
@@ -53,7 +54,7 @@ class _SignupScreenState extends State<SignupScreen> {
     } on FirebaseAuthException catch (e) {
       _showError(_friendlyError(e.code));
     } catch (e) {
-      _showError('Something went wrong. Please try again.');
+      _showError(l10n.somethingWentWrong);
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -62,9 +63,10 @@ class _SignupScreenState extends State<SignupScreen> {
   Future<void> _signIn() async {
     final email = _emailController.text.trim();
     final password = _passwordController.text.trim();
+    final l10n = AppLocalizations.of(context)!;
 
     if (email.isEmpty || password.isEmpty) {
-      _showError('Please enter your email and password.');
+      _showError(l10n.enterEmailPassError);
       return;
     }
 
@@ -78,7 +80,7 @@ class _SignupScreenState extends State<SignupScreen> {
     } on FirebaseAuthException catch (e) {
       _showError(_friendlyError(e.code));
     } catch (e) {
-      _showError('Something went wrong. Please try again.');
+      _showError(l10n.somethingWentWrong);
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -96,6 +98,7 @@ class _SignupScreenState extends State<SignupScreen> {
 
   Future<void> _signInWithGoogle() async {
     setState(() => _isLoading = true);
+    final l10n = AppLocalizations.of(context)!;
     try {
       final googleSignIn = g_auth.GoogleSignIn.instance;
       await googleSignIn.initialize();
@@ -111,37 +114,37 @@ class _SignupScreenState extends State<SignupScreen> {
       if (mounted) Navigator.of(context).popUntil((route) => route.isFirst);
     } catch (e) {
       debugPrint('Google Sign-In Error: $e');
-      _showError('Google Sign-In failed. Please try again.');
+      _showError(l10n.somethingWentWrong);
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
   }
 
   String _friendlyError(String code) {
+    if (!mounted) return '';
+    final l10n = AppLocalizations.of(context)!;
     switch (code) {
       // Sign-up errors
       case 'email-already-in-use':
-        return 'This email is already registered. Please log in.';
+        return l10n.emailInUseError;
       case 'weak-password':
-        return 'Password must be at least 6 characters.';
+        return l10n.weakPasswordError;
       case 'operation-not-allowed':
-        return 'Email/password sign-up is not enabled. Contact support.';
+        return l10n.somethingWentWrong;
       // Login errors
       case 'user-not-found':
       case 'wrong-password':
       case 'invalid-credential':
-        return 'Incorrect email or password. Please try again.';
+        return l10n.incorrectEmailPassError;
       case 'user-disabled':
-        return 'This account has been disabled. Contact support.';
+        return l10n.accountDisabledError;
       case 'too-many-requests':
-        return 'Too many attempts. Please wait a moment and try again.';
+        return l10n.tooManyRequestsError;
       // Shared
       case 'invalid-email':
-        return 'Please enter a valid email address.';
+        return l10n.invalidEmailError;
       default:
-        return _isLoginMode
-            ? 'Login failed. Please try again.'
-            : 'Sign-up failed. Please try again.';
+        return l10n.somethingWentWrong;
     }
   }
 
@@ -199,10 +202,10 @@ class _SignupScreenState extends State<SignupScreen> {
                 ),
               ),
               const SizedBox(height: 4),
-              const Text(
-                'Eat with Confidence',
+              Text(
+                l10n.eatWithConfidence,
                 textAlign: TextAlign.center,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 16,
                   color: Color(0xFF64748B),
                 ),
@@ -211,7 +214,7 @@ class _SignupScreenState extends State<SignupScreen> {
               const SizedBox(height: 40),
 
               Text(
-                _isLoginMode ? 'Welcome Back!' : l10n.createAccount,
+                _isLoginMode ? l10n.welcomeBack : l10n.createAccount,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 22,
@@ -223,9 +226,7 @@ class _SignupScreenState extends State<SignupScreen> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16.0),
                 child: Text(
-                  _isLoginMode
-                      ? 'Sign in to your account to continue'
-                      : l10n.joinCommunity,
+                  _isLoginMode ? l10n.signInSubtitle : l10n.joinCommunity,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontSize: 14,
@@ -239,9 +240,9 @@ class _SignupScreenState extends State<SignupScreen> {
 
               // Full Name field — only shown in Sign Up mode
               if (!_isLoginMode) ...[  
-                const Text(
-                  'Full Name',
-                  style: TextStyle(
+                Text(
+                  l10n.fullName,
+                  style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: Color(0xFF334155),
@@ -255,7 +256,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   textInputAction: TextInputAction.next,
                   enabled: !_isLoading,
                   decoration: InputDecoration(
-                    hintText: 'John Doe',
+                    hintText: l10n.fullNameHint,
                     hintStyle: const TextStyle(color: Color(0xFF94A3B8)),
                     prefixIcon: const Icon(Icons.person_outline,
                         color: Color(0xFF94A3B8)),
@@ -469,7 +470,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 children: [
                   Text(
                     _isLoginMode
-                        ? "Don't have an account? "
+                        ? '${l10n.dontHaveAccount} '
                         : '${l10n.alreadyHaveAccount} ',
                     style: const TextStyle(
                         color: Color(0xFF64748B), fontSize: 14),
@@ -511,9 +512,9 @@ class _SignupScreenState extends State<SignupScreen> {
                           Text(
                             l10n.securePrivate,
                             style: const TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                              color: Color(0xFF0F172A),
+                                fontSize: 14,
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF0F172A),
                             ),
                           ),
                           const SizedBox(height: 4),

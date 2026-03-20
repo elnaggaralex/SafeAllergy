@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:safefood/main.dart';
+import 'package:safe_allergy/main.dart';
 
 class AllergySelectionScreen extends StatefulWidget {
   const AllergySelectionScreen({super.key});
