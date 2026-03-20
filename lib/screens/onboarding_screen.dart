@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
+import 'package:safe_allergy/services/preferences_service.dart';
 import 'allergy_selection_screen.dart';
 import 'signup_screen.dart';
 
@@ -218,6 +219,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         curve: Curves.easeInOut,
       );
     } else {
+      PreferencesService.hasSeenOnboarding = true;
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(builder: (context) => const AllergySelectionScreen()),
       );
@@ -225,6 +227,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   void _onSkip() {
+    PreferencesService.hasSeenOnboarding = true;
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(builder: (context) => const AllergySelectionScreen()),
     );
@@ -371,7 +374,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   TextButton(
                     onPressed: () {
                       Navigator.of(context).push(
-                        MaterialPageRoute(builder: (context) => const SignupScreen()),
+                        MaterialPageRoute(
+                          builder: (context) => const SignupScreen(),
+                        ),
                       );
                     },
                     child: Text(

@@ -73,8 +73,10 @@ class _SignupScreenState extends State<SignupScreen> {
     setState(() => _isLoading = true);
 
     try {
-      await FirebaseAuth.instance
-          .signInWithEmailAndPassword(email: email, password: password);
+      await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
       // Pop back to root so the StreamBuilder in main.dart can show HomeScreen.
       if (mounted) Navigator.of(context).popUntil((route) => route.isFirst);
     } on FirebaseAuthException catch (e) {
@@ -205,10 +207,7 @@ class _SignupScreenState extends State<SignupScreen> {
               Text(
                 l10n.eatWithConfidence,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 16,
-                  color: Color(0xFF64748B),
-                ),
+                style: const TextStyle(fontSize: 16, color: Color(0xFF64748B)),
               ),
 
               const SizedBox(height: 40),
@@ -239,7 +238,7 @@ class _SignupScreenState extends State<SignupScreen> {
               const SizedBox(height: 32),
 
               // Full Name field — only shown in Sign Up mode
-              if (!_isLoginMode) ...[  
+              if (!_isLoginMode) ...[
                 Text(
                   l10n.fullName,
                   style: const TextStyle(
@@ -258,8 +257,10 @@ class _SignupScreenState extends State<SignupScreen> {
                   decoration: InputDecoration(
                     hintText: l10n.fullNameHint,
                     hintStyle: const TextStyle(color: Color(0xFF94A3B8)),
-                    prefixIcon: const Icon(Icons.person_outline,
-                        color: Color(0xFF94A3B8)),
+                    prefixIcon: const Icon(
+                      Icons.person_outline,
+                      color: Color(0xFF94A3B8),
+                    ),
                     filled: true,
                     fillColor: Colors.white,
                     contentPadding: const EdgeInsets.symmetric(vertical: 16),
@@ -273,8 +274,10 @@ class _SignupScreenState extends State<SignupScreen> {
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide:
-                          const BorderSide(color: Color(0xFF13EC5B), width: 2),
+                      borderSide: const BorderSide(
+                        color: Color(0xFF13EC5B),
+                        width: 2,
+                      ),
                     ),
                   ),
                 ),
@@ -299,8 +302,10 @@ class _SignupScreenState extends State<SignupScreen> {
                 decoration: InputDecoration(
                   hintText: l10n.emailPlaceholder,
                   hintStyle: const TextStyle(color: Color(0xFF94A3B8)),
-                  prefixIcon:
-                      const Icon(Icons.email_outlined, color: Color(0xFF94A3B8)),
+                  prefixIcon: const Icon(
+                    Icons.email_outlined,
+                    color: Color(0xFF94A3B8),
+                  ),
                   filled: true,
                   fillColor: Colors.white,
                   contentPadding: const EdgeInsets.symmetric(vertical: 16),
@@ -314,8 +319,10 @@ class _SignupScreenState extends State<SignupScreen> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide:
-                        const BorderSide(color: Color(0xFF13EC5B), width: 2),
+                    borderSide: const BorderSide(
+                      color: Color(0xFF13EC5B),
+                      width: 2,
+                    ),
                   ),
                 ),
               ),
@@ -341,8 +348,10 @@ class _SignupScreenState extends State<SignupScreen> {
                 decoration: InputDecoration(
                   hintText: '••••••••',
                   hintStyle: const TextStyle(color: Color(0xFF94A3B8)),
-                  prefixIcon: const Icon(Icons.lock_outline,
-                      color: Color(0xFF94A3B8)),
+                  prefixIcon: const Icon(
+                    Icons.lock_outline,
+                    color: Color(0xFF94A3B8),
+                  ),
                   suffixIcon: IconButton(
                     icon: Icon(
                       _obscurePassword
@@ -367,8 +376,10 @@ class _SignupScreenState extends State<SignupScreen> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide:
-                        const BorderSide(color: Color(0xFF13EC5B), width: 2),
+                    borderSide: const BorderSide(
+                      color: Color(0xFF13EC5B),
+                      width: 2,
+                    ),
                   ),
                 ),
               ),
@@ -377,12 +388,15 @@ class _SignupScreenState extends State<SignupScreen> {
 
               // Submit Button
               ElevatedButton(
-                onPressed: _isLoading ? null : (_isLoginMode ? _signIn : _signUp),
+                onPressed: _isLoading
+                    ? null
+                    : (_isLoginMode ? _signIn : _signUp),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF13EC5B),
                   foregroundColor: Colors.white,
-                  disabledBackgroundColor:
-                      const Color(0xFF13EC5B).withOpacity(0.6),
+                  disabledBackgroundColor: const Color(
+                    0xFF13EC5B,
+                  ).withOpacity(0.6),
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   elevation: 0,
                   shape: RoundedRectangleBorder(
@@ -395,8 +409,9 @@ class _SignupScreenState extends State<SignupScreen> {
                         width: 20,
                         child: CircularProgressIndicator(
                           strokeWidth: 2.5,
-                          valueColor:
-                              AlwaysStoppedAnimation<Color>(Color(0xFF0F172A)),
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            Color(0xFF0F172A),
+                          ),
                         ),
                       )
                     : Row(
@@ -411,58 +426,66 @@ class _SignupScreenState extends State<SignupScreen> {
                             ),
                           ),
                           const SizedBox(width: 8),
-                          const Icon(Icons.arrow_forward,
-                              color: Color(0xFF0F172A), size: 18),
+                          const Icon(
+                            Icons.arrow_forward,
+                            color: Color(0xFF0F172A),
+                            size: 18,
+                          ),
                         ],
                       ),
               ),
 
               const SizedBox(height: 32),
 
-              // OR Divider
-              Row(
-                children: [
-                  Expanded(child: Divider(color: Colors.grey.shade300)),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Text(
-                      l10n.orText,
-                      style: const TextStyle(
-                          color: Color(0xFF94A3B8), fontSize: 13),
+              // Hidden for now: Google and Apple logins
+              if (false) ...[
+                // OR Divider
+                Row(
+                  children: [
+                    Expanded(child: Divider(color: Colors.grey.shade300)),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: Text(
+                        l10n.orText,
+                        style: const TextStyle(
+                          color: Color(0xFF94A3B8),
+                          fontSize: 13,
+                        ),
+                      ),
                     ),
-                  ),
-                  Expanded(child: Divider(color: Colors.grey.shade300)),
-                ],
-              ),
+                    Expanded(child: Divider(color: Colors.grey.shade300)),
+                  ],
+                ),
 
-              const SizedBox(height: 24),
+                const SizedBox(height: 24),
 
-              // Social Logins
-              Row(
-                children: [
-                  Expanded(
-                    child: _buildSocialButton(
-                      icon: Icons.g_mobiledata,
-                      label: l10n.google,
-                      iconColor: Colors.red,
-                      onPressed:
-                          _isLoading ? null : _signInWithGoogle,
+                // Social Logins
+                Row(
+                  children: [
+                    Expanded(
+                      child: _buildSocialButton(
+                        icon: Icons.g_mobiledata,
+                        label: l10n.google,
+                        iconColor: Colors.red,
+                        onPressed: _isLoading ? null : _signInWithGoogle,
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: _buildSocialButton(
-                      icon: Icons.apple,
-                      label: l10n.apple,
-                      iconColor: Colors.black,
-                      onPressed:
-                          _isLoading ? null : () {}, // TODO: Apple Sign-In
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: _buildSocialButton(
+                        icon: Icons.apple,
+                        label: l10n.apple,
+                        iconColor: Colors.black,
+                        onPressed: _isLoading
+                            ? null
+                            : () {}, // TODO: Apple Sign-In
+                      ),
                     ),
-                  ),
-                ],
-              ),
+                  ],
+                ),
 
-              const SizedBox(height: 32),
+                const SizedBox(height: 32),
+              ],
 
               // Toggle between Sign Up and Log In
               Row(
@@ -473,7 +496,9 @@ class _SignupScreenState extends State<SignupScreen> {
                         ? '${l10n.dontHaveAccount} '
                         : '${l10n.alreadyHaveAccount} ',
                     style: const TextStyle(
-                        color: Color(0xFF64748B), fontSize: 14),
+                      color: Color(0xFF64748B),
+                      fontSize: 14,
+                    ),
                   ),
                   GestureDetector(
                     onTap: _isLoading ? null : _toggleMode,
@@ -502,8 +527,11 @@ class _SignupScreenState extends State<SignupScreen> {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(Icons.verified_user,
-                        color: Color(0xFF13EC5B), size: 24),
+                    const Icon(
+                      Icons.verified_user,
+                      color: Color(0xFF13EC5B),
+                      size: 24,
+                    ),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(
@@ -512,9 +540,9 @@ class _SignupScreenState extends State<SignupScreen> {
                           Text(
                             l10n.securePrivate,
                             style: const TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.bold,
-                                color: Color(0xFF0F172A),
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                              color: Color(0xFF0F172A),
                             ),
                           ),
                           const SizedBox(height: 4),
@@ -540,13 +568,16 @@ class _SignupScreenState extends State<SignupScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   _buildImagePlaceholder(
-                      'https://images.unsplash.com/photo-1540420773420-3366772f4999?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80'),
+                    'https://images.unsplash.com/photo-1540420773420-3366772f4999?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80',
+                  ),
                   const SizedBox(width: 12),
                   _buildImagePlaceholder(
-                      'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80'),
+                    'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80',
+                  ),
                   const SizedBox(width: 12),
                   _buildImagePlaceholder(
-                      'https://images.unsplash.com/photo-1615486171161-fb26ebd3e3bd?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80'),
+                    'https://images.unsplash.com/photo-1615486171161-fb26ebd3e3bd?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80',
+                  ),
                 ],
               ),
 
@@ -586,9 +617,7 @@ class _SignupScreenState extends State<SignupScreen> {
         elevation: 0,
         side: const BorderSide(color: Color(0xFFE2E8F0)),
         padding: const EdgeInsets.symmetric(vertical: 16),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -597,10 +626,7 @@ class _SignupScreenState extends State<SignupScreen> {
           const SizedBox(width: 8),
           Text(
             label,
-            style: const TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
-            ),
+            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
           ),
         ],
       ),

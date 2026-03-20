@@ -9,10 +9,14 @@ import 'screens/scanner_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/discover_screen.dart';
 import 'screens/signup_screen.dart';
+import 'screens/allergy_selection_screen.dart';
+
+import 'package:safe_allergy/services/preferences_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await PreferencesService.init();
   OpenFoodAPIConfiguration.userAgent = UserAgent(name: 'SafeFood');
   runApp(const SafeFoodApp());
 }
@@ -43,10 +47,13 @@ class SafeFoodApp extends StatelessWidget {
               body: Center(child: CircularProgressIndicator()),
             );
           }
-          if (snapshot.hasData) {
-            return const HomeScreen();
+          if (!PreferencesService.hasSeenOnboarding) {
+            return const OnboardingScreen();
           }
-          return const OnboardingScreen();
+          if (!PreferencesService.hasCompletedSetup) {
+            return const AllergySelectionScreen();
+          }
+          return const HomeScreen();
         },
       ),
     );
@@ -75,10 +82,14 @@ class _HomeScreenState extends State<HomeScreen> {
         activeScreen = const DiscoverScreen();
         break;
       case 2:
-        activeScreen = const Center(child: Text("Saved feature coming soon..."));
+        activeScreen = const Center(
+          child: Text("Saved feature coming soon..."),
+        );
         break;
       case 3:
-        activeScreen = _isLoggedIn ? const ProfileScreen() : const SignupScreen();
+        activeScreen = _isLoggedIn
+            ? const ProfileScreen()
+            : const SignupScreen();
         break;
       default:
         activeScreen = _buildHomeContent(context);
@@ -296,7 +307,15 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
                 TextButton(
-                  onPressed: () {},
+                  onPressed: () async {
+                    await Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) =>
+                            const AllergySelectionScreen(isEditing: true),
+                      ),
+                    );
+                    setState(() {}); // Refresh after editing
+                  },
                   style: TextButton.styleFrom(
                     foregroundColor: const Color(0xFF10C44B),
                     padding: EdgeInsets.zero,
@@ -317,9 +336,10 @@ class _HomeScreenState extends State<HomeScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: Row(
               children: [
-                _buildAllergyChip('🥜', l10n.peanuts),
-                _buildAllergyChip('🥛', l10n.dairy),
-                _buildAllergyChip('🥚', l10n.eggs),
+                ...PreferencesService.selectedAllergies.map((allergy) {
+                  final emoji = PreferencesService.getEmojiForAllergy(allergy);
+                  return _buildAllergyChip(emoji, allergy);
+                }),
                 const SizedBox(width: 8),
                 Container(
                   height: 40,
@@ -330,7 +350,15 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   child: OutlinedButton.icon(
-                    onPressed: () {},
+                    onPressed: () async {
+                      await Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              const AllergySelectionScreen(isEditing: true),
+                        ),
+                      );
+                      setState(() {}); // Refresh after editing
+                    },
                     style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       side: BorderSide(
@@ -661,9 +689,14 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: <Widget>[
-            _buildNavItem(Icons.home, l10n.home, _currentIndex == 0, onTap: () {
-              setState(() => _currentIndex = 0);
-            }),
+            _buildNavItem(
+              Icons.home,
+              l10n.home,
+              _currentIndex == 0,
+              onTap: () {
+                setState(() => _currentIndex = 0);
+              },
+            ),
             _buildNavItem(
               Icons.explore,
               l10n.discover,
@@ -673,9 +706,14 @@ class _HomeScreenState extends State<HomeScreen> {
               },
             ),
             const SizedBox(width: 40), // Spacing for floating action button
-            _buildNavItem(Icons.bookmark, l10n.saved, _currentIndex == 2, onTap: () {
-              setState(() => _currentIndex = 2);
-            }),
+            _buildNavItem(
+              Icons.bookmark,
+              l10n.saved,
+              _currentIndex == 2,
+              onTap: () {
+                setState(() => _currentIndex = 2);
+              },
+            ),
             _buildNavItem(
               Icons.person,
               l10n.profile,
@@ -690,7 +728,12 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildNavItem(IconData icon, String label, bool isSelected, {VoidCallback? onTap}) {
+  Widget _buildNavItem(
+    IconData icon,
+    String label,
+    bool isSelected, {
+    VoidCallback? onTap,
+  }) {
     final color = isSelected ? const Color(0xFF10C44B) : Colors.grey[400];
     return InkWell(
       onTap: onTap ?? () {},

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:safe_allergy/main.dart';
+import 'package:safe_allergy/services/preferences_service.dart';
 
 class AllergySelectionScreen extends StatefulWidget {
-  const AllergySelectionScreen({super.key});
+  final bool isEditing;
+  const AllergySelectionScreen({super.key, this.isEditing = false});
 
   @override
   State<AllergySelectionScreen> createState() => _AllergySelectionScreenState();
@@ -13,16 +15,11 @@ class _AllergySelectionScreenState extends State<AllergySelectionScreen> {
   final List<String> _selectedAllergies = [];
   String _searchQuery = '';
 
-  final List<Map<String, dynamic>> _allergies = [
-    {'name': 'Dairy', 'icon': Icons.water_drop},
-    {'name': 'Peanuts', 'icon': Icons.eco},
-    {'name': 'Gluten', 'icon': Icons.grass},
-    {'name': 'Shellfish', 'icon': Icons.set_meal},
-    {'name': 'Eggs', 'icon': Icons.egg},
-    {'name': 'Soy', 'icon': Icons.spa},
-    {'name': 'Tree Nuts', 'icon': Icons.park},
-    {'name': 'Other', 'icon': Icons.more_horiz},
-  ];
+  @override
+  void initState() {
+    super.initState();
+    _selectedAllergies.addAll(PreferencesService.selectedAllergies);
+  }
 
   void _toggleAllergy(String name) {
     setState(() {
@@ -41,7 +38,7 @@ class _AllergySelectionScreenState extends State<AllergySelectionScreen> {
     final textColor = isDark ? Colors.white : const Color(0xFF111813);
     final subTextColor = isDark ? Colors.grey[400] : const Color(0xFF4B5563);
 
-    final filteredAllergies = _allergies
+    final filteredAllergies = PreferencesService.allergyData
         .where(
           (allergy) => allergy['name'].toString().toLowerCase().contains(
             _searchQuery.toLowerCase(),
@@ -60,7 +57,7 @@ class _AllergySelectionScreenState extends State<AllergySelectionScreen> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          'Onboarding',
+          widget.isEditing ? 'Edit Allergies' : 'Onboarding',
           style: TextStyle(
             color: textColor,
             fontSize: 18,
@@ -72,18 +69,19 @@ class _AllergySelectionScreenState extends State<AllergySelectionScreen> {
         child: Column(
           children: [
             // Page Indicator
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 16.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  _buildDot(false, isDark),
-                  _buildDot(false, isDark),
-                  _buildDot(false, isDark),
-                  _buildDot(true, isDark), // Active dash
-                ],
+            if (!widget.isEditing)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 16.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    _buildDot(false, isDark),
+                    _buildDot(false, isDark),
+                    _buildDot(false, isDark),
+                    _buildDot(true, isDark), // Active dash
+                  ],
+                ),
               ),
-            ),
 
             Expanded(
               child: SingleChildScrollView(
@@ -263,13 +261,21 @@ class _AllergySelectionScreenState extends State<AllergySelectionScreen> {
                     height: 56,
                     child: ElevatedButton(
                       onPressed: () {
-                        // Navigate to Home
-                        Navigator.of(context).pushAndRemoveUntil(
-                          MaterialPageRoute(
-                            builder: (context) => const HomeScreen(),
-                          ),
-                          (route) => false,
-                        );
+                        PreferencesService.selectedAllergies =
+                            _selectedAllergies;
+                        PreferencesService.hasCompletedSetup = true;
+
+                        if (widget.isEditing) {
+                          Navigator.pop(context, true);
+                        } else {
+                          // Navigate to Home
+                          Navigator.of(context).pushAndRemoveUntil(
+                            MaterialPageRoute(
+                              builder: (context) => const HomeScreen(),
+                            ),
+                            (route) => false,
+                          );
+                        }
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: _primaryColor,
@@ -281,16 +287,17 @@ class _AllergySelectionScreenState extends State<AllergySelectionScreen> {
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
-                        children: const [
+                        children: [
                           Text(
-                            'Get Started',
-                            style: TextStyle(
+                            widget.isEditing ? 'Save' : 'Get Started',
+                            style: const TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-                          SizedBox(width: 8),
-                          Icon(Icons.arrow_forward),
+                          if (!widget.isEditing) const SizedBox(width: 8),
+                          if (!widget.isEditing)
+                            const Icon(Icons.arrow_forward),
                         ],
                       ),
                     ),

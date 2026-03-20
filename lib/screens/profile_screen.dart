@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
+import 'package:safe_allergy/services/preferences_service.dart';
+import 'package:safe_allergy/screens/allergy_selection_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -27,7 +29,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: Text(l10n.cancel, style: const TextStyle(color: Colors.grey)),
+            child: Text(
+              l10n.cancel,
+              style: const TextStyle(color: Colors.grey),
+            ),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
@@ -42,14 +47,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ],
       ),
     );
-    // Wait, I should probably check if I added a "Logout" key. 
+    // Wait, I should probably check if I added a "Logout" key.
     // I added "logoutConfirmTitle" and "logoutConfirmMessage".
     // "logInText" is "تسجيل الدخول". I should use "logout" if I have it.
     // Let me check my arb files again.
   }
   // I actually didn't add a specific "Log Out" button text key, let me add it to the arb files.
   // Oh wait, I see "logInText" but not "logOutText".
-  
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -162,7 +167,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
               child: Text(
                 l10n.changePhoto,
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 14,
+                ),
               ),
             ),
             const SizedBox(height: 32),
@@ -190,39 +198,44 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   Wrap(
                     spacing: 12,
                     runSpacing: 12,
-                    children: [
-                      _buildChip(
-                        l10n.peanuts,
-                        Icons.bakery_dining,
-                        const Color(0xFFFFEBEE),
-                        Colors.red,
-                      ),
-                      _buildChip(
-                        l10n.dairy,
-                        Icons.water_drop,
-                        const Color(0xFFFFF3E0),
-                        Colors.orange,
-                      ),
-                      _buildChip(
-                        l10n.shellfish,
-                        Icons.set_meal,
-                        const Color(0xFFF5F5F5),
-                        Colors.blueGrey,
-                      ),
-                      _buildChip(
-                        l10n.gluten,
-                        Icons.grass,
-                        const Color(0xFFF5F5F5),
-                        Colors.blueGrey,
-                      ),
-                    ],
+                    children: PreferencesService.selectedAllergies.isEmpty
+                        ? [
+                            Text(
+                              'No allergies selected',
+                              style: TextStyle(color: Colors.grey[600]),
+                            ),
+                          ]
+                        : PreferencesService.selectedAllergies.map((allergy) {
+                            final data = PreferencesService.allergyData
+                                .firstWhere(
+                                  (a) => a['name'] == allergy,
+                                  orElse: () => {
+                                    'name': allergy,
+                                    'icon': Icons.info,
+                                  },
+                                );
+                            return _buildChip(
+                              allergy,
+                              data['icon'] as IconData,
+                              const Color(0xFFF5F5F5),
+                              Colors.blueGrey,
+                            );
+                          }).toList(),
                   ),
                   const SizedBox(height: 16),
                   SizedBox(
                     width: double.infinity,
                     height: 50,
                     child: ElevatedButton.icon(
-                      onPressed: () {},
+                      onPressed: () async {
+                        await Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                const AllergySelectionScreen(isEditing: true),
+                          ),
+                        );
+                        setState(() {}); // Refresh local UI after saving
+                      },
                       icon: const Icon(Icons.add_circle, color: Colors.white),
                       label: Text(
                         l10n.addNewAllergy,

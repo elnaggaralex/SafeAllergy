@@ -25,7 +25,11 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     // We maintain a mapping to update the selected filter correctly
     final filters = [
       {'label': l10n.nutFree, 'icon': Icons.check_circle, 'key': 'Nut-Free'},
-      {'label': l10n.glutenFree, 'icon': Icons.keyboard_arrow_down, 'key': 'Gluten-Free'},
+      {
+        'label': l10n.glutenFree,
+        'icon': Icons.keyboard_arrow_down,
+        'key': 'Gluten-Free',
+      },
       {'label': l10n.dairyFree, 'icon': null, 'key': 'Dairy-Free'},
     ];
 
@@ -79,7 +83,10 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                   },
                   decoration: InputDecoration(
                     hintText: l10n.searchSafeRestaurants,
-                    hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14),
+                    hintStyle: TextStyle(
+                      color: Colors.grey.shade400,
+                      fontSize: 14,
+                    ),
                     prefixIcon: Icon(Icons.search, color: Colors.grey.shade400),
                     border: InputBorder.none,
                     contentPadding: const EdgeInsets.symmetric(vertical: 14),
@@ -172,9 +179,9 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Opening map...')),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(const SnackBar(content: Text('Opening map...')));
         },
         backgroundColor: const Color(0xFF13EC5B),
         elevation: 4,
@@ -192,7 +199,12 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     );
   }
 
-  Widget _buildFilterChip(String label, bool isSelected, IconData? suffixIcon, {required VoidCallback onTap}) {
+  Widget _buildFilterChip(
+    String label,
+    bool isSelected,
+    IconData? suffixIcon, {
+    required VoidCallback onTap,
+  }) {
     return GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
@@ -239,9 +251,9 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   }) {
     return GestureDetector(
       onTap: () {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Opening details for $title')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Opening details for $title')));
       },
       behavior: HitTestBehavior.opaque,
       child: Container(
@@ -261,8 +273,11 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                   // Badge
                   Row(
                     children: [
-                      const Icon(Icons.verified,
-                          color: Color(0xFF13EC5B), size: 14),
+                      const Icon(
+                        Icons.verified,
+                        color: Color(0xFF13EC5B),
+                        size: 14,
+                      ),
                       const SizedBox(width: 4),
                       Text(
                         l10n.safeFoodVerified,
@@ -294,19 +309,25 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                       const SizedBox(width: 4),
                       Text(
                         rating,
-                        style:
-                            TextStyle(color: Colors.grey.shade600, fontSize: 13),
+                        style: TextStyle(
+                          color: Colors.grey.shade600,
+                          fontSize: 13,
+                        ),
                       ),
                       const SizedBox(width: 4),
                       Text(
                         reviews,
-                        style:
-                            TextStyle(color: Colors.grey.shade600, fontSize: 12),
+                        style: TextStyle(
+                          color: Colors.grey.shade600,
+                          fontSize: 12,
+                        ),
                       ),
                       Text(
                         ' • $distance',
-                        style:
-                            TextStyle(color: Colors.grey.shade600, fontSize: 13),
+                        style: TextStyle(
+                          color: Colors.grey.shade600,
+                          fontSize: 13,
+                        ),
                       ),
                     ],
                   ),
@@ -321,7 +342,9 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                           foregroundColor: Colors.white,
                           elevation: 0,
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 16, vertical: 0),
+                            horizontal: 16,
+                            vertical: 0,
+                          ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -330,7 +353,9 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                         child: Text(
                           l10n.viewDetails,
                           style: const TextStyle(
-                              fontWeight: FontWeight.bold, fontSize: 13),
+                            fontWeight: FontWeight.bold,
+                            fontSize: 13,
+                          ),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -342,8 +367,11 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: IconButton(
-                          icon: const Icon(Icons.favorite,
-                              color: Colors.blueGrey, size: 18),
+                          icon: const Icon(
+                            Icons.favorite,
+                            color: Colors.blueGrey,
+                            size: 18,
+                          ),
                           onPressed: () {},
                           padding: EdgeInsets.zero,
                         ),

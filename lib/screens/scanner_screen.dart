@@ -674,7 +674,6 @@ class _ScannerScreenState extends State<ScannerScreen>
                 ],
               ),
             ),
-
           ],
         ),
       ),
@@ -732,18 +731,14 @@ class _ScannerScreenState extends State<ScannerScreen>
           _buildBottomControl(
             const CircleAvatar(
               radius: 12,
-              backgroundImage: NetworkImage(
-                'https://i.pravatar.cc/150?img=11',
-              ),
+              backgroundImage: NetworkImage('https://i.pravatar.cc/150?img=11'),
             ),
             l10n.profile,
             isDark,
             onTap: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(
-                  builder: (_) => const ProfileScreen(),
-                ),
+                MaterialPageRoute(builder: (_) => const ProfileScreen()),
               );
             },
           ),
