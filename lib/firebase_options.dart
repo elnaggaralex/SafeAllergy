@@ -50,21 +50,21 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyA0Xe8x3KQj-kXqpDhYvv5AH3_96F-c06s',
-    appId: '1:767760661542:android:e5d85e7b46a1a68e85bae7',
-    messagingSenderId: '767760661542',
-    projectId: 'safefood-10016',
-    storageBucket: 'safefood-10016.firebasestorage.app',
+    apiKey: 'AIzaSyBWeYQbk_Ovf8zDWHTS7yOgRpOLP5CYuNE',
+    appId: '1:918108027355:android:984efb46ca23b274a8cffe',
+    messagingSenderId: '918108027355',
+    projectId: 'safeallergy-61ab7',
+    storageBucket: 'safeallergy-61ab7.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyAWxV2ApA13SJmZe-KH_TO6E3EoFtZZbqE',
-    appId: '1:767760661542:ios:fc8528894bfaff9885bae7',
-    messagingSenderId: '767760661542',
-    projectId: 'safefood-10016',
-    storageBucket: 'safefood-10016.firebasestorage.app',
-    iosClientId: '767760661542-qe4n0g9h5u29n4av40p5ohgcs4fq5tld.apps.googleusercontent.com',
-    iosBundleId: 'com.example.safefoodHome',
+    apiKey: 'AIzaSyBubo5ODUI7OFBY2zlns801w0RiK1pHRFA',
+    appId: '1:918108027355:ios:bad0cf6566d29b50a8cffe',
+    messagingSenderId: '918108027355',
+    projectId: 'safeallergy-61ab7',
+    storageBucket: 'safeallergy-61ab7.firebasestorage.app',
+    iosClientId: '918108027355-d3emm69smh6p4dmk4d3df2npfkt3jao8.apps.googleusercontent.com',
+    iosBundleId: 'com.example.safeallergy',
   );
 
 }
