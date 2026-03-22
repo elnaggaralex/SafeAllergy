@@ -114,5 +114,11 @@
     "logOutText": "Log Out",
     "noSavedItemsTitle": "No saved items yet",
     "noSavedItemsDesc": "Save your favorite safe restaurants and products to find them easily later.",
-    "startExploring": "Start Exploring"
+    "startExploring": "Start Exploring",
+    "restaurants": "Restaurants",
+    "products": "Products",
+    "savedRestaurants": "Favorite Restaurants",
+    "savedProducts": "Saved Products",
+    "noSavedRestaurants": "No saved restaurants yet",
+    "noSavedProducts": "No saved products yet"
 }

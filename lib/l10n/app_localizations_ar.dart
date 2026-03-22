@@ -330,4 +330,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get startExploring => 'ابدأ الاستكشاف';
+
+  @override
+  String get restaurants => 'المطاعم';
+
+  @override
+  String get products => 'المنتجات';
+
+  @override
+  String get savedRestaurants => 'المطاعم المفضلة';
+
+  @override
+  String get savedProducts => 'المنتجات المحفوظة';
+
+  @override
+  String get noSavedRestaurants => 'لا توجد مطاعم محفوظة بعد';
+
+  @override
+  String get noSavedProducts => 'لا توجد منتجات محفوظة بعد';
 }

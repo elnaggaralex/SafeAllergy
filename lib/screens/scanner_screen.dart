@@ -5,6 +5,7 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:safe_allergy/screens/product_details_screen.dart';
 import 'package:safe_allergy/screens/profile_screen.dart';
 import 'package:safe_allergy/services/food_service.dart';
+import 'package:safe_allergy/services/saved_service.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 
 class ScannerScreen extends StatefulWidget {
@@ -24,6 +25,7 @@ class _ScannerScreenState extends State<ScannerScreen>
   bool _isLoading = false;
   String? _errorMessage;
   bool _isPanelVisible = false;
+  bool _isSaved = false;
 
   final Color _primaryColor = const Color(0xFF13EC5B);
 
@@ -402,6 +404,7 @@ class _ScannerScreenState extends State<ScannerScreen>
       _errorMessage = null;
       _detectedProduct = null;
       _isPanelVisible = true;
+      _isSaved = false;
     });
 
     try {
@@ -409,19 +412,22 @@ class _ScannerScreenState extends State<ScannerScreen>
       final product = await FoodService.getProduct(barcode);
       if (!mounted) return;
 
-      setState(() {
-        _isLoading = false;
-        if (product != null) {
-          debugPrint('Product successfully fetched: ${product.productName}');
+      if (product != null) {
+        final alreadySaved = await SavedService.isProductSaved(barcode);
+        if (!mounted) return;
+        setState(() {
+          _isLoading = false;
           _detectedProduct = product;
-        } else {
-          debugPrint('Product fetch returned null for barcode: $barcode');
+          _isSaved = alreadySaved;
+        });
+      } else {
+        setState(() {
+          _isLoading = false;
           _errorMessage = 'Product not found';
-        }
-      });
+        });
+      }
     } catch (e) {
       if (!mounted) return;
-      debugPrint('Exception during fetch: $e');
       setState(() {
         _isLoading = false;
         _errorMessage = 'Error fetching product';
@@ -633,7 +639,64 @@ class _ScannerScreenState extends State<ScannerScreen>
                         ),
                       ],
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 16),
+
+                    // Save button
+                    SizedBox(
+                      width: double.infinity,
+                      height: 48,
+                      child: OutlinedButton.icon(
+                        onPressed: _detectedProduct == null
+                            ? null
+                            : () async {
+                                final barcode =
+                                    _detectedProduct!.barcode ?? '';
+                                final sp = SavedProduct(
+                                  name: _detectedProduct!.productName ??
+                                      'Unknown Product',
+                                  brand: _detectedProduct!.brands ??
+                                      'Unknown Brand',
+                                  imageUrl:
+                                      _detectedProduct!.imageFrontUrl,
+                                  barcode: barcode,
+                                  tags: [],
+                                );
+                                await SavedService.toggleProduct(sp);
+                                final saved =
+                                    await SavedService.isProductSaved(
+                                        barcode);
+                                if (mounted) {
+                                  setState(() => _isSaved = saved);
+                                  ScaffoldMessenger.of(context)
+                                      .showSnackBar(SnackBar(
+                                    content: Text(saved
+                                        ? 'تم الحفظ في المحفوظات'
+                                        : 'تم الإزالة من المحفوظات'),
+                                    duration:
+                                        const Duration(seconds: 2),
+                                  ));
+                                }
+                              },
+                        icon: Icon(
+                          _isSaved
+                              ? Icons.favorite
+                              : Icons.favorite_border,
+                          color: _primaryColor,
+                        ),
+                        label: Text(
+                          _isSaved ? 'محفوظ' : 'احفظ المنتج',
+                          style: TextStyle(color: _primaryColor),
+                        ),
+                        style: OutlinedButton.styleFrom(
+                          side: BorderSide(color: _primaryColor),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 16),
                   ],
 
                   // View Full list Button

@@ -709,6 +709,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start Exploring'**
   String get startExploring;
+
+  /// No description provided for @restaurants.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurants'**
+  String get restaurants;
+
+  /// No description provided for @products.
+  ///
+  /// In en, this message translates to:
+  /// **'Products'**
+  String get products;
+
+  /// No description provided for @savedRestaurants.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite Restaurants'**
+  String get savedRestaurants;
+
+  /// No description provided for @savedProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved Products'**
+  String get savedProducts;
+
+  /// No description provided for @noSavedRestaurants.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved restaurants yet'**
+  String get noSavedRestaurants;
+
+  /// No description provided for @noSavedProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved products yet'**
+  String get noSavedProducts;
 }
 
 class _AppLocalizationsDelegate

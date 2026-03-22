@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
+import 'package:safe_allergy/services/saved_service.dart';
 
 class DiscoverScreen extends StatefulWidget {
   final VoidCallback? onBack;
@@ -10,6 +11,69 @@ class DiscoverScreen extends StatefulWidget {
 }
 
 class _DiscoverScreenState extends State<DiscoverScreen> {
+  // Tracks which restaurants are saved in this session
+  final Map<String, bool> _savedState = {};
+
+  static const _primary = Color(0xFF13EC5B);
+
+  // Static restaurant data
+  static const _restaurants = [
+    {
+      'title': 'Sweet Safety Bakery',
+      'subtitle': 'صحي، نباتي',
+      'rating': '4.9',
+      'reviews': '(120 reviews)',
+      'distance': '0.8 mi',
+    },
+    {
+      'title': 'The Wheatless Kitchen',
+      'subtitle': 'خالٍ من الجلوتين، عضوي',
+      'rating': '4.7',
+      'reviews': '(85 reviews)',
+      'distance': '1.2 mi',
+    },
+    {
+      'title': 'Nut-Free Pizza Co.',
+      'subtitle': 'خالٍ من المكسرات',
+      'rating': '4.8',
+      'reviews': '(210 reviews)',
+      'distance': '1.5 mi',
+    },
+    {
+      'title': 'Green Deli Market',
+      'subtitle': 'طازج، عضوي',
+      'rating': '4.5',
+      'reviews': '(64 reviews)',
+      'distance': '2.1 mi',
+    },
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSavedStates();
+  }
+
+  Future<void> _loadSavedStates() async {
+    for (final r in _restaurants) {
+      final saved = await SavedService.isRestaurantSaved(r['title']!);
+      if (mounted) {
+        setState(() => _savedState[r['title']!] = saved);
+      }
+    }
+  }
+
+  Future<void> _toggleSave(Map<String, String> restaurant) async {
+    final r = SavedRestaurant(
+      title: restaurant['title']!,
+      subtitle: '${restaurant['subtitle']} • ${restaurant['distance']}',
+      rating: restaurant['rating']!,
+      distance: restaurant['distance']!,
+    );
+    await SavedService.toggleRestaurant(r);
+    final isSaved = await SavedService.isRestaurantSaved(r.title);
+    if (mounted) setState(() => _savedState[r.title] = isSaved);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -48,8 +112,6 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 16),
-
-              // Section Title
               Text(
                 l10n.nearbySafeChoices,
                 style: const TextStyle(
@@ -59,60 +121,28 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                 ),
               ),
               const SizedBox(height: 16),
-
-              // List of choices
-              _buildRestaurantCard(
-                l10n,
-                title: 'Sweet Safety Bakery',
-                rating: '4.9',
-                reviews: '(120 reviews)',
-                distance: '0.8 mi',
-              ),
-              const SizedBox(height: 16),
-              _buildRestaurantCard(
-                l10n,
-                title: 'The Wheatless Kitchen',
-                rating: '4.7',
-                reviews: '(85 reviews)',
-                distance: '1.2 mi',
-              ),
-              const SizedBox(height: 16),
-              _buildRestaurantCard(
-                l10n,
-                title: 'Nut-Free Pizza Co.',
-                rating: '4.8',
-                reviews: '(210 reviews)',
-                distance: '1.5 mi',
-              ),
-              const SizedBox(height: 16),
-              _buildRestaurantCard(
-                l10n,
-                title: 'Green Deli Market',
-                rating: '4.5',
-                reviews: '(64 reviews)',
-                distance: '2.1 mi',
-              ),
+              ..._restaurants.map((r) => Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: _buildRestaurantCard(l10n, r),
+                  )),
               const SizedBox(height: 24),
             ],
           ),
         ),
       ),
-
     );
   }
 
   Widget _buildRestaurantCard(
-    AppLocalizations l10n, {
-    required String title,
-    required String rating,
-    required String reviews,
-    required String distance,
-  }) {
+      AppLocalizations l10n, Map<String, String> restaurant) {
+    final title = restaurant['title']!;
+    final isSaved = _savedState[title] ?? false;
+
     return GestureDetector(
       onTap: () {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Opening details for $title')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Opening details for $title')),
+        );
       },
       behavior: HitTestBehavior.opaque,
       child: Container(
@@ -132,16 +162,13 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                   // Badge
                   Row(
                     children: [
-                      const Icon(
-                        Icons.verified,
-                        color: Color(0xFF13EC5B),
-                        size: 14,
-                      ),
+                      const Icon(Icons.verified,
+                          color: _primary, size: 14),
                       const SizedBox(width: 4),
                       Text(
                         l10n.safeFoodVerified,
                         style: const TextStyle(
-                          color: Color(0xFF13EC5B),
+                          color: _primary,
                           fontWeight: FontWeight.bold,
                           fontSize: 10,
                           letterSpacing: 0.5,
@@ -150,7 +177,6 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                     ],
                   ),
                   const SizedBox(height: 8),
-                  // Title
                   Text(
                     title,
                     style: const TextStyle(
@@ -160,50 +186,33 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                     ),
                   ),
                   const SizedBox(height: 6),
-                  // Rating and Details
                   Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       const Icon(Icons.star, color: Colors.amber, size: 14),
                       const SizedBox(width: 4),
-                      Text(
-                        rating,
-                        style: TextStyle(
-                          color: Colors.grey.shade600,
-                          fontSize: 13,
-                        ),
-                      ),
+                      Text(restaurant['rating']!,
+                          style: TextStyle(
+                              color: Colors.grey.shade600, fontSize: 13)),
                       const SizedBox(width: 4),
-                      Text(
-                        reviews,
-                        style: TextStyle(
-                          color: Colors.grey.shade600,
-                          fontSize: 12,
-                        ),
-                      ),
-                      Text(
-                        ' • $distance',
-                        style: TextStyle(
-                          color: Colors.grey.shade600,
-                          fontSize: 13,
-                        ),
-                      ),
+                      Text(restaurant['reviews']!,
+                          style: TextStyle(
+                              color: Colors.grey.shade600, fontSize: 12)),
+                      Text(' • ${restaurant['distance']}',
+                          style: TextStyle(
+                              color: Colors.grey.shade600, fontSize: 13)),
                     ],
                   ),
                   const SizedBox(height: 12),
-                  // Buttons
                   Row(
                     children: [
                       ElevatedButton(
                         onPressed: () {},
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF13EC5B),
+                          backgroundColor: _primary,
                           foregroundColor: Colors.white,
                           elevation: 0,
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 0,
-                          ),
+                              horizontal: 16, vertical: 0),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -212,27 +221,28 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                         child: Text(
                           l10n.viewDetails,
                           style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 13,
-                          ),
+                              fontWeight: FontWeight.bold, fontSize: 13),
                         ),
                       ),
                       const SizedBox(width: 8),
-                      Container(
-                        width: 36,
-                        height: 36,
-                        decoration: BoxDecoration(
-                          color: Colors.grey.shade100,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: IconButton(
-                          icon: const Icon(
-                            Icons.favorite,
-                            color: Colors.blueGrey,
+                      GestureDetector(
+                        onTap: () => _toggleSave(restaurant),
+                        child: Container(
+                          width: 36,
+                          height: 36,
+                          decoration: BoxDecoration(
+                            color: isSaved
+                                ? _primary.withOpacity(0.12)
+                                : Colors.grey.shade100,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Icon(
+                            isSaved
+                                ? Icons.favorite
+                                : Icons.favorite_border,
+                            color: isSaved ? _primary : Colors.blueGrey,
                             size: 18,
                           ),
-                          onPressed: () {},
-                          padding: EdgeInsets.zero,
                         ),
                       ),
                     ],
@@ -241,7 +251,6 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
               ),
             ),
             const SizedBox(width: 12),
-            // Placeholder Image to prevent rendering/network delays
             Container(
               width: 100,
               height: 100,
@@ -250,11 +259,8 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: Colors.grey.shade200),
               ),
-              child: Icon(
-                Icons.restaurant,
-                size: 32,
-                color: Colors.grey.shade400,
-              ),
+              child: Icon(Icons.restaurant,
+                  size: 32, color: Colors.grey.shade400),
             ),
           ],
         ),

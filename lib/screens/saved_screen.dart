@@ -1,14 +1,53 @@
 import 'package:flutter/material.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
+import 'package:safe_allergy/services/saved_service.dart';
 
-class SavedScreen extends StatelessWidget {
+class SavedScreen extends StatefulWidget {
   final VoidCallback? onExplore;
-
   const SavedScreen({super.key, this.onExplore});
+
+  @override
+  State<SavedScreen> createState() => _SavedScreenState();
+}
+
+class _SavedScreenState extends State<SavedScreen> {
+  List<SavedRestaurant> _restaurants = [];
+  List<SavedProduct> _products = [];
+  bool _loading = true;
+
+  static const _primary = Color(0xFF13EC5B);
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final restaurants = await SavedService.getRestaurants();
+    final products = await SavedService.getProducts();
+    if (!mounted) return;
+    setState(() {
+      _restaurants = restaurants;
+      _products = products;
+      _loading = false;
+    });
+  }
+
+  Future<void> _unsaveRestaurant(String title) async {
+    await SavedService.unsaveRestaurant(title);
+    setState(() => _restaurants.removeWhere((r) => r.title == title));
+  }
+
+  Future<void> _unsaveProduct(String barcode) async {
+    await SavedService.unsaveProduct(barcode);
+    setState(() => _products.removeWhere((p) => p.barcode == barcode));
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final bool hasAny = _restaurants.isNotEmpty || _products.isNotEmpty;
 
     return Scaffold(
       backgroundColor: const Color(0xFFF6F8F6),
@@ -16,20 +55,6 @@ class SavedScreen extends StatelessWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
         centerTitle: true,
-        leading: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Container(
-            decoration: BoxDecoration(
-              color: const Color(0xFF13EC5B).withOpacity(0.15),
-              shape: BoxShape.circle,
-            ),
-            child: const Icon(
-              Icons.settings_outlined,
-              color: Color(0xFF13EC5B),
-              size: 20,
-            ),
-          ),
-        ),
         title: Text(
           l10n.saved,
           style: const TextStyle(
@@ -39,141 +64,346 @@ class SavedScreen extends StatelessWidget {
           ),
         ),
       ),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 32.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              // Illustration
-              SizedBox(
-                width: 200,
-                height: 200,
-                child: Stack(
-                  alignment: Alignment.center,
+      body: _loading
+          ? const Center(child: CircularProgressIndicator())
+          : hasAny
+              ? _buildList(l10n)
+              : _buildEmptyState(l10n),
+    );
+  }
+
+  // ── Combined list ───────────────────────────────────────────────────────────
+
+  Widget _buildList(AppLocalizations l10n) {
+    final items = <Widget>[];
+
+    if (_restaurants.isNotEmpty) {
+      items.add(_buildSectionHeader(l10n.savedRestaurants));
+      for (final r in _restaurants) {
+        items.add(_buildRestaurantTile(r));
+        items.add(const SizedBox(height: 12));
+      }
+    }
+
+    if (_products.isNotEmpty) {
+      if (_restaurants.isNotEmpty) items.add(const SizedBox(height: 8));
+      items.add(_buildSectionHeader(l10n.savedProducts));
+      for (final p in _products) {
+        items.add(_buildProductTile(p));
+        items.add(const SizedBox(height: 12));
+      }
+    }
+
+    return ListView(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      children: items,
+    );
+  }
+
+  Widget _buildSectionHeader(String title) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12, right: 4, left: 4),
+      child: Text(
+        title,
+        textDirection: TextDirection.rtl,
+        style: const TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.bold,
+          color: Colors.black87,
+        ),
+      ),
+    );
+  }
+
+  // ── Restaurant tile ─────────────────────────────────────────────────────────
+
+  Widget _buildRestaurantTile(SavedRestaurant r) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.grey.shade200),
+      ),
+      child: Row(
+        children: [
+          // Unsave heart
+          GestureDetector(
+            onTap: () => _unsaveRestaurant(r.title),
+            child: const Padding(
+              padding: EdgeInsets.only(right: 12),
+              child: Icon(Icons.favorite, color: _primary, size: 26),
+            ),
+          ),
+          // Info
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  r.title,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 15,
+                    color: Colors.black87,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  r.subtitle,
+                  style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                ),
+                const SizedBox(height: 6),
+                Row(
                   children: [
-                    // Outer green circle background
-                    Container(
-                      width: 200,
-                      height: 200,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF13EC5B).withOpacity(0.12),
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    // White card with heart
-                    Positioned(
-                      top: 20,
-                      right: 20,
-                      child: Container(
-                        width: 120,
-                        height: 120,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(20),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.08),
-                              blurRadius: 16,
-                              offset: const Offset(0, 6),
-                            ),
-                          ],
-                        ),
-                        child: const Center(
-                          child: Icon(
-                            Icons.favorite,
-                            color: Color(0xFF13EC5B),
-                            size: 52,
-                          ),
-                        ),
-                      ),
-                    ),
-                    // Green restaurant card
-                    Positioned(
-                      bottom: 16,
-                      left: 16,
-                      child: Container(
-                        width: 64,
-                        height: 64,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF13EC5B),
-                          borderRadius: BorderRadius.circular(14),
-                          boxShadow: [
-                            BoxShadow(
-                              color: const Color(0xFF13EC5B).withOpacity(0.4),
-                              blurRadius: 12,
-                              offset: const Offset(0, 4),
-                            ),
-                          ],
-                        ),
-                        child: const Center(
-                          child: Icon(
-                            Icons.restaurant,
-                            color: Colors.white,
-                            size: 30,
-                          ),
-                        ),
+                    const Icon(Icons.verified, color: _primary, size: 13),
+                    const SizedBox(width: 4),
+                    const Text(
+                      'معتمد آمن',
+                      style: TextStyle(
+                        color: _primary,
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
                   ],
                 ),
-              ),
-              const SizedBox(height: 36),
-              // Title
-              Text(
-                l10n.noSavedItemsTitle,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black87,
-                  height: 1.3,
+              ],
+            ),
+          ),
+          // Placeholder image
+          Container(
+            width: 72,
+            height: 72,
+            decoration: BoxDecoration(
+              color: Colors.grey.shade100,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: Colors.grey.shade200),
+            ),
+            child: Icon(Icons.restaurant, size: 28, color: Colors.grey.shade400),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ── Product tile ────────────────────────────────────────────────────────────
+
+  Widget _buildProductTile(SavedProduct p) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.grey.shade200),
+      ),
+      child: Row(
+        children: [
+          // Unsave heart
+          GestureDetector(
+            onTap: () => _unsaveProduct(p.barcode),
+            child: const Padding(
+              padding: EdgeInsets.only(right: 12),
+              child: Icon(Icons.favorite, color: _primary, size: 26),
+            ),
+          ),
+          // Info
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  p.name,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 15,
+                    color: Colors.black87,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 12),
-              // Subtitle
-              Text(
-                l10n.noSavedItemsDesc,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 15,
-                  color: Colors.grey[600],
-                  height: 1.5,
+                const SizedBox(height: 4),
+                Text(
+                  p.brand,
+                  style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
-              ),
-              const SizedBox(height: 40),
-              // CTA Button
-              SizedBox(
-                width: double.infinity,
-                height: 54,
-                child: ElevatedButton(
-                  onPressed: onExplore,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF13EC5B),
-                    foregroundColor: Colors.black87,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
+                if (p.tags.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 6,
+                    children: p.tags
+                        .map(
+                          (tag) => Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 3),
+                            decoration: BoxDecoration(
+                              color: _primary.withOpacity(0.15),
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Text(
+                              tag,
+                              style: const TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF0DAB41),
+                              ),
+                            ),
+                          ),
+                        )
+                        .toList(),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          // Product image or placeholder
+          Container(
+            width: 72,
+            height: 72,
+            decoration: BoxDecoration(
+              color: Colors.grey.shade100,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: Colors.grey.shade200),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: p.imageUrl != null
+                ? Image.network(
+                    p.imageUrl!,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => Icon(
+                      Icons.inventory_2_outlined,
+                      size: 28,
+                      color: Colors.grey.shade400,
+                    ),
+                  )
+                : Icon(Icons.inventory_2_outlined,
+                    size: 28, color: Colors.grey.shade400),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ── Empty state ─────────────────────────────────────────────────────────────
+
+  Widget _buildEmptyState(AppLocalizations l10n) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 32.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SizedBox(
+              width: 200,
+              height: 200,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Container(
+                    width: 200,
+                    height: 200,
+                    decoration: BoxDecoration(
+                      color: _primary.withOpacity(0.12),
+                      shape: BoxShape.circle,
                     ),
                   ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        l10n.startExploring,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
+                  Positioned(
+                    top: 20,
+                    right: 20,
+                    child: Container(
+                      width: 120,
+                      height: 120,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(20),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.08),
+                            blurRadius: 16,
+                            offset: const Offset(0, 6),
+                          ),
+                        ],
                       ),
-                      const SizedBox(width: 8),
-                      const Icon(Icons.arrow_forward, size: 18),
-                    ],
+                      child: const Center(
+                        child: Icon(Icons.favorite, color: _primary, size: 52),
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    bottom: 16,
+                    left: 16,
+                    child: Container(
+                      width: 64,
+                      height: 64,
+                      decoration: BoxDecoration(
+                        color: _primary,
+                        borderRadius: BorderRadius.circular(14),
+                        boxShadow: [
+                          BoxShadow(
+                            color: _primary.withOpacity(0.4),
+                            blurRadius: 12,
+                            offset: const Offset(0, 4),
+                          ),
+                        ],
+                      ),
+                      child: const Center(
+                        child: Icon(Icons.restaurant, color: Colors.white, size: 30),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 36),
+            Text(
+              l10n.noSavedItemsTitle,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+                color: Colors.black87,
+                height: 1.3,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              l10n.noSavedItemsDesc,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 15,
+                color: Colors.grey[600],
+                height: 1.5,
+              ),
+            ),
+            const SizedBox(height: 40),
+            SizedBox(
+              width: double.infinity,
+              height: 54,
+              child: ElevatedButton(
+                onPressed: widget.onExplore,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: _primary,
+                  foregroundColor: Colors.black87,
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
                   ),
                 ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      l10n.startExploring,
+                      style: const TextStyle(
+                          fontSize: 16, fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(width: 8),
+                    const Icon(Icons.arrow_forward, size: 18),
+                  ],
+                ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

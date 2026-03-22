@@ -100,5 +100,11 @@
     "logOutText": "تسجيل الخروج",
     "noSavedItemsTitle": "لا توجد عناصر محفوظة بعد",
     "noSavedItemsDesc": "احفظ المطاعم والمنتجات الآمنة المفضلة لديك لتجدها بسهولة لاحقاً.",
-    "startExploring": "ابدأ الاستكشاف"
+    "startExploring": "ابدأ الاستكشاف",
+    "restaurants": "المطاعم",
+    "products": "المنتجات",
+    "savedRestaurants": "المطاعم المفضلة",
+    "savedProducts": "المنتجات المحفوظة",
+    "noSavedRestaurants": "لا توجد مطاعم محفوظة بعد",
+    "noSavedProducts": "لا توجد منتجات محفوظة بعد"
 }

@@ -330,4 +330,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get startExploring => 'Start Exploring';
+
+  @override
+  String get restaurants => 'Restaurants';
+
+  @override
+  String get products => 'Products';
+
+  @override
+  String get savedRestaurants => 'Favorite Restaurants';
+
+  @override
+  String get savedProducts => 'Saved Products';
+
+  @override
+  String get noSavedRestaurants => 'No saved restaurants yet';
+
+  @override
+  String get noSavedProducts => 'No saved products yet';
 }
