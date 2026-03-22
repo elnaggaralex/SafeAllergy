@@ -49,8 +49,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           image: const DecorationImage(
-            image: NetworkImage(
-              'https://lh3.googleusercontent.com/aida-public/AB6AXuCUcqrBnQJ2LcrsyTg7tyfNaZho4tm9FBa_qu56dRKLmcBCkbJJQG5IFrlHUDIR8NrNRUGBmgBYBkT-lxWM9C5CCWFadPuKXwOzbL0LuTepya7qatiL3yhN6gYJYnVEjx2PYKYUt9UiBjEBCwdofTFHZ1QVZ4A76pTc1GKQd9d2So1NvNt55qPLEc9FCNxlKt5IfVQogrVSzX2NhZeaAbuPihqD7TRmuMEpfFa8nfHElD6xHrIoQ4KLQ-ta0-XhBeUxcBaft2YPx1E',
+            image: AssetImage(
+              'assets/images/onboarding1.jpg',
             ),
             fit: BoxFit.cover,
           ),
@@ -75,8 +75,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(24),
             image: const DecorationImage(
-              image: NetworkImage(
-                'https://lh3.googleusercontent.com/aida-public/AB6AXuBSBwj8LHU7cDLq2L896jKHjXtBNNf1A212rY4bArdnvmDsqvwOPqxpiL4_06D9jVbVf8iBaoV8YAF9jJOFlbPEUTW6kI11228RqGwGpWsQBDflt6X8XD_BU9cc7lW4sxHe_eKMZ4oDbG_wW4iXojEyQF-HfJ4NamRIqBGSSyfPbsg16B8MWdhiq8z4AoXCmYeri8XLNlpJTzn5TWBqD9vzxvfP-RRtcgcY1wh704OXrJjvQqzFw5GgwfAlPC9va6fGbrGh01DXcws',
+              image: AssetImage(
+                'assets/images/onboarding2.jpg',
               ),
               fit: BoxFit.contain,
             ),
