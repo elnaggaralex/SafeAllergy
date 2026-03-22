@@ -2,36 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 
 class DiscoverScreen extends StatefulWidget {
-  const DiscoverScreen({super.key});
+  final VoidCallback? onBack;
+  const DiscoverScreen({super.key, this.onBack});
 
   @override
   State<DiscoverScreen> createState() => _DiscoverScreenState();
 }
 
 class _DiscoverScreenState extends State<DiscoverScreen> {
-  String _selectedFilter = 'Nut-Free';
-  final TextEditingController _searchController = TextEditingController();
-
-  @override
-  void dispose() {
-    _searchController.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-
-    // We maintain a mapping to update the selected filter correctly
-    final filters = [
-      {'label': l10n.nutFree, 'icon': Icons.check_circle, 'key': 'Nut-Free'},
-      {
-        'label': l10n.glutenFree,
-        'icon': Icons.keyboard_arrow_down,
-        'key': 'Gluten-Free',
-      },
-      {'label': l10n.dairyFree, 'icon': null, 'key': 'Dairy-Free'},
-    ];
 
     return Scaffold(
       backgroundColor: const Color(0xFFF6F8F6),
@@ -41,7 +23,13 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
         centerTitle: true,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios, color: Colors.black87),
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () {
+            if (widget.onBack != null) {
+              widget.onBack!();
+            } else {
+              Navigator.of(context).pop();
+            }
+          },
         ),
         title: Text(
           l10n.safePlacesFinder,
@@ -51,16 +39,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
             fontSize: 18,
           ),
         ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.map_outlined, color: Colors.black87),
-            onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Opening map view...')),
-              );
-            },
-          ),
-        ],
+        actions: const [],
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -68,66 +47,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: 8),
-              // Search Bar
-              Container(
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.grey.shade200),
-                ),
-                child: TextField(
-                  controller: _searchController,
-                  onChanged: (val) {
-                    setState(() {});
-                  },
-                  decoration: InputDecoration(
-                    hintText: l10n.searchSafeRestaurants,
-                    hintStyle: TextStyle(
-                      color: Colors.grey.shade400,
-                      fontSize: 14,
-                    ),
-                    prefixIcon: Icon(Icons.search, color: Colors.grey.shade400),
-                    border: InputBorder.none,
-                    contentPadding: const EdgeInsets.symmetric(vertical: 14),
-                    suffixIcon: _searchController.text.isNotEmpty
-                        ? IconButton(
-                            icon: const Icon(Icons.clear, color: Colors.grey),
-                            onPressed: () {
-                              _searchController.clear();
-                              setState(() {});
-                              FocusScope.of(context).unfocus();
-                            },
-                          )
-                        : null,
-                  ),
-                ),
-              ),
               const SizedBox(height: 16),
-
-              // Filter Chips
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: filters.map((filter) {
-                    final isSelected = _selectedFilter == filter['key'];
-                    return Padding(
-                      padding: const EdgeInsets.only(right: 8.0),
-                      child: _buildFilterChip(
-                        filter['label'] as String,
-                        isSelected,
-                        filter['icon'] as IconData?,
-                        onTap: () {
-                          setState(() {
-                            _selectedFilter = filter['key'] as String;
-                          });
-                        },
-                      ),
-                    );
-                  }).toList(),
-                ),
-              ),
-              const SizedBox(height: 24),
 
               // Section Title
               Text(
@@ -172,73 +92,12 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                 reviews: '(64 reviews)',
                 distance: '2.1 mi',
               ),
-              const SizedBox(height: 80), // Space for FAB
+              const SizedBox(height: 24),
             ],
           ),
         ),
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(const SnackBar(content: Text('Opening map...')));
-        },
-        backgroundColor: const Color(0xFF13EC5B),
-        elevation: 4,
-        icon: const Icon(Icons.map, color: Colors.white, size: 20),
-        label: Text(
-          l10n.viewMap,
-          style: const TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-            fontSize: 14,
-          ),
-        ),
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-    );
-  }
 
-  Widget _buildFilterChip(
-    String label,
-    bool isSelected,
-    IconData? suffixIcon, {
-    required VoidCallback onTap,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFF13EC5B) : Colors.white,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: isSelected ? const Color(0xFF13EC5B) : Colors.grey.shade200,
-          ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              label,
-              style: TextStyle(
-                color: isSelected ? Colors.white : Colors.grey.shade600,
-                fontWeight: FontWeight.bold,
-                fontSize: 13,
-              ),
-            ),
-            if (suffixIcon != null) ...[
-              const SizedBox(width: 4),
-              Icon(
-                suffixIcon,
-                size: 16,
-                color: isSelected ? Colors.white : Colors.grey.shade400,
-              ),
-            ],
-          ],
-        ),
-      ),
     );
   }
 

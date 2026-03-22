@@ -320,4 +320,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get logOutText => 'تسجيل الخروج';
+
+  @override
+  String get noSavedItemsTitle => 'لا توجد عناصر محفوظة بعد';
+
+  @override
+  String get noSavedItemsDesc =>
+      'احفظ المطاعم والمنتجات الآمنة المفضلة لديك لتجدها بسهولة لاحقاً.';
+
+  @override
+  String get startExploring => 'ابدأ الاستكشاف';
 }

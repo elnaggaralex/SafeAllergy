@@ -111,5 +111,8 @@
     "account": "Account",
     "logoutConfirmTitle": "Log Out",
     "logoutConfirmMessage": "Are you sure you want to log out?",
-    "logOutText": "Log Out"
+    "logOutText": "Log Out",
+    "noSavedItemsTitle": "No saved items yet",
+    "noSavedItemsDesc": "Save your favorite safe restaurants and products to find them easily later.",
+    "startExploring": "Start Exploring"
 }

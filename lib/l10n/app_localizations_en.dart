@@ -320,4 +320,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logOutText => 'Log Out';
+
+  @override
+  String get noSavedItemsTitle => 'No saved items yet';
+
+  @override
+  String get noSavedItemsDesc =>
+      'Save your favorite safe restaurants and products to find them easily later.';
+
+  @override
+  String get startExploring => 'Start Exploring';
 }

@@ -8,6 +8,7 @@ import 'screens/onboarding_screen.dart';
 import 'screens/scanner_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/discover_screen.dart';
+import 'screens/saved_screen.dart';
 import 'screens/signup_screen.dart';
 import 'screens/allergy_selection_screen.dart';
 
@@ -79,11 +80,13 @@ class _HomeScreenState extends State<HomeScreen> {
         activeScreen = _buildHomeContent(context);
         break;
       case 1:
-        activeScreen = const DiscoverScreen();
+        activeScreen = DiscoverScreen(
+          onBack: () => setState(() => _currentIndex = 0),
+        );
         break;
       case 2:
-        activeScreen = const Center(
-          child: Text("Saved feature coming soon..."),
+        activeScreen = SavedScreen(
+          onExplore: () => setState(() => _currentIndex = 1),
         );
         break;
       case 3:
@@ -188,16 +191,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
           ),
-          Container(
-            decoration: BoxDecoration(
-              color: Colors.grey[200],
-              shape: BoxShape.circle,
-            ),
-            child: IconButton(
-              icon: const Icon(Icons.notifications_none, color: Colors.black54),
-              onPressed: () {},
-            ),
-          ),
+
         ],
       ),
     );

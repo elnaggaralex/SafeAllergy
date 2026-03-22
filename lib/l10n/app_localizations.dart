@@ -691,6 +691,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log Out'**
   String get logOutText;
+
+  /// No description provided for @noSavedItemsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved items yet'**
+  String get noSavedItemsTitle;
+
+  /// No description provided for @noSavedItemsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your favorite safe restaurants and products to find them easily later.'**
+  String get noSavedItemsDesc;
+
+  /// No description provided for @startExploring.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Exploring'**
+  String get startExploring;
 }
 
 class _AppLocalizationsDelegate
