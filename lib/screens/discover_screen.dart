@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/services/saved_service.dart';
+import 'package:safe_allergy/services/firestore_service.dart';
+import 'package:safe_allergy/models/restaurant.dart';
 
 class DiscoverScreen extends StatefulWidget {
   final VoidCallback? onBack;
@@ -11,19 +13,18 @@ class DiscoverScreen extends StatefulWidget {
 }
 
 class _DiscoverScreenState extends State<DiscoverScreen> {
-  // Tracks which restaurants are saved in this session
-  final Map<String, bool> _savedState = {};
-
   static const _primary = Color(0xFF13EC5B);
+  final FirestoreService _firestoreService = FirestoreService();
 
-  // Static restaurant data
-  static const _restaurants = [
+  // Static restaurant data for seeding purposes only
+  static const _initialRestaurants = [
     {
       'title': 'Sweet Safety Bakery',
       'subtitle': 'صحي، نباتي',
       'rating': '4.9',
       'reviews': '(120 reviews)',
       'distance': '0.8 mi',
+      'isVerified': true,
     },
     {
       'title': 'The Wheatless Kitchen',
@@ -31,6 +32,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       'rating': '4.7',
       'reviews': '(85 reviews)',
       'distance': '1.2 mi',
+      'isVerified': true,
     },
     {
       'title': 'Nut-Free Pizza Co.',
@@ -38,6 +40,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       'rating': '4.8',
       'reviews': '(210 reviews)',
       'distance': '1.5 mi',
+      'isVerified': true,
     },
     {
       'title': 'Green Deli Market',
@@ -45,34 +48,43 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       'rating': '4.5',
       'reviews': '(64 reviews)',
       'distance': '2.1 mi',
+      'isVerified': true,
     },
   ];
 
   @override
   void initState() {
     super.initState();
-    _loadSavedStates();
+    // In a real app, loading saved states for dynamic lists would be handled 
+    // differently, but for this demo, we can keep the local state updated.
   }
 
-  Future<void> _loadSavedStates() async {
-    for (final r in _restaurants) {
-      final saved = await SavedService.isRestaurantSaved(r['title']!);
+  Future<void> _seedDatabase() async {
+    try {
+      await _firestoreService.seedRestaurants(_initialRestaurants);
       if (mounted) {
-        setState(() => _savedState[r['title']!] = saved);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Database seeded successfully!')),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error seeding database: $e')),
+        );
       }
     }
   }
 
-  Future<void> _toggleSave(Map<String, String> restaurant) async {
+  Future<void> _toggleSave(Restaurant restaurant) async {
     final r = SavedRestaurant(
-      title: restaurant['title']!,
-      subtitle: '${restaurant['subtitle']} • ${restaurant['distance']}',
-      rating: restaurant['rating']!,
-      distance: restaurant['distance']!,
+      title: restaurant.title,
+      subtitle: '${restaurant.subtitle} • ${restaurant.distance}',
+      rating: restaurant.rating,
+      distance: restaurant.distance,
     );
     await SavedService.toggleRestaurant(r);
-    final isSaved = await SavedService.isRestaurantSaved(r.title);
-    if (mounted) setState(() => _savedState[r.title] = isSaved);
+    if (mounted) setState(() {});
   }
 
   @override
@@ -103,40 +115,75 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
             fontSize: 18,
           ),
         ),
-        actions: const [],
-      ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 16),
-              Text(
-                l10n.nearbySafeChoices,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black87,
-                ),
-              ),
-              const SizedBox(height: 16),
-              ..._restaurants.map((r) => Padding(
-                    padding: const EdgeInsets.only(bottom: 16),
-                    child: _buildRestaurantCard(l10n, r),
-                  )),
-              const SizedBox(height: 24),
-            ],
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.cloud_upload, color: _primary),
+            tooltip: 'Seed Database',
+            onPressed: _seedDatabase,
           ),
-        ),
+        ],
+      ),
+      body: StreamBuilder<List<Restaurant>>(
+        stream: _firestoreService.getRestaurants(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          if (snapshot.hasError) {
+            return Center(child: Text('Error: ${snapshot.error}'));
+          }
+          final restaurants = snapshot.data ?? [];
+
+          return SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 16),
+                  Text(
+                    l10n.nearbySafeChoices,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black87,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  if (restaurants.isEmpty)
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 40),
+                      child: Center(
+                        child: Text(
+                          'No restaurants found.\nTap the cloud icon above to seed the data.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(color: Colors.grey),
+                        ),
+                      ),
+                    ),
+                  ...restaurants.map((r) => Padding(
+                        padding: const EdgeInsets.only(bottom: 16),
+                        child: FutureBuilder<bool>(
+                          future: SavedService.isRestaurantSaved(r.title),
+                          builder: (context, savedSnapshot) {
+                            return _buildRestaurantCard(
+                                l10n, r, savedSnapshot.data ?? false);
+                          },
+                        ),
+                      )),
+                  const SizedBox(height: 24),
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
   }
 
   Widget _buildRestaurantCard(
-      AppLocalizations l10n, Map<String, String> restaurant) {
-    final title = restaurant['title']!;
-    final isSaved = _savedState[title] ?? false;
+      AppLocalizations l10n, Restaurant restaurant, bool isSaved) {
+    final title = restaurant.title;
 
     return GestureDetector(
       onTap: () {
@@ -160,22 +207,22 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Badge
-                  Row(
-                    children: [
-                      const Icon(Icons.verified,
-                          color: _primary, size: 14),
-                      const SizedBox(width: 4),
-                      Text(
-                        l10n.safeFoodVerified,
-                        style: const TextStyle(
-                          color: _primary,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 10,
-                          letterSpacing: 0.5,
+                  if (restaurant.isVerified)
+                    Row(
+                      children: [
+                        const Icon(Icons.verified, color: _primary, size: 14),
+                        const SizedBox(width: 4),
+                        Text(
+                          l10n.safeFoodVerified,
+                          style: const TextStyle(
+                            color: _primary,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 10,
+                            letterSpacing: 0.5,
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
+                      ],
+                    ),
                   const SizedBox(height: 8),
                   Text(
                     title,
@@ -190,14 +237,14 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                     children: [
                       const Icon(Icons.star, color: Colors.amber, size: 14),
                       const SizedBox(width: 4),
-                      Text(restaurant['rating']!,
+                      Text(restaurant.rating,
                           style: TextStyle(
                               color: Colors.grey.shade600, fontSize: 13)),
                       const SizedBox(width: 4),
-                      Text(restaurant['reviews']!,
+                      Text(restaurant.reviews,
                           style: TextStyle(
                               color: Colors.grey.shade600, fontSize: 12)),
-                      Text(' • ${restaurant['distance']}',
+                      Text(' • ${restaurant.distance}',
                           style: TextStyle(
                               color: Colors.grey.shade600, fontSize: 13)),
                     ],
@@ -237,9 +284,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Icon(
-                            isSaved
-                                ? Icons.favorite
-                                : Icons.favorite_border,
+                            isSaved ? Icons.favorite : Icons.favorite_border,
                             color: isSaved ? _primary : Colors.blueGrey,
                             size: 18,
                           ),
