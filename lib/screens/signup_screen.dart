@@ -97,7 +97,6 @@ class _SignupScreenState extends State<SignupScreen> {
     });
   }
 
-
   String _friendlyError(String code) {
     if (!mounted) return '';
     final l10n = AppLocalizations.of(context)!;
@@ -164,7 +163,7 @@ class _SignupScreenState extends State<SignupScreen> {
               ),
               const SizedBox(height: 16),
               const Text(
-                'SafeFood',
+                'حساسية آمنة',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 28,
@@ -406,7 +405,6 @@ class _SignupScreenState extends State<SignupScreen> {
 
               const SizedBox(height: 32),
 
-
               // Toggle between Sign Up and Log In
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -487,17 +485,11 @@ class _SignupScreenState extends State<SignupScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  _buildImagePlaceholder(
-                    'assets/images/placeholder_1.png',
-                  ),
+                  _buildImagePlaceholder('assets/images/placeholder_1.png'),
                   const SizedBox(width: 12),
-                  _buildImagePlaceholder(
-                    'assets/images/placeholder_2.png',
-                  ),
+                  _buildImagePlaceholder('assets/images/placeholder_2.png'),
                   const SizedBox(width: 12),
-                  _buildImagePlaceholder(
-                    'assets/images/placeholder_3.png',
-                  ),
+                  _buildImagePlaceholder('assets/images/placeholder_3.png'),
                 ],
               ),
 
@@ -522,7 +514,6 @@ class _SignupScreenState extends State<SignupScreen> {
       ),
     );
   }
-
 
   Widget _buildImagePlaceholder(String assetPath) {
     return Container(
