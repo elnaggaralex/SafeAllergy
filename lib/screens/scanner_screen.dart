@@ -3,7 +3,6 @@ import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:safe_allergy/screens/product_details_screen.dart';
-import 'package:safe_allergy/screens/profile_screen.dart';
 import 'package:safe_allergy/services/food_service.dart';
 import 'package:safe_allergy/services/saved_service.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
@@ -791,20 +790,7 @@ class _ScannerScreenState extends State<ScannerScreen>
               color: Colors.black,
             ),
           ),
-          _buildBottomControl(
-            const CircleAvatar(
-              radius: 12,
-              backgroundImage: NetworkImage('https://i.pravatar.cc/150?img=11'),
-            ),
-            l10n.profile,
-            isDark,
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const ProfileScreen()),
-              );
-            },
-          ),
+          const SizedBox(width: 48), // Spacer to keep scanner centered
         ],
       ),
     );
