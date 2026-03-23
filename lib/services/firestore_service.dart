@@ -22,6 +22,18 @@ class FirestoreService {
     return await _db.collection('restaurants').add(restaurant);
   }
 
+  Future<Restaurant?> getRestaurantByTitle(String title) async {
+    final snapshot = await _db
+        .collection('restaurants')
+        .where('title', isEqualTo: title)
+        .limit(1)
+        .get();
+    if (snapshot.docs.isNotEmpty) {
+      return Restaurant.fromFirestore(snapshot.docs.first);
+    }
+    return null;
+  }
+
   Future<void> seedRestaurants(List<Map<String, dynamic>> restaurants) async {
     final batch = _db.batch();
     for (var r in restaurants) {

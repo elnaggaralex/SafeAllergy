@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/services/saved_service.dart';
+import 'package:safe_allergy/services/firestore_service.dart';
+import 'package:safe_allergy/screens/store_details_screen.dart';
 
 class SavedScreen extends StatefulWidget {
   final VoidCallback? onExplore;
@@ -14,6 +16,7 @@ class _SavedScreenState extends State<SavedScreen> {
   List<SavedRestaurant> _restaurants = [];
   List<SavedProduct> _products = [];
   bool _loading = true;
+  final FirestoreService _firestoreService = FirestoreService();
 
   static const _primary = Color(0xFF13EC5B);
 
@@ -42,6 +45,23 @@ class _SavedScreenState extends State<SavedScreen> {
   Future<void> _unsaveProduct(String barcode) async {
     await SavedService.unsaveProduct(barcode);
     setState(() => _products.removeWhere((p) => p.barcode == barcode));
+  }
+
+  Future<void> _openRestaurantDetails(SavedRestaurant r) async {
+    // Show loading indicator or handle it in details screen fetching
+    // For now, let's fetch full restaurant object
+    final restaurant = await _firestoreService.getRestaurantByTitle(r.title);
+    if (restaurant != null && mounted) {
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (context) => StoreDetailsScreen(restaurant: restaurant),
+        ),
+      );
+    } else if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not find store details.')),
+      );
+    }
   }
 
   @override
@@ -124,71 +144,76 @@ class _SavedScreenState extends State<SavedScreen> {
   // ── Restaurant tile ─────────────────────────────────────────────────────────
 
   Widget _buildRestaurantTile(SavedRestaurant r) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.grey.shade200),
-      ),
-      child: Row(
-        children: [
-          // Unsave heart
-          GestureDetector(
-            onTap: () => _unsaveRestaurant(r.title),
-            child: const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 8),
-              child: Icon(Icons.favorite, color: _primary, size: 26),
+    return GestureDetector(
+      onTap: () => _openRestaurantDetails(r),
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Colors.grey.shade200),
+        ),
+        child: Row(
+          children: [
+            // Unsave heart
+            GestureDetector(
+              onTap: () => _unsaveRestaurant(r.title),
+              child: const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 8),
+                child: Icon(Icons.favorite, color: _primary, size: 26),
+              ),
             ),
-          ),
-          // Info
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  r.title,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 15,
-                    color: Colors.black87,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  r.subtitle,
-                  style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
-                ),
-                const SizedBox(height: 6),
-                Row(
-                  children: [
-                    const Icon(Icons.verified, color: _primary, size: 13),
-                    const SizedBox(width: 4),
-                    const Text(
-                      'معتمد آمن',
-                      style: TextStyle(
-                        color: _primary,
-                        fontSize: 11,
-                        fontWeight: FontWeight.bold,
-                      ),
+            // Info
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    r.title,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 15,
+                      color: Colors.black87,
                     ),
-                  ],
-                ),
-              ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    r.subtitle,
+                    style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                  ),
+                  const SizedBox(height: 6),
+                  const Row(
+                    children: [
+                      Icon(Icons.verified, color: _primary, size: 13),
+                      SizedBox(width: 4),
+                      Text(
+                        'معتمد آمن',
+                        style: TextStyle(
+                          color: _primary,
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
-          ),
-          // Placeholder image
-          Container(
-            width: 72,
-            height: 72,
-            decoration: BoxDecoration(
-              color: Colors.grey.shade100,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Colors.grey.shade200),
+            // Placeholder image
+            Container(
+              width: 72,
+              height: 72,
+              decoration: BoxDecoration(
+                color: Colors.grey.shade100,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.grey.shade200),
+              ),
+              child:
+                  const Icon(Icons.restaurant, size: 28, color: Colors.grey),
             ),
-            child: Icon(Icons.restaurant, size: 28, color: Colors.grey.shade400),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
