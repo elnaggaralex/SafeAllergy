@@ -488,15 +488,15 @@ class _SignupScreenState extends State<SignupScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   _buildImagePlaceholder(
-                    'https://images.unsplash.com/photo-1540420773420-3366772f4999?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80',
+                    'assets/images/placeholder_1.png',
                   ),
                   const SizedBox(width: 12),
                   _buildImagePlaceholder(
-                    'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80',
+                    'assets/images/placeholder_2.png',
                   ),
                   const SizedBox(width: 12),
                   _buildImagePlaceholder(
-                    'https://images.unsplash.com/photo-1615486171161-fb26ebd3e3bd?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80',
+                    'assets/images/placeholder_3.png',
                   ),
                 ],
               ),
@@ -524,7 +524,7 @@ class _SignupScreenState extends State<SignupScreen> {
   }
 
 
-  Widget _buildImagePlaceholder(String url) {
+  Widget _buildImagePlaceholder(String assetPath) {
     return Container(
       width: 50,
       height: 50,
@@ -533,8 +533,8 @@ class _SignupScreenState extends State<SignupScreen> {
         borderRadius: BorderRadius.circular(12),
       ),
       clipBehavior: Clip.antiAlias,
-      child: Image.network(
-        url,
+      child: Image.asset(
+        assetPath,
         fit: BoxFit.cover,
         errorBuilder: (context, error, stackTrace) =>
             const Icon(Icons.image, color: Colors.grey),

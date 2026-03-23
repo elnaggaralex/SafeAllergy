@@ -18,7 +18,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await PreferencesService.init();
-  OpenFoodAPIConfiguration.userAgent = UserAgent(name: 'SafeFood');
+  OpenFoodAPIConfiguration.userAgent = UserAgent(name: 'SafeAllergy');
   runApp(const SafeFoodApp());
 }
 
@@ -143,56 +143,58 @@ class _HomeScreenState extends State<HomeScreen> {
         : (user?.email?.split('@').first ?? 'User');
     final photoUrl = user?.photoURL;
 
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: Row(
-        children: [
-          Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(color: const Color(0xFF13EC5B), width: 2),
-            ),
-            child: ClipOval(
-              child: photoUrl != null
-                  ? Image.network(photoUrl, fit: BoxFit.cover)
-                  : Container(
-                      color: const Color(0xFFD4E7D6),
-                      alignment: Alignment.center,
-                      child: Text(
-                        displayName[0].toUpperCase(),
-                        style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF13EC5B),
+    return InkWell(
+      onTap: () {
+        setState(() {
+          _currentIndex = 3;
+        });
+      },
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Row(
+          children: [
+            Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: const Color(0xFF13EC5B), width: 2),
+              ),
+              child: ClipOval(
+                child: photoUrl != null
+                    ? Image.network(photoUrl, fit: BoxFit.cover)
+                    : Container(
+                        color: const Color(0xFFD4E7D6),
+                        alignment: Alignment.center,
+                        child: Text(
+                          displayName[0].toUpperCase(),
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF13EC5B),
+                          ),
                         ),
                       ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.helloName(displayName),
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black87,
                     ),
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.helloName(displayName),
-                  style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black87,
                   ),
-                ),
-                Text(
-                  l10n.profileSafePercentage('85'),
-                  style: TextStyle(fontSize: 14, color: Colors.grey[600]),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -332,18 +334,36 @@ class _HomeScreenState extends State<HomeScreen> {
               children: [
                 ...PreferencesService.selectedAllergies.map((allergy) {
                   final emoji = PreferencesService.getEmojiForAllergy(allergy);
-                  final labelKey = PreferencesService.getLabelKeyForAllergy(allergy);
+                  final labelKey = PreferencesService.getLabelKeyForAllergy(
+                    allergy,
+                  );
                   final l10n = AppLocalizations.of(context)!;
                   String localizedName = allergy;
                   switch (labelKey) {
-                    case 'dairy': localizedName = l10n.dairy; break;
-                    case 'peanuts': localizedName = l10n.peanuts; break;
-                    case 'eggs': localizedName = l10n.eggs; break;
-                    case 'shellfish': localizedName = l10n.shellfish; break;
-                    case 'soy': localizedName = l10n.soy; break;
-                    case 'treeNuts': localizedName = l10n.treeNuts; break;
-                    case 'gluten': localizedName = l10n.gluten; break;
-                    case 'other': localizedName = l10n.other; break;
+                    case 'dairy':
+                      localizedName = l10n.dairy;
+                      break;
+                    case 'peanuts':
+                      localizedName = l10n.peanuts;
+                      break;
+                    case 'eggs':
+                      localizedName = l10n.eggs;
+                      break;
+                    case 'shellfish':
+                      localizedName = l10n.shellfish;
+                      break;
+                    case 'soy':
+                      localizedName = l10n.soy;
+                      break;
+                    case 'treeNuts':
+                      localizedName = l10n.treeNuts;
+                      break;
+                    case 'gluten':
+                      localizedName = l10n.gluten;
+                      break;
+                    case 'other':
+                      localizedName = l10n.other;
+                      break;
                   }
                   return _buildAllergyChip(emoji, localizedName);
                 }),
