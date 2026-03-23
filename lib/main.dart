@@ -332,7 +332,20 @@ class _HomeScreenState extends State<HomeScreen> {
               children: [
                 ...PreferencesService.selectedAllergies.map((allergy) {
                   final emoji = PreferencesService.getEmojiForAllergy(allergy);
-                  return _buildAllergyChip(emoji, allergy);
+                  final labelKey = PreferencesService.getLabelKeyForAllergy(allergy);
+                  final l10n = AppLocalizations.of(context)!;
+                  String localizedName = allergy;
+                  switch (labelKey) {
+                    case 'dairy': localizedName = l10n.dairy; break;
+                    case 'peanuts': localizedName = l10n.peanuts; break;
+                    case 'eggs': localizedName = l10n.eggs; break;
+                    case 'shellfish': localizedName = l10n.shellfish; break;
+                    case 'soy': localizedName = l10n.soy; break;
+                    case 'treeNuts': localizedName = l10n.treeNuts; break;
+                    case 'gluten': localizedName = l10n.gluten; break;
+                    case 'other': localizedName = l10n.other; break;
+                  }
+                  return _buildAllergyChip(emoji, localizedName);
                 }),
                 const SizedBox(width: 8),
                 Container(

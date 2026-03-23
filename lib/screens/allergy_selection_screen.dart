@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:safe_allergy/main.dart';
 import 'package:safe_allergy/services/preferences_service.dart';
+import 'package:safe_allergy/l10n/app_localizations.dart';
+import 'package:safe_allergy/main.dart';
 
 class AllergySelectionScreen extends StatefulWidget {
   final bool isEditing;
@@ -33,6 +34,7 @@ class _AllergySelectionScreenState extends State<AllergySelectionScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bgColor = isDark ? const Color(0xFF102216) : const Color(0xFFF9FAF9);
     final textColor = isDark ? Colors.white : const Color(0xFF111813);
@@ -40,9 +42,11 @@ class _AllergySelectionScreenState extends State<AllergySelectionScreen> {
 
     final filteredAllergies = PreferencesService.allergyData
         .where(
-          (allergy) => allergy['name'].toString().toLowerCase().contains(
-            _searchQuery.toLowerCase(),
-          ),
+          (allergy) {
+            final label = _getAllergyLabel(context, allergy);
+            return label.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+                   allergy['name'].toString().toLowerCase().contains(_searchQuery.toLowerCase());
+          },
         )
         .toList();
 
@@ -57,7 +61,7 @@ class _AllergySelectionScreenState extends State<AllergySelectionScreen> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          widget.isEditing ? 'Edit Allergies' : 'Onboarding',
+          widget.isEditing ? l10n.editAllergies : l10n.onboarding,
           style: TextStyle(
             color: textColor,
             fontSize: 18,
@@ -90,7 +94,7 @@ class _AllergySelectionScreenState extends State<AllergySelectionScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'What are you allergic to?',
+                      l10n.whatAreYouAllergicTo,
                       style: TextStyle(
                         color: textColor,
                         fontSize: 32,
@@ -100,7 +104,7 @@ class _AllergySelectionScreenState extends State<AllergySelectionScreen> {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      'Select all that apply. This helps us filter safe food options for you.',
+                      l10n.selectAppliedDesc,
                       style: TextStyle(
                         color: subTextColor,
                         fontSize: 16,
@@ -130,7 +134,7 @@ class _AllergySelectionScreenState extends State<AllergySelectionScreen> {
                         },
                         style: TextStyle(color: textColor),
                         decoration: InputDecoration(
-                          hintText: 'Search allergies',
+                          hintText: l10n.searchAllergies,
                           hintStyle: TextStyle(
                             color: isDark ? Colors.grey[500] : Colors.grey[400],
                           ),
@@ -209,9 +213,7 @@ class _AllergySelectionScreenState extends State<AllergySelectionScreen> {
                                   child: Icon(
                                     allergy['icon'],
                                     color: isSelected
-                                        ? const Color(
-                                            0xFF0C9B3B,
-                                          ) // Darker green for icon
+                                        ? const Color(0xFF0C9B3B) // Darker green for icon
                                         : (isDark
                                               ? Colors.grey[400]
                                               : const Color(0xFF6B7280)),
@@ -220,7 +222,7 @@ class _AllergySelectionScreenState extends State<AllergySelectionScreen> {
                                 ),
                                 const SizedBox(height: 12),
                                 Text(
-                                  allergy['name'],
+                                  _getAllergyLabel(context, allergy),
                                   style: TextStyle(
                                     color: textColor,
                                     fontSize: 16,
@@ -289,7 +291,7 @@ class _AllergySelectionScreenState extends State<AllergySelectionScreen> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            widget.isEditing ? 'Save' : 'Get Started',
+                            widget.isEditing ? l10n.save : l10n.getStarted,
                             style: const TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
@@ -304,7 +306,7 @@ class _AllergySelectionScreenState extends State<AllergySelectionScreen> {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'You can always update your allergy profile in the\napp settings later.',
+                    l10n.updateAllergyProfileLater,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: subTextColor,
@@ -319,6 +321,31 @@ class _AllergySelectionScreenState extends State<AllergySelectionScreen> {
         ),
       ),
     );
+  }
+
+  String _getAllergyLabel(BuildContext context, Map<String, dynamic> allergy) {
+    final l10n = AppLocalizations.of(context)!;
+    final key = allergy['labelKey'] as String;
+    switch (key) {
+      case 'dairy':
+        return l10n.dairy;
+      case 'peanuts':
+        return l10n.peanuts;
+      case 'eggs':
+        return l10n.eggs;
+      case 'shellfish':
+        return l10n.shellfish;
+      case 'soy':
+        return l10n.soy;
+      case 'treeNuts':
+        return l10n.treeNuts;
+      case 'gluten':
+        return l10n.gluten;
+      case 'other':
+        return l10n.other;
+      default:
+        return allergy['name'] as String;
+    }
   }
 
   Widget _buildDot(bool isActive, bool isDark) {

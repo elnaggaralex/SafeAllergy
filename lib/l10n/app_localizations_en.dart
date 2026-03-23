@@ -377,4 +377,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportIncorrectItem => 'Report incorrect item';
+
+  @override
+  String get editAllergies => 'Edit Allergies';
+
+  @override
+  String get onboarding => 'Onboarding';
+
+  @override
+  String get whatAreYouAllergicTo => 'What are you allergic to?';
+
+  @override
+  String get selectAppliedDesc =>
+      'Select all that apply. This helps us filter safe food options for you.';
+
+  @override
+  String get searchAllergies => 'Search allergies';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get updateAllergyProfileLater =>
+      'You can always update your allergy profile in the app settings later.';
 }

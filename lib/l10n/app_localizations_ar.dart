@@ -38,28 +38,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get edit => 'تعديل';
 
   @override
-  String get peanuts => 'فول سوداني';
+  String get peanuts => 'الفول السوداني';
 
   @override
-  String get dairy => 'ألبان';
+  String get dairy => 'منتجات الألبان';
 
   @override
-  String get eggs => 'بيض';
+  String get eggs => 'البيض';
 
   @override
-  String get shellfish => 'قشريات';
+  String get shellfish => 'المحار';
 
   @override
-  String get soy => 'صويا';
+  String get soy => 'الصويا';
 
   @override
-  String get treeNuts => 'مكسرات';
+  String get treeNuts => 'المكسرات';
 
   @override
-  String get gluten => 'جلوتين';
+  String get gluten => 'الجلوتين';
 
   @override
-  String get other => 'آخر';
+  String get other => 'أخرى';
 
   @override
   String get add => 'إضافة';
@@ -377,4 +377,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reportIncorrectItem => 'الإبلاغ عن صنف غير صحيح';
+
+  @override
+  String get editAllergies => 'تعديل الحساسية';
+
+  @override
+  String get onboarding => 'البداية';
+
+  @override
+  String get whatAreYouAllergicTo => 'ما هي مسببات الحساسية لديك؟';
+
+  @override
+  String get selectAppliedDesc =>
+      'اختر كل ما ينطبق. يساعدنا هذا في عرض خيارات طعام آمنة لك.';
+
+  @override
+  String get searchAllergies => 'ابحث عن الحساسية';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get updateAllergyProfileLater =>
+      'يمكنك دائماً تحديث ملف الحساسية الخاص بك في إعدادات التطبيق لاحقاً.';
 }

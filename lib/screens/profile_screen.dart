@@ -47,10 +47,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ],
       ),
     );
-    // Wait, I should probably check if I added a "Logout" key.
-    // I added "logoutConfirmTitle" and "logoutConfirmMessage".
-    // "logInText" is "تسجيل الدخول". I should use "logout" if I have it.
-    // Let me check my arb files again.
+    if (confirmed == true) {
+      await FirebaseAuth.instance.signOut();
+      if (mounted) {
+        Navigator.of(context).popUntil((route) => route.isFirst);
+      }
+    }
   }
   // I actually didn't add a specific "Log Out" button text key, let me add it to the arb files.
   // Oh wait, I see "logInText" but not "logOutText".
@@ -116,17 +118,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     child: ClipOval(
                       child: photoUrl != null
                           ? Image.network(photoUrl, fit: BoxFit.cover)
-                          : Container(
-                              color: const Color(0xFFD4E7D6),
-                              alignment: Alignment.center,
-                              child: Text(
-                                displayName[0].toUpperCase(),
-                                style: TextStyle(
-                                  fontSize: 40,
-                                  fontWeight: FontWeight.bold,
-                                  color: _primaryColor,
-                                ),
-                              ),
+                          : Image.asset(
+                              'assets/images/app_icon.png',
+                              fit: BoxFit.cover,
                             ),
                     ),
                   ),

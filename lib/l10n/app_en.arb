@@ -136,5 +136,20 @@
     },
     "safe": "Safe",
     "areDetailsIncorrect": "Are these details incorrect?",
-    "reportIncorrectItem": "Report incorrect item"
+    "reportIncorrectItem": "Report incorrect item",
+    "editAllergies": "Edit Allergies",
+    "onboarding": "Onboarding",
+    "whatAreYouAllergicTo": "What are you allergic to?",
+    "selectAppliedDesc": "Select all that apply. This helps us filter safe food options for you.",
+    "searchAllergies": "Search allergies",
+    "save": "Save",
+    "updateAllergyProfileLater": "You can always update your allergy profile in the app settings later.",
+    "dairy": "Dairy",
+    "peanuts": "Peanuts",
+    "eggs": "Eggs",
+    "shellfish": "Shellfish",
+    "soy": "Soy",
+    "treeNuts": "Tree Nuts",
+    "gluten": "Gluten",
+    "other": "Other"
 }

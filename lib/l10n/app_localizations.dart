@@ -799,6 +799,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Report incorrect item'**
   String get reportIncorrectItem;
+
+  /// No description provided for @editAllergies.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Allergies'**
+  String get editAllergies;
+
+  /// No description provided for @onboarding.
+  ///
+  /// In en, this message translates to:
+  /// **'Onboarding'**
+  String get onboarding;
+
+  /// No description provided for @whatAreYouAllergicTo.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you allergic to?'**
+  String get whatAreYouAllergicTo;
+
+  /// No description provided for @selectAppliedDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all that apply. This helps us filter safe food options for you.'**
+  String get selectAppliedDesc;
+
+  /// No description provided for @searchAllergies.
+  ///
+  /// In en, this message translates to:
+  /// **'Search allergies'**
+  String get searchAllergies;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @updateAllergyProfileLater.
+  ///
+  /// In en, this message translates to:
+  /// **'You can always update your allergy profile in the app settings later.'**
+  String get updateAllergyProfileLater;
 }
 
 class _AppLocalizationsDelegate

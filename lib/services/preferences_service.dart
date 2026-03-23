@@ -24,14 +24,14 @@ class PreferencesService {
       prefs.setStringList('selectedAllergies', allergies);
 
   static final List<Map<String, dynamic>> allergyData = [
-    {'name': 'Dairy', 'emoji': '🥛', 'icon': Icons.water_drop},
-    {'name': 'Peanuts', 'emoji': '🥜', 'icon': Icons.eco},
-    {'name': 'Gluten', 'emoji': '🌾', 'icon': Icons.grass},
-    {'name': 'Shellfish', 'emoji': '🦐', 'icon': Icons.set_meal},
-    {'name': 'Eggs', 'emoji': '🥚', 'icon': Icons.egg},
-    {'name': 'Soy', 'emoji': '🌱', 'icon': Icons.spa},
-    {'name': 'Tree Nuts', 'emoji': '🌰', 'icon': Icons.park},
-    {'name': 'Other', 'emoji': '❓', 'icon': Icons.more_horiz},
+    {'name': 'Dairy', 'labelKey': 'dairy', 'emoji': '🥛', 'icon': Icons.water_drop},
+    {'name': 'Peanuts', 'labelKey': 'peanuts', 'emoji': '🥜', 'icon': Icons.eco},
+    {'name': 'Gluten', 'labelKey': 'gluten', 'emoji': '🌾', 'icon': Icons.grass},
+    {'name': 'Shellfish', 'labelKey': 'shellfish', 'emoji': '🦐', 'icon': Icons.set_meal},
+    {'name': 'Eggs', 'labelKey': 'eggs', 'emoji': '🥚', 'icon': Icons.egg},
+    {'name': 'Soy', 'labelKey': 'soy', 'emoji': '🌱', 'icon': Icons.spa},
+    {'name': 'Tree Nuts', 'labelKey': 'treeNuts', 'emoji': '🌰', 'icon': Icons.park},
+    {'name': 'Other', 'labelKey': 'other', 'emoji': '❓', 'icon': Icons.more_horiz},
   ];
 
   static String getEmojiForAllergy(String name) {
@@ -39,6 +39,14 @@ class PreferencesService {
           (a) => a['name'] == name,
           orElse: () => {'name': name, 'emoji': '❓'},
         )['emoji']
+        as String;
+  }
+
+  static String getLabelKeyForAllergy(String name) {
+    return allergyData.firstWhere(
+          (a) => a['name'] == name,
+          orElse: () => {'name': name, 'labelKey': 'other'},
+        )['labelKey']
         as String;
   }
 }

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:google_sign_in/google_sign_in.dart' as g_auth;
 import 'package:safe_allergy/l10n/app_localizations.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -98,29 +97,6 @@ class _SignupScreenState extends State<SignupScreen> {
     });
   }
 
-  Future<void> _signInWithGoogle() async {
-    setState(() => _isLoading = true);
-    final l10n = AppLocalizations.of(context)!;
-    try {
-      final googleSignIn = g_auth.GoogleSignIn.instance;
-      await googleSignIn.initialize();
-      final googleUser = await googleSignIn.authenticate();
-
-      final googleAuth = googleUser.authentication;
-      final credential = GoogleAuthProvider.credential(
-        idToken: googleAuth.idToken,
-        accessToken: null,
-      );
-
-      await FirebaseAuth.instance.signInWithCredential(credential);
-      if (mounted) Navigator.of(context).popUntil((route) => route.isFirst);
-    } catch (e) {
-      debugPrint('Google Sign-In Error: $e');
-      _showError(l10n.somethingWentWrong);
-    } finally {
-      if (mounted) setState(() => _isLoading = false);
-    }
-  }
 
   String _friendlyError(String code) {
     if (!mounted) return '';
@@ -177,19 +153,12 @@ class _SignupScreenState extends State<SignupScreen> {
               const SizedBox(height: 16),
               // App Logo
               Center(
-                child: Container(
-                  width: 72,
-                  height: 72,
-                  decoration: const BoxDecoration(
-                    color: Color(0xFFD4E7D6),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Center(
-                    child: Icon(
-                      Icons.shield,
-                      color: Color(0xFF13EC5B),
-                      size: 40,
-                    ),
+                child: ClipOval(
+                  child: Image.asset(
+                    'assets/images/app_icon.png',
+                    width: 72,
+                    height: 72,
+                    fit: BoxFit.cover,
                   ),
                 ),
               ),
@@ -437,55 +406,6 @@ class _SignupScreenState extends State<SignupScreen> {
 
               const SizedBox(height: 32),
 
-              // Hidden for now: Google and Apple logins
-              if (false) ...[
-                // OR Divider
-                Row(
-                  children: [
-                    Expanded(child: Divider(color: Colors.grey.shade300)),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Text(
-                        l10n.orText,
-                        style: const TextStyle(
-                          color: Color(0xFF94A3B8),
-                          fontSize: 13,
-                        ),
-                      ),
-                    ),
-                    Expanded(child: Divider(color: Colors.grey.shade300)),
-                  ],
-                ),
-
-                const SizedBox(height: 24),
-
-                // Social Logins
-                Row(
-                  children: [
-                    Expanded(
-                      child: _buildSocialButton(
-                        icon: Icons.g_mobiledata,
-                        label: l10n.google,
-                        iconColor: Colors.red,
-                        onPressed: _isLoading ? null : _signInWithGoogle,
-                      ),
-                    ),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: _buildSocialButton(
-                        icon: Icons.apple,
-                        label: l10n.apple,
-                        iconColor: Colors.black,
-                        onPressed: _isLoading
-                            ? null
-                            : () {}, // TODO: Apple Sign-In
-                      ),
-                    ),
-                  ],
-                ),
-
-                const SizedBox(height: 32),
-              ],
 
               // Toggle between Sign Up and Log In
               Row(
@@ -603,35 +523,6 @@ class _SignupScreenState extends State<SignupScreen> {
     );
   }
 
-  Widget _buildSocialButton({
-    required IconData icon,
-    required String label,
-    required Color iconColor,
-    required VoidCallback? onPressed,
-  }) {
-    return ElevatedButton(
-      onPressed: onPressed,
-      style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.white,
-        foregroundColor: const Color(0xFF0F172A),
-        elevation: 0,
-        side: const BorderSide(color: Color(0xFFE2E8F0)),
-        padding: const EdgeInsets.symmetric(vertical: 16),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, color: iconColor, size: 24),
-          const SizedBox(width: 8),
-          Text(
-            label,
-            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
-          ),
-        ],
-      ),
-    );
-  }
 
   Widget _buildImagePlaceholder(String url) {
     return Container(

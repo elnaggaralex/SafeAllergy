@@ -122,5 +122,20 @@
     },
     "safe": "آمن",
     "areDetailsIncorrect": "هل هذه التفاصيل غير صحيحة؟",
-    "reportIncorrectItem": "الإبلاغ عن صنف غير صحيح"
+    "reportIncorrectItem": "الإبلاغ عن صنف غير صحيح",
+    "editAllergies": "تعديل الحساسية",
+    "onboarding": "البداية",
+    "whatAreYouAllergicTo": "ما هي مسببات الحساسية لديك؟",
+    "selectAppliedDesc": "اختر كل ما ينطبق. يساعدنا هذا في عرض خيارات طعام آمنة لك.",
+    "searchAllergies": "ابحث عن الحساسية",
+    "save": "حفظ",
+    "updateAllergyProfileLater": "يمكنك دائماً تحديث ملف الحساسية الخاص بك في إعدادات التطبيق لاحقاً.",
+    "dairy": "منتجات الألبان",
+    "peanuts": "الفول السوداني",
+    "eggs": "البيض",
+    "shellfish": "المحار",
+    "soy": "الصويا",
+    "treeNuts": "المكسرات",
+    "gluten": "الجلوتين",
+    "other": "أخرى"
 }
