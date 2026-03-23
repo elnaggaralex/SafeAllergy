@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:safe_allergy/services/preferences_service.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/main.dart';
+import 'package:safe_allergy/screens/onboarding_screen.dart';
 
 class AllergySelectionScreen extends StatefulWidget {
   final bool isEditing;
@@ -58,10 +59,20 @@ class _AllergySelectionScreenState extends State<AllergySelectionScreen> {
         centerTitle: true,
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios, color: textColor, size: 20),
-          onPressed: () => Navigator.pop(context),
+          onPressed: () {
+            if (widget.isEditing) {
+              Navigator.pop(context);
+            } else {
+              Navigator.of(context).pushReplacement(
+                MaterialPageRoute(
+                  builder: (context) => const OnboardingScreen(),
+                ),
+              );
+            }
+          },
         ),
         title: Text(
-          widget.isEditing ? l10n.editAllergies : l10n.onboarding,
+          widget.isEditing ? l10n.editAllergies : l10n.allergies,
           style: TextStyle(
             color: textColor,
             fontSize: 18,
@@ -72,20 +83,6 @@ class _AllergySelectionScreenState extends State<AllergySelectionScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            // Page Indicator
-            if (!widget.isEditing)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 16.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    _buildDot(false, isDark),
-                    _buildDot(false, isDark),
-                    _buildDot(false, isDark),
-                    _buildDot(true, isDark), // Active dash
-                  ],
-                ),
-              ),
 
             Expanded(
               child: SingleChildScrollView(
@@ -348,17 +345,4 @@ class _AllergySelectionScreenState extends State<AllergySelectionScreen> {
     }
   }
 
-  Widget _buildDot(bool isActive, bool isDark) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 4),
-      height: 6,
-      width: isActive ? 24 : 6,
-      decoration: BoxDecoration(
-        color: isActive
-            ? _primaryColor
-            : (isDark ? Colors.grey[700] : const Color(0xFFE5E7EB)),
-        borderRadius: BorderRadius.circular(3),
-      ),
-    );
-  }
 }

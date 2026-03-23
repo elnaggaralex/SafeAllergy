@@ -400,4 +400,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get updateAllergyProfileLater =>
       'You can always update your allergy profile in the app settings later.';
+
+  @override
+  String get allergies => 'Allergies';
 }

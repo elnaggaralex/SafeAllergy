@@ -841,6 +841,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can always update your allergy profile in the app settings later.'**
   String get updateAllergyProfileLater;
+
+  /// No description provided for @allergies.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergies'**
+  String get allergies;
 }
 
 class _AppLocalizationsDelegate

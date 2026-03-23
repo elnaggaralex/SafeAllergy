@@ -400,4 +400,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get updateAllergyProfileLater =>
       'يمكنك دائماً تحديث ملف الحساسية الخاص بك في إعدادات التطبيق لاحقاً.';
+
+  @override
+  String get allergies => 'الحساسية';
 }
