@@ -3,6 +3,7 @@ import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/services/saved_service.dart';
 import 'package:safe_allergy/services/firestore_service.dart';
 import 'package:safe_allergy/models/restaurant.dart';
+import 'package:safe_allergy/models/product.dart';
 
 class DiscoverScreen extends StatefulWidget {
   final VoidCallback? onBack;
@@ -16,7 +17,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   static const _primary = Color(0xFF13EC5B);
   final FirestoreService _firestoreService = FirestoreService();
 
-  // Static restaurant data for seeding purposes only
+  // Static data for seeding
   static const _initialRestaurants = [
     {
       'title': 'Sweet Safety Bakery',
@@ -34,34 +35,27 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       'distance': '1.2 mi',
       'isVerified': true,
     },
-    {
-      'title': 'Nut-Free Pizza Co.',
-      'subtitle': 'خالٍ من المكسرات',
-      'rating': '4.8',
-      'reviews': '(210 reviews)',
-      'distance': '1.5 mi',
-      'isVerified': true,
-    },
-    {
-      'title': 'Green Deli Market',
-      'subtitle': 'طازج، عضوي',
-      'rating': '4.5',
-      'reviews': '(64 reviews)',
-      'distance': '2.1 mi',
-      'isVerified': true,
-    },
   ];
 
-  @override
-  void initState() {
-    super.initState();
-    // In a real app, loading saved states for dynamic lists would be handled 
-    // differently, but for this demo, we can keep the local state updated.
-  }
+  static const _initialProducts = [
+    {
+      'name': 'حليب عضوي',
+      'brand': 'نادك',
+      'barcode': '6281001000010',
+      'tags': ['خالٍ من المكسرات', 'عضوي'],
+    },
+    {
+      'name': 'بسكويت الشوفان',
+      'brand': 'دايجستف',
+      'barcode': '5000168010010',
+      'tags': ['خالٍ من الفول السوداني'],
+    },
+  ];
 
   Future<void> _seedDatabase() async {
     try {
       await _firestoreService.seedRestaurants(_initialRestaurants);
+      await _firestoreService.seedProducts(_initialProducts);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Database seeded successfully!')),
@@ -76,7 +70,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     }
   }
 
-  Future<void> _toggleSave(Restaurant restaurant) async {
+  Future<void> _toggleSaveRestaurant(Restaurant restaurant) async {
     final r = SavedRestaurant(
       title: restaurant.title,
       subtitle: '${restaurant.subtitle} • ${restaurant.distance}',
@@ -87,97 +81,175 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     if (mounted) setState(() {});
   }
 
+  Future<void> _toggleSaveProduct(Product product) async {
+    final p = SavedProduct(
+      name: product.name,
+      brand: product.brand,
+      imageUrl: product.imageUrl,
+      barcode: product.barcode,
+      tags: product.tags,
+    );
+    await SavedService.toggleProduct(p);
+    if (mounted) setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return Scaffold(
-      backgroundColor: const Color(0xFFF6F8F6),
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        centerTitle: true,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, color: Colors.black87),
-          onPressed: () {
-            if (widget.onBack != null) {
-              widget.onBack!();
-            } else {
-              Navigator.of(context).pop();
-            }
-          },
-        ),
-        title: Text(
-          l10n.safePlacesFinder,
-          style: const TextStyle(
-            color: Colors.black87,
-            fontWeight: FontWeight.bold,
-            fontSize: 18,
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        backgroundColor: const Color(0xFFF6F8F6),
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          centerTitle: true,
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back_ios, color: Colors.black87),
+            onPressed: () {
+              if (widget.onBack != null) {
+                widget.onBack!();
+              } else {
+                Navigator.of(context).pop();
+              }
+            },
+          ),
+          title: Text(
+            l10n.safePlacesFinder,
+            style: const TextStyle(
+              color: Colors.black87,
+              fontWeight: FontWeight.bold,
+              fontSize: 18,
+            ),
+          ),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.cloud_upload, color: _primary),
+              tooltip: 'Seed Database',
+              onPressed: _seedDatabase,
+            ),
+          ],
+          bottom: TabBar(
+            indicatorColor: _primary,
+            labelColor: _primary,
+            unselectedLabelColor: Colors.grey,
+            labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+            tabs: [
+              Tab(text: l10n.restaurants),
+              Tab(text: l10n.products),
+            ],
           ),
         ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.cloud_upload, color: _primary),
-            tooltip: 'Seed Database',
-            onPressed: _seedDatabase,
-          ),
-        ],
+        body: TabBarView(
+          children: [
+            _buildRestaurantsTab(l10n),
+            _buildProductsTab(l10n),
+          ],
+        ),
       ),
-      body: StreamBuilder<List<Restaurant>>(
-        stream: _firestoreService.getRestaurants(),
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          if (snapshot.hasError) {
-            return Center(child: Text('Error: ${snapshot.error}'));
-          }
-          final restaurants = snapshot.data ?? [];
+    );
+  }
 
-          return SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SizedBox(height: 16),
-                  Text(
-                    l10n.nearbySafeChoices,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black87,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  if (restaurants.isEmpty)
-                    const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 40),
-                      child: Center(
-                        child: Text(
-                          'No restaurants found.\nTap the cloud icon above to seed the data.',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(color: Colors.grey),
-                        ),
-                      ),
-                    ),
-                  ...restaurants.map((r) => Padding(
-                        padding: const EdgeInsets.only(bottom: 16),
-                        child: FutureBuilder<bool>(
-                          future: SavedService.isRestaurantSaved(r.title),
-                          builder: (context, savedSnapshot) {
-                            return _buildRestaurantCard(
-                                l10n, r, savedSnapshot.data ?? false);
-                          },
-                        ),
-                      )),
-                  const SizedBox(height: 24),
-                ],
+  Widget _buildRestaurantsTab(AppLocalizations l10n) {
+    return StreamBuilder<List<Restaurant>>(
+      stream: _firestoreService.getRestaurants(),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        if (snapshot.hasError) {
+          return Center(child: Text('Error: ${snapshot.error}'));
+        }
+        final restaurants = snapshot.data ?? [];
+
+        return ListView(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+          children: [
+            Text(
+              l10n.nearbySafeChoices,
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: Colors.black87,
               ),
             ),
-          );
-        },
-      ),
+            const SizedBox(height: 16),
+            if (restaurants.isEmpty)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 40),
+                child: Center(
+                  child: Text(
+                    'No restaurants found.\nTap the cloud icon above to seed the data.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.grey),
+                  ),
+                ),
+              ),
+            ...restaurants.map((r) => Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: FutureBuilder<bool>(
+                    future: SavedService.isRestaurantSaved(r.title),
+                    builder: (context, savedSnapshot) {
+                      return _buildRestaurantCard(
+                          l10n, r, savedSnapshot.data ?? false);
+                    },
+                  ),
+                )),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildProductsTab(AppLocalizations l10n) {
+    return StreamBuilder<List<Product>>(
+      stream: _firestoreService.getProducts(),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        if (snapshot.hasError) {
+          return Center(child: Text('Error: ${snapshot.error}'));
+        }
+        final products = snapshot.data ?? [];
+
+        return ListView(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+          children: [
+            Text(
+              l10n.recommendedForYou,
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: Colors.black87,
+              ),
+            ),
+            const SizedBox(height: 16),
+            if (products.isEmpty)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 40),
+                child: Center(
+                  child: Text(
+                    'No products found.\nTap the cloud icon above to seed the data.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.grey),
+                  ),
+                ),
+              ),
+            ...products.map((p) => Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: FutureBuilder<bool>(
+                    future: SavedService.isProductSaved(p.barcode),
+                    builder: (context, savedSnapshot) {
+                      return _buildProductCard(
+                          l10n, p, savedSnapshot.data ?? false);
+                    },
+                  ),
+                )),
+          ],
+        );
+      },
     );
   }
 
@@ -273,13 +345,13 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                       ),
                       const SizedBox(width: 8),
                       GestureDetector(
-                        onTap: () => _toggleSave(restaurant),
+                        onTap: () => _toggleSaveRestaurant(restaurant),
                         child: Container(
                           width: 36,
                           height: 36,
                           decoration: BoxDecoration(
                             color: isSaved
-                                ? _primary.withOpacity(0.12)
+                                ? _primary.withValues(alpha: 0.12)
                                 : Colors.grey.shade100,
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -306,6 +378,143 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
               ),
               child: Icon(Icons.restaurant,
                   size: 32, color: Colors.grey.shade400),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildProductCard(AppLocalizations l10n, Product product, bool isSaved) {
+    return GestureDetector(
+      onTap: () {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Opening details for ${product.name}')),
+        );
+      },
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Colors.grey.shade200),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    product.name,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 16,
+                      color: Colors.black87,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    product.brand,
+                    style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
+                  ),
+                  if (product.tags.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      children: product.tags
+                          .map(
+                            (tag) => Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 4),
+                              decoration: BoxDecoration(
+                                color: _primary.withValues(alpha: 0.1),
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: Text(
+                                tag,
+                                style: const TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.bold,
+                                  color: Color(0xFF0DAB41),
+                                ),
+                              ),
+                            ),
+                          )
+                          .toList(),
+                    ),
+                  ],
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      ElevatedButton(
+                        onPressed: () {},
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: _primary,
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 16, vertical: 0),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          minimumSize: const Size(0, 36),
+                        ),
+                        child: Text(
+                          l10n.viewDetails,
+                          style: const TextStyle(
+                              fontWeight: FontWeight.bold, fontSize: 13),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      GestureDetector(
+                        onTap: () => _toggleSaveProduct(product),
+                        child: Container(
+                          width: 36,
+                          height: 36,
+                          decoration: BoxDecoration(
+                            color: isSaved
+                                ? _primary.withValues(alpha: 0.12)
+                                : Colors.grey.shade100,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Icon(
+                            isSaved ? Icons.favorite : Icons.favorite_border,
+                            color: isSaved ? _primary : Colors.blueGrey,
+                            size: 18,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 12),
+            Container(
+              width: 100,
+              height: 100,
+              decoration: BoxDecoration(
+                color: Colors.grey.shade100,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.grey.shade200),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: product.imageUrl != null
+                  ? Image.network(
+                      product.imageUrl!,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) => Icon(
+                        Icons.inventory_2_outlined,
+                        size: 32,
+                        color: Colors.grey.shade400,
+                      ),
+                    )
+                  : Icon(Icons.inventory_2_outlined,
+                      size: 32, color: Colors.grey.shade400),
             ),
           ],
         ),

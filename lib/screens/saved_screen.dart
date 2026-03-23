@@ -47,71 +47,77 @@ class _SavedScreenState extends State<SavedScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final bool hasAny = _restaurants.isNotEmpty || _products.isNotEmpty;
 
-    return Scaffold(
-      backgroundColor: const Color(0xFFF6F8F6),
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        centerTitle: true,
-        title: Text(
-          l10n.saved,
-          style: const TextStyle(
-            color: Colors.black87,
-            fontWeight: FontWeight.bold,
-            fontSize: 18,
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        backgroundColor: const Color(0xFFF6F8F6),
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          centerTitle: true,
+          title: Text(
+            l10n.saved,
+            style: const TextStyle(
+              color: Colors.black87,
+              fontWeight: FontWeight.bold,
+              fontSize: 18,
+            ),
+          ),
+          bottom: TabBar(
+            indicatorColor: _primary,
+            labelColor: _primary,
+            unselectedLabelColor: Colors.grey,
+            labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+            tabs: [
+              Tab(text: l10n.restaurants),
+              Tab(text: l10n.products),
+            ],
           ),
         ),
+        body: _loading
+            ? const Center(child: CircularProgressIndicator())
+            : TabBarView(
+                children: [
+                  _buildRestaurantsTab(l10n),
+                  _buildProductsTab(l10n),
+                ],
+              ),
       ),
-      body: _loading
-          ? const Center(child: CircularProgressIndicator())
-          : hasAny
-              ? _buildList(l10n)
-              : _buildEmptyState(l10n),
     );
   }
 
-  // ── Combined list ───────────────────────────────────────────────────────────
-
-  Widget _buildList(AppLocalizations l10n) {
-    final items = <Widget>[];
-
-    if (_restaurants.isNotEmpty) {
-      items.add(_buildSectionHeader(l10n.savedRestaurants));
-      for (final r in _restaurants) {
-        items.add(_buildRestaurantTile(r));
-        items.add(const SizedBox(height: 12));
-      }
+  Widget _buildRestaurantsTab(AppLocalizations l10n) {
+    if (_restaurants.isEmpty) {
+      return _buildEmptyState(l10n);
     }
-
-    if (_products.isNotEmpty) {
-      if (_restaurants.isNotEmpty) items.add(const SizedBox(height: 8));
-      items.add(_buildSectionHeader(l10n.savedProducts));
-      for (final p in _products) {
-        items.add(_buildProductTile(p));
-        items.add(const SizedBox(height: 12));
-      }
-    }
-
-    return ListView(
+    return ListView.builder(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-      children: items,
+      itemCount: _restaurants.length,
+      itemBuilder: (context, index) {
+        final r = _restaurants[index];
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: _buildRestaurantTile(r),
+        );
+      },
     );
   }
 
-  Widget _buildSectionHeader(String title) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12, right: 4, left: 4),
-      child: Text(
-        title,
-        textDirection: TextDirection.rtl,
-        style: const TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.bold,
-          color: Colors.black87,
-        ),
-      ),
+  Widget _buildProductsTab(AppLocalizations l10n) {
+    if (_products.isEmpty) {
+      return _buildEmptyState(l10n);
+    }
+    return ListView.builder(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      itemCount: _products.length,
+      itemBuilder: (context, index) {
+        final p = _products[index];
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: _buildProductTile(p),
+        );
+      },
     );
   }
 
@@ -131,7 +137,7 @@ class _SavedScreenState extends State<SavedScreen> {
           GestureDetector(
             onTap: () => _unsaveRestaurant(r.title),
             child: const Padding(
-              padding: EdgeInsets.only(right: 12),
+              padding: EdgeInsets.symmetric(horizontal: 8),
               child: Icon(Icons.favorite, color: _primary, size: 26),
             ),
           ),
@@ -203,7 +209,7 @@ class _SavedScreenState extends State<SavedScreen> {
           GestureDetector(
             onTap: () => _unsaveProduct(p.barcode),
             child: const Padding(
-              padding: EdgeInsets.only(right: 12),
+              padding: EdgeInsets.symmetric(horizontal: 8),
               child: Icon(Icons.favorite, color: _primary, size: 26),
             ),
           ),
@@ -237,7 +243,7 @@ class _SavedScreenState extends State<SavedScreen> {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 10, vertical: 3),
                             decoration: BoxDecoration(
-                              color: _primary.withOpacity(0.15),
+                                color: _primary.withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Text(
@@ -270,7 +276,7 @@ class _SavedScreenState extends State<SavedScreen> {
                 ? Image.network(
                     p.imageUrl!,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => Icon(
+                    errorBuilder: (context, error, stackTrace) => Icon(
                       Icons.inventory_2_outlined,
                       size: 28,
                       color: Colors.grey.shade400,
@@ -303,7 +309,7 @@ class _SavedScreenState extends State<SavedScreen> {
                     width: 200,
                     height: 200,
                     decoration: BoxDecoration(
-                      color: _primary.withOpacity(0.12),
+                      color: _primary.withValues(alpha: 0.12),
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -318,7 +324,7 @@ class _SavedScreenState extends State<SavedScreen> {
                         borderRadius: BorderRadius.circular(20),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.08),
+                              color: Colors.black.withValues(alpha: 0.08),
                             blurRadius: 16,
                             offset: const Offset(0, 6),
                           ),
@@ -340,7 +346,7 @@ class _SavedScreenState extends State<SavedScreen> {
                         borderRadius: BorderRadius.circular(14),
                         boxShadow: [
                           BoxShadow(
-                            color: _primary.withOpacity(0.4),
+                            color: _primary.withValues(alpha: 0.4),
                             blurRadius: 12,
                             offset: const Offset(0, 4),
                           ),
