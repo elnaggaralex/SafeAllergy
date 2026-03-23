@@ -217,15 +217,6 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
         return ListView(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
           children: [
-            Text(
-              l10n.nearbySafeChoices,
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-                color: Colors.black87,
-              ),
-            ),
-            const SizedBox(height: 16),
             if (restaurants.isEmpty)
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 40),
@@ -268,15 +259,6 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
         return ListView(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
           children: [
-            Text(
-              l10n.recommendedForYou,
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-                color: Colors.black87,
-              ),
-            ),
-            const SizedBox(height: 16),
             if (products.isEmpty)
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 40),

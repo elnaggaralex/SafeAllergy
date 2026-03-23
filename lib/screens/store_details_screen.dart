@@ -65,12 +65,16 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
                       children: [
                         Row(
                           children: [
-                            Text(
-                              widget.restaurant.title,
-                              style: const TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.black87,
+                            Expanded(
+                              child: Text(
+                                widget.restaurant.title,
+                                style: const TextStyle(
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.black87,
+                                ),
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
                               ),
                             ),
                             const SizedBox(width: 8),
@@ -174,12 +178,15 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
                         children: [
                           const Icon(Icons.shield, color: _primary, size: 18),
                           const SizedBox(width: 8),
-                          Text(
-                            '${l10n.filterBy}: ${l10n.peanuts} و${l10n.soy}',
-                            style: const TextStyle(
-                              color: Color(0xFF0DAB41),
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14,
+                          Expanded(
+                            child: Text(
+                              '${l10n.filterBy}: ${l10n.peanuts} و${l10n.soy}',
+                              style: const TextStyle(
+                                color: Color(0xFF0DAB41),
+                                fontWeight: FontWeight.bold,
+                                fontSize: 14,
+                              ),
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                         ],
@@ -198,14 +205,19 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    l10n.documentedSafeItems,
-                    style: const TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w900,
-                      color: Colors.black87,
+                  Expanded(
+                    child: Text(
+                      l10n.documentedSafeItems,
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w900,
+                        color: Colors.black87,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
+                  const SizedBox(width: 8),
                   Text(
                     l10n.itemsCount(12),
                     style: const TextStyle(
