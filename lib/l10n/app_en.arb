@@ -120,5 +120,21 @@
     "savedRestaurants": "Favorite Restaurants",
     "savedProducts": "Saved Products",
     "noSavedRestaurants": "No saved restaurants yet",
-    "noSavedProducts": "No saved products yet"
+    "noSavedProducts": "No saved products yet",
+    "storeDetails": "Store Details",
+    "openNow": "Open Now",
+    "directions": "Directions",
+    "filterBy": "Filter by",
+    "documentedSafeItems": "Documented Safe Items",
+    "itemsCount": "{count} items",
+    "@itemsCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "safe": "Safe",
+    "areDetailsIncorrect": "Are these details incorrect?",
+    "reportIncorrectItem": "Report incorrect item"
 }

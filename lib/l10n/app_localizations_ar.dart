@@ -348,4 +348,33 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noSavedProducts => 'لا توجد منتجات محفوظة بعد';
+
+  @override
+  String get storeDetails => 'تفاصيل المتجر';
+
+  @override
+  String get openNow => 'مفتوح الآن';
+
+  @override
+  String get directions => 'الاتجاهات';
+
+  @override
+  String get filterBy => 'تصفية حسب';
+
+  @override
+  String get documentedSafeItems => 'الأصناف الآمنة الموثقة';
+
+  @override
+  String itemsCount(int count) {
+    return '$count صنف';
+  }
+
+  @override
+  String get safe => 'آمن';
+
+  @override
+  String get areDetailsIncorrect => 'هل هذه التفاصيل غير صحيحة؟';
+
+  @override
+  String get reportIncorrectItem => 'الإبلاغ عن صنف غير صحيح';
 }

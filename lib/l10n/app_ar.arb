@@ -106,5 +106,21 @@
     "savedRestaurants": "المطاعم المفضلة",
     "savedProducts": "المنتجات المحفوظة",
     "noSavedRestaurants": "لا توجد مطاعم محفوظة بعد",
-    "noSavedProducts": "لا توجد منتجات محفوظة بعد"
+    "noSavedProducts": "لا توجد منتجات محفوظة بعد",
+    "storeDetails": "تفاصيل المتجر",
+    "openNow": "مفتوح الآن",
+    "directions": "الاتجاهات",
+    "filterBy": "تصفية حسب",
+    "documentedSafeItems": "الأصناف الآمنة الموثقة",
+    "itemsCount": "{count} صنف",
+    "@itemsCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "safe": "آمن",
+    "areDetailsIncorrect": "هل هذه التفاصيل غير صحيحة؟",
+    "reportIncorrectItem": "الإبلاغ عن صنف غير صحيح"
 }

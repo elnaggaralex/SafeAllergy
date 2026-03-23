@@ -348,4 +348,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noSavedProducts => 'No saved products yet';
+
+  @override
+  String get storeDetails => 'Store Details';
+
+  @override
+  String get openNow => 'Open Now';
+
+  @override
+  String get directions => 'Directions';
+
+  @override
+  String get filterBy => 'Filter by';
+
+  @override
+  String get documentedSafeItems => 'Documented Safe Items';
+
+  @override
+  String itemsCount(int count) {
+    return '$count items';
+  }
+
+  @override
+  String get safe => 'Safe';
+
+  @override
+  String get areDetailsIncorrect => 'Are these details incorrect?';
+
+  @override
+  String get reportIncorrectItem => 'Report incorrect item';
 }

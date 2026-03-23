@@ -9,6 +9,7 @@ class Restaurant {
   final String distance;
   final String? imageUrl;
   final bool isVerified;
+  final String? address;
 
   Restaurant({
     required this.id,
@@ -19,6 +20,7 @@ class Restaurant {
     required this.distance,
     this.imageUrl,
     this.isVerified = true,
+    this.address,
   });
 
   factory Restaurant.fromFirestore(DocumentSnapshot doc) {
@@ -32,6 +34,7 @@ class Restaurant {
       distance: data['distance'] ?? '0.0 mi',
       imageUrl: data['imageUrl'],
       isVerified: data['isVerified'] ?? true,
+      address: data['address'],
     );
   }
 
@@ -44,6 +47,7 @@ class Restaurant {
       'distance': distance,
       'imageUrl': imageUrl,
       'isVerified': isVerified,
+      'address': address,
     };
   }
 }

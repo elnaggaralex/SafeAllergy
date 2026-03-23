@@ -745,6 +745,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No saved products yet'**
   String get noSavedProducts;
+
+  /// No description provided for @storeDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Store Details'**
+  String get storeDetails;
+
+  /// No description provided for @openNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Now'**
+  String get openNow;
+
+  /// No description provided for @directions.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get directions;
+
+  /// No description provided for @filterBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by'**
+  String get filterBy;
+
+  /// No description provided for @documentedSafeItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Documented Safe Items'**
+  String get documentedSafeItems;
+
+  /// No description provided for @itemsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items'**
+  String itemsCount(int count);
+
+  /// No description provided for @safe.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe'**
+  String get safe;
+
+  /// No description provided for @areDetailsIncorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Are these details incorrect?'**
+  String get areDetailsIncorrect;
+
+  /// No description provided for @reportIncorrectItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Report incorrect item'**
+  String get reportIncorrectItem;
 }
 
 class _AppLocalizationsDelegate

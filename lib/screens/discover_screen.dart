@@ -4,6 +4,7 @@ import 'package:safe_allergy/services/saved_service.dart';
 import 'package:safe_allergy/services/firestore_service.dart';
 import 'package:safe_allergy/models/restaurant.dart';
 import 'package:safe_allergy/models/product.dart';
+import 'package:safe_allergy/screens/store_details_screen.dart';
 
 class DiscoverScreen extends StatefulWidget {
   final VoidCallback? onBack;
@@ -20,12 +21,41 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   // Static data for seeding
   static const _initialRestaurants = [
     {
-      'title': 'Sweet Safety Bakery',
-      'subtitle': 'صحي، نباتي',
-      'rating': '4.9',
-      'reviews': '(120 reviews)',
+      'title': 'ذا هيلثي كيتشن',
+      'subtitle': 'مخبز إيطالي، صحي',
+      'rating': '4.8',
+      'reviews': '(120+ reviews)',
       'distance': '0.8 mi',
+      'address': '123 شارع السلام، مدينة الغذاء',
+      'imageUrl':
+          'https://lh3.googleusercontent.com/aida-public/AB6AXuAMeZBHAFZRmT0BoM8bZRU8ohzw5GgVdaCnQgpKbUbQeoQvZwCyfsfpu2ZkTJITFgigpjibAd8zRGM0V3doTobDX-U3v_bOZSnF319tucPuwTWwIWXEp8KOTs7kbdvsqCKU7-dtmcIhZrw0YtLhXtm8z5IHs-Nm__aHFzxqmTMTEZQFJGHDMiozW69WVEQ08Zr7B7k6x5suwpyMFvMclxEEbkMTEkUzUo57-l68Fko6PkbcUUW-yMbZSf-GjRt7MnNsploJnxtbJrs',
       'isVerified': true,
+      'menuItems': [
+        {
+          'name': 'بيني خالية من الجلوتين',
+          'description': 'معكرونة من الذرة مع صلصة الطماطم والريحان العضوية. خالية من المكسرات.',
+          'isSafe': true,
+          'imageUrl': 'https://images.unsplash.com/photo-1563379091339-03b21bc4a4f8?q=80&w=400&auto=format&fit=crop',
+        },
+        {
+          'name': 'سلطة الحديقة الصيفية',
+          'description': 'خضروات طازجة منتقاة يدوياً، خل بلسميك، وبذور. محضرة في منشأة خالية من المكسرات.',
+          'isSafe': true,
+          'imageUrl': 'https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=400&auto=format&fit=crop',
+        },
+        {
+          'name': 'فوكاتشيا إكليل الجبل',
+          'description': 'مخبوزة في فرن متخصص خالٍ من الصويا. مضاف إليها زيت الزيتون والأعشاب الطازجة.',
+          'isSafe': true,
+          'imageUrl': 'https://images.unsplash.com/photo-1573140401532-c70cae734685?q=80&w=400&auto=format&fit=crop',
+        },
+        {
+          'name': 'شوربة مينيستروني كلاسيكية',
+          'description': 'مرق خضروات مع بقوليات موسمية. لم تستخدم زيوت المكسرات.',
+          'isSafe': true,
+          'imageUrl': 'https://images.unsplash.com/photo-1547592166-23ac45744acd?q=80&w=400&auto=format&fit=crop',
+        },
+      ],
     },
     {
       'title': 'The Wheatless Kitchen',
@@ -33,7 +63,10 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       'rating': '4.7',
       'reviews': '(85 reviews)',
       'distance': '1.2 mi',
+      'address': 'حي النرجس، الرياض',
+      'imageUrl': 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=400&auto=format&fit=crop',
       'isVerified': true,
+      'menuItems': [],
     },
   ];
 
@@ -54,8 +87,26 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
 
   Future<void> _seedDatabase() async {
     try {
-      await _firestoreService.seedRestaurants(_initialRestaurants);
-      await _firestoreService.seedProducts(_initialProducts);
+      final restaurantsSnapshot = await _firestoreService.getRestaurantsOnce();
+      for (var data in _initialRestaurants) {
+        if (!restaurantsSnapshot.any((r) => r.title == data['title'])) {
+          final menuItems = (data['menuItems'] as List<Map<String, dynamic>>?) ?? [];
+          final restaurantData = Map<String, dynamic>.from(data)..remove('menuItems');
+          
+          final docRef = await _firestoreService.createRestaurant(restaurantData);
+          if (menuItems.isNotEmpty) {
+            await _firestoreService.seedMenuItems(docRef.id, menuItems);
+          }
+        }
+      }
+      
+      final productsSnapshot = await _firestoreService.getProductsOnce();
+      for (var productData in _initialProducts) {
+        if (!productsSnapshot.any((p) => p.barcode == productData['barcode'])) {
+          await _firestoreService.seedProducts([productData]);
+        }
+      }
+
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Database seeded successfully!')),
@@ -259,8 +310,10 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
 
     return GestureDetector(
       onTap: () {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Opening details for $title')),
+        Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (context) => StoreDetailsScreen(restaurant: restaurant),
+          ),
         );
       },
       behavior: HitTestBehavior.opaque,
@@ -304,7 +357,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                       color: Colors.black87,
                     ),
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 12),
                   Row(
                     children: [
                       const Icon(Icons.star, color: Colors.amber, size: 14),
@@ -376,8 +429,19 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: Colors.grey.shade200),
               ),
-              child: Icon(Icons.restaurant,
-                  size: 32, color: Colors.grey.shade400),
+              child: (restaurant.imageUrl != null && restaurant.imageUrl!.isNotEmpty)
+                  ? ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: Image.network(
+                        restaurant.imageUrl!,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) => Icon(
+                            Icons.restaurant,
+                            size: 32,
+                            color: Colors.grey.shade400),
+                      ),
+                    )
+                  : Icon(Icons.restaurant, size: 32, color: Colors.grey.shade400),
             ),
           ],
         ),
