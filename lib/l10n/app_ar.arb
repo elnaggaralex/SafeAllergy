@@ -138,5 +138,7 @@
     "treeNuts": "المكسرات",
     "gluten": "الجلوتين",
     "other": "أخرى",
-    "allergies": "الحساسية"
+    "allergies": "الحساسية",
+    "notSafeForYou": "غير آمن لك",
+    "containsAllergen": "يحتوي على {allergen}"
 }

@@ -847,6 +847,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Allergies'**
   String get allergies;
+
+  /// No description provided for @notSafeForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'NOT SAFE FOR YOU'**
+  String get notSafeForYou;
+
+  /// No description provided for @containsAllergen.
+  ///
+  /// In en, this message translates to:
+  /// **'Contains {allergen}'**
+  String containsAllergen(Object allergen);
 }
 
 class _AppLocalizationsDelegate

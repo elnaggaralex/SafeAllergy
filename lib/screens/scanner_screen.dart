@@ -6,6 +6,9 @@ import 'package:safe_allergy/screens/product_details_screen.dart';
 import 'package:safe_allergy/services/food_service.dart';
 import 'package:safe_allergy/services/saved_service.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
+import 'package:safe_allergy/services/allergy_service.dart';
+import 'package:safe_allergy/services/preferences_service.dart';
+import 'package:safe_allergy/widgets/allergy_item_chip.dart';
 
 class ScannerScreen extends StatefulWidget {
   const ScannerScreen({super.key});
@@ -528,10 +531,14 @@ class _ScannerScreenState extends State<ScannerScreen>
                       child: Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: _primaryColor.withOpacity(0.1),
+                          color: AllergyService.isProductSafe(_detectedProduct!)
+                              ? _primaryColor.withOpacity(0.1)
+                              : Colors.red.withOpacity(0.1),
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: _primaryColor.withOpacity(0.2),
+                            color: AllergyService.isProductSafe(_detectedProduct!)
+                                ? _primaryColor.withOpacity(0.2)
+                                : Colors.red.withOpacity(0.2),
                           ),
                         ),
                         child: Row(
@@ -540,7 +547,9 @@ class _ScannerScreenState extends State<ScannerScreen>
                               width: 56,
                               height: 56,
                               decoration: BoxDecoration(
-                                color: _primaryColor,
+                                color: AllergyService.isProductSafe(_detectedProduct!)
+                                    ? _primaryColor
+                                    : Colors.redAccent,
                                 shape: BoxShape.circle,
                               ),
                               child: _detectedProduct?.imageFrontUrl != null
@@ -551,8 +560,10 @@ class _ScannerScreenState extends State<ScannerScreen>
                                         fit: BoxFit.cover,
                                       ),
                                     )
-                                  : const Icon(
-                                      Icons.check_circle,
+                                  : Icon(
+                                      AllergyService.isProductSafe(_detectedProduct!)
+                                          ? Icons.check_circle
+                                          : Icons.warning_rounded,
                                       size: 32,
                                       color: Colors.black,
                                     ),
@@ -565,13 +576,15 @@ class _ScannerScreenState extends State<ScannerScreen>
                                   Row(
                                     children: [
                                       Text(
-                                        l10n.safeForYou,
+                                        AllergyService.isProductSafe(_detectedProduct!)
+                                            ? l10n.safeForYou
+                                            : l10n.notSafeForYou,
                                         style: TextStyle(
                                           fontSize: 12,
                                           fontWeight: FontWeight.bold,
-                                          color: isDark
-                                              ? _primaryColor
-                                              : Colors.green[800],
+                                          color: AllergyService.isProductSafe(_detectedProduct!)
+                                              ? (isDark ? _primaryColor : Colors.green[800])
+                                              : Colors.red[700],
                                           letterSpacing: 1,
                                         ),
                                       ),
@@ -599,6 +612,21 @@ class _ScannerScreenState extends State<ScannerScreen>
                                           : Colors.grey[500],
                                     ),
                                   ),
+                                  if (AllergyService.getProductAllergens(_detectedProduct!).isNotEmpty) ...[
+                                    const SizedBox(height: 8),
+                                    Wrap(
+                                      spacing: 8,
+                                      runSpacing: 8,
+                                      children: AllergyService.getProductAllergens(_detectedProduct!)
+                                          .map((allergy) {
+                                        final isUserAllergy = PreferencesService.selectedAllergies.contains(allergy);
+                                        return AllergyItemChip(
+                                          allergyName: allergy,
+                                          isWarning: isUserAllergy,
+                                        );
+                                      }).toList(),
+                                    ),
+                                  ],
                                 ],
                               ),
                             ),

@@ -152,5 +152,7 @@
     "treeNuts": "Tree Nuts",
     "gluten": "Gluten",
     "other": "Other",
-    "allergies": "Allergies"
+    "allergies": "Allergies",
+    "notSafeForYou": "NOT SAFE FOR YOU",
+    "containsAllergen": "Contains {allergen}"
 }

@@ -403,4 +403,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get allergies => 'Allergies';
+
+  @override
+  String get notSafeForYou => 'NOT SAFE FOR YOU';
+
+  @override
+  String containsAllergen(Object allergen) {
+    return 'Contains $allergen';
+  }
 }

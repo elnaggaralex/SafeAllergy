@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
+import 'package:safe_allergy/services/allergy_service.dart';
+import 'package:safe_allergy/services/preferences_service.dart';
+import 'package:safe_allergy/widgets/allergy_item_chip.dart';
 
 class ProductDetailsScreen extends StatelessWidget {
   final Product product;
@@ -12,6 +15,7 @@ class ProductDetailsScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final primaryColor = const Color(0xFF13EC5B);
+    final productAllergens = AllergyService.getProductAllergens(product);
 
     return Scaffold(
       backgroundColor: isDark
@@ -87,7 +91,23 @@ class ProductDetailsScreen extends StatelessWidget {
                     ],
                   ),
 
-                  const SizedBox(height: 32),
+                  // Allergens Section
+                  if (productAllergens.isNotEmpty) ...[
+                    _buildSectionTitle('Allergens Found', isDark),
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: productAllergens.map((allergy) {
+                        final isUserAllergy = PreferencesService.selectedAllergies.contains(allergy);
+                        return AllergyItemChip(
+                          allergyName: allergy,
+                          isWarning: isUserAllergy,
+                        );
+                      }).toList(),
+                    ),
+                    const SizedBox(height: 32),
+                  ],
 
                   // Nutrition Summary
                   _buildSectionTitle('Nutrition Facts', isDark),
@@ -159,24 +179,29 @@ class ProductDetailsScreen extends StatelessWidget {
   }
 
   Widget _buildSafetyBadge(AppLocalizations l10n, Color primaryColor) {
+    final isSafe = AllergyService.isProductSafe(product);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: primaryColor.withOpacity(0.1),
+        color: isSafe ? primaryColor.withOpacity(0.1) : Colors.red.withOpacity(0.1),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: primaryColor.withOpacity(0.3)),
+        border: Border.all(color: isSafe ? primaryColor.withOpacity(0.3) : Colors.red.withOpacity(0.3)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.check_circle, color: primaryColor, size: 20),
+          Icon(
+            isSafe ? Icons.check_circle : Icons.warning_rounded,
+            color: isSafe ? primaryColor : Colors.red,
+            size: 20,
+          ),
           const SizedBox(width: 8),
           Text(
-            l10n.safeForYou.toUpperCase(),
+            (isSafe ? l10n.safeForYou : l10n.notSafeForYou).toUpperCase(),
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.bold,
-              color: primaryColor,
+              color: isSafe ? primaryColor : Colors.red,
             ),
           ),
         ],

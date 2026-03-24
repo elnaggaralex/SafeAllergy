@@ -13,6 +13,7 @@ import 'screens/signup_screen.dart';
 import 'screens/allergy_selection_screen.dart';
 
 import 'package:safe_allergy/services/preferences_service.dart';
+import 'package:safe_allergy/widgets/allergy_item_chip.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -333,39 +334,10 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Row(
               children: [
                 ...PreferencesService.selectedAllergies.map((allergy) {
-                  final emoji = PreferencesService.getEmojiForAllergy(allergy);
-                  final labelKey = PreferencesService.getLabelKeyForAllergy(
-                    allergy,
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 12),
+                    child: AllergyItemChip(allergyName: allergy),
                   );
-                  final l10n = AppLocalizations.of(context)!;
-                  String localizedName = allergy;
-                  switch (labelKey) {
-                    case 'dairy':
-                      localizedName = l10n.dairy;
-                      break;
-                    case 'peanuts':
-                      localizedName = l10n.peanuts;
-                      break;
-                    case 'eggs':
-                      localizedName = l10n.eggs;
-                      break;
-                    case 'shellfish':
-                      localizedName = l10n.shellfish;
-                      break;
-                    case 'soy':
-                      localizedName = l10n.soy;
-                      break;
-                    case 'treeNuts':
-                      localizedName = l10n.treeNuts;
-                      break;
-                    case 'gluten':
-                      localizedName = l10n.gluten;
-                      break;
-                    case 'other':
-                      localizedName = l10n.other;
-                      break;
-                  }
-                  return _buildAllergyChip(emoji, localizedName);
                 }),
                 const SizedBox(width: 8),
                 Container(
@@ -415,35 +387,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildAllergyChip(String emoji, String text) {
-    return Container(
-      margin: const EdgeInsets.only(right: 12),
-      height: 40,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.grey.shade200),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
-            blurRadius: 2,
-            offset: const Offset(0, 1),
-          ),
-        ],
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(emoji, style: const TextStyle(fontSize: 18)),
-          const SizedBox(width: 8),
-          Text(text, style: const TextStyle(fontWeight: FontWeight.w600)),
-          const SizedBox(width: 8),
-          const Icon(Icons.check_circle, color: Color(0xFF10C44B), size: 18),
-        ],
-      ),
-    );
-  }
 
   Widget _buildRecommended(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;

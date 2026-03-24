@@ -11,6 +11,7 @@ class FoodService {
         ProductField.IMAGE_FRONT_URL,
         ProductField.NUTRIMENTS,
         ProductField.INGREDIENTS_TEXT,
+        ProductField.ALLERGENS,
       ],
       version: ProductQueryVersion.v3,
     );
