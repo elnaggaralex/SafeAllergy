@@ -402,7 +402,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
       trailing: CupertinoSwitch(
         value: value,
-        activeColor: _primaryColor,
+        activeTrackColor: _primaryColor,
         onChanged: (val) {},
       ),
     );

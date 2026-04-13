@@ -1426,7 +1426,7 @@ DEPENDENCIES:
   - shared_preferences_foundation (from `.symlinks/plugins/shared_preferences_foundation/darwin`)
 
 SPEC REPOS:
-  trunk:
+  https://github.com/CocoaPods/Specs.git:
     - abseil
     - AppAuth
     - AppCheckCore
@@ -1504,6 +1504,6 @@ SPEC CHECKSUMS:
   RecaptchaInterop: 11e0b637842dfb48308d242afc3f448062325aba
   shared_preferences_foundation: 7036424c3d8ec98dfe75ff1667cb0cd531ec82bb
 
-PODFILE CHECKSUM: b6fd796d4accd5943ba82a8119f975dcfefe0928
+PODFILE CHECKSUM: 35ff1ab16dadc31fd6efbfdd68c9b065abed6770
 
 COCOAPODS: 1.16.2
