@@ -113,7 +113,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get findSafePlacesDesc =>
-      'اكتشف المطاعم والمتاجر القريبة التي تقدم خدمات مخصصة لاحتياجات الحساسية لديك مع قوائم طعام تم التحقق منها.';
+      'اكتشف المتاجر والمتاجر القريبة التي تقدم خدمات مخصصة لاحتياجات الحساسية لديك مع قوائم طعام تم التحقق منها.';
 
   @override
   String get scanProduct => 'امسح المنتج';
@@ -171,7 +171,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get safePlacesFinder => 'مكتشف الأماكن الآمنة';
 
   @override
-  String get searchSafeRestaurants => 'ابحث عن مطاعم أو متاجر آمنة';
+  String get searchSafeRestaurants => 'ابحث عن متاجر أو متاجر آمنة';
 
   @override
   String get nutFree => 'خالٍ من المكسرات';
@@ -301,7 +301,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get proximityAlerts => 'تنبيهات القرب';
 
   @override
-  String get proximityAlertsDesc => 'تنبيه عند التواجد بالقرب من مطاعم آمنة';
+  String get proximityAlertsDesc => 'تنبيه عند التواجد بالقرب من متاجر آمنة';
 
   @override
   String get productRecalls => 'سحب المنتجات';
@@ -326,25 +326,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noSavedItemsDesc =>
-      'احفظ المطاعم والمنتجات الآمنة المفضلة لديك لتجدها بسهولة لاحقاً.';
+      'احفظ المتاجر والمنتجات الآمنة المفضلة لديك لتجدها بسهولة لاحقاً.';
 
   @override
   String get startExploring => 'ابدأ الاستكشاف';
 
   @override
-  String get restaurants => 'المطاعم';
+  String get stores => 'المتاجر';
 
   @override
   String get products => 'المنتجات';
 
   @override
-  String get savedRestaurants => 'المطاعم المفضلة';
+  String get savedRestaurants => 'المتاجر المفضلة';
 
   @override
   String get savedProducts => 'المنتجات المحفوظة';
 
   @override
-  String get noSavedRestaurants => 'لا توجد مطاعم محفوظة بعد';
+  String get noSavedRestaurants => 'لا توجد متاجر محفوظة بعد';
 
   @override
   String get noSavedProducts => 'لا توجد منتجات محفوظة بعد';

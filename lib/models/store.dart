@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-class Restaurant {
+class Store {
   final String id;
   final String title;
   final String subtitle;
@@ -11,7 +11,7 @@ class Restaurant {
   final bool isVerified;
   final String? address;
 
-  Restaurant({
+  Store({
     required this.id,
     required this.title,
     required this.subtitle,
@@ -23,9 +23,9 @@ class Restaurant {
     this.address,
   });
 
-  factory Restaurant.fromFirestore(DocumentSnapshot doc) {
+  factory Store.fromFirestore(DocumentSnapshot doc) {
     Map<String, dynamic> data = doc.data() as Map<String, dynamic>;
-    return Restaurant(
+    return Store(
       id: doc.id,
       title: data['title'] ?? '',
       subtitle: data['subtitle'] ?? '',

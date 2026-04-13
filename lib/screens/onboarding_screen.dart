@@ -170,7 +170,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Icon(
-                          Icons.restaurant,
+                          Icons.store,
                           color: _primaryColor,
                           size: 16,
                         ),

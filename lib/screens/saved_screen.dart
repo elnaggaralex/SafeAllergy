@@ -13,7 +13,7 @@ class SavedScreen extends StatefulWidget {
 }
 
 class _SavedScreenState extends State<SavedScreen> {
-  List<SavedRestaurant> _restaurants = [];
+  List<SavedStore> _restaurants = [];
   List<SavedProduct> _products = [];
   bool _loading = true;
   final FirestoreService _firestoreService = FirestoreService();
@@ -27,18 +27,18 @@ class _SavedScreenState extends State<SavedScreen> {
   }
 
   Future<void> _load() async {
-    final restaurants = await SavedService.getRestaurants();
+    final stores = await SavedService.getStores();
     final products = await SavedService.getProducts();
     if (!mounted) return;
     setState(() {
-      _restaurants = restaurants;
+      _restaurants = stores;
       _products = products;
       _loading = false;
     });
   }
 
-  Future<void> _unsaveRestaurant(String title) async {
-    await SavedService.unsaveRestaurant(title);
+  Future<void> _unsaveStore(String title) async {
+    await SavedService.unsaveStore(title);
     setState(() => _restaurants.removeWhere((r) => r.title == title));
   }
 
@@ -47,14 +47,14 @@ class _SavedScreenState extends State<SavedScreen> {
     setState(() => _products.removeWhere((p) => p.barcode == barcode));
   }
 
-  Future<void> _openRestaurantDetails(SavedRestaurant r) async {
+  Future<void> _openRestaurantDetails(SavedStore r) async {
     // Show loading indicator or handle it in details screen fetching
-    // For now, let's fetch full restaurant object
-    final restaurant = await _firestoreService.getRestaurantByTitle(r.title);
-    if (restaurant != null && mounted) {
+    // For now, let's fetch full store object
+    final store = await _firestoreService.getStoreByTitle(r.title);
+    if (store != null && mounted) {
       Navigator.of(context).push(
         MaterialPageRoute(
-          builder: (context) => StoreDetailsScreen(restaurant: restaurant),
+          builder: (context) => StoreDetailsScreen(store: store),
         ),
       );
     } else if (mounted) {
@@ -90,7 +90,7 @@ class _SavedScreenState extends State<SavedScreen> {
             unselectedLabelColor: Colors.grey,
             labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
             tabs: [
-              Tab(text: l10n.restaurants),
+              Tab(text: l10n.stores),
               Tab(text: l10n.products),
             ],
           ),
@@ -141,9 +141,9 @@ class _SavedScreenState extends State<SavedScreen> {
     );
   }
 
-  // ── Restaurant tile ─────────────────────────────────────────────────────────
+  // ── Store tile ─────────────────────────────────────────────────────────
 
-  Widget _buildRestaurantTile(SavedRestaurant r) {
+  Widget _buildRestaurantTile(SavedStore r) {
     return GestureDetector(
       onTap: () => _openRestaurantDetails(r),
       behavior: HitTestBehavior.opaque,
@@ -158,7 +158,7 @@ class _SavedScreenState extends State<SavedScreen> {
           children: [
             // Unsave heart
             GestureDetector(
-              onTap: () => _unsaveRestaurant(r.title),
+              onTap: () => _unsaveStore(r.title),
               child: const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 8),
                 child: Icon(Icons.favorite, color: _primary, size: 26),
@@ -210,7 +210,7 @@ class _SavedScreenState extends State<SavedScreen> {
                 border: Border.all(color: Colors.grey.shade200),
               ),
               child:
-                  const Icon(Icons.restaurant, size: 28, color: Colors.grey),
+                  const Icon(Icons.store, size: 28, color: Colors.grey),
             ),
           ],
         ),
@@ -378,7 +378,7 @@ class _SavedScreenState extends State<SavedScreen> {
                         ],
                       ),
                       child: const Center(
-                        child: Icon(Icons.restaurant, color: Colors.white, size: 30),
+                        child: Icon(Icons.store, color: Colors.white, size: 30),
                       ),
                     ),
                   ),

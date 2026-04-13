@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/services/saved_service.dart';
 import 'package:safe_allergy/services/firestore_service.dart';
-import 'package:safe_allergy/models/restaurant.dart';
+import 'package:safe_allergy/models/store.dart';
 import 'package:safe_allergy/models/product.dart';
 import 'package:safe_allergy/screens/store_details_screen.dart';
 
@@ -87,13 +87,13 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
 
   Future<void> _seedDatabase() async {
     try {
-      final restaurantsSnapshot = await _firestoreService.getRestaurantsOnce();
+      final restaurantsSnapshot = await _firestoreService.getStoresOnce();
       for (var data in _initialRestaurants) {
         if (!restaurantsSnapshot.any((r) => r.title == data['title'])) {
           final menuItems = (data['menuItems'] as List<Map<String, dynamic>>?) ?? [];
           final restaurantData = Map<String, dynamic>.from(data)..remove('menuItems');
           
-          final docRef = await _firestoreService.createRestaurant(restaurantData);
+          final docRef = await _firestoreService.createStore(restaurantData);
           if (menuItems.isNotEmpty) {
             await _firestoreService.seedMenuItems(docRef.id, menuItems);
           }
@@ -121,14 +121,14 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     }
   }
 
-  Future<void> _toggleSaveRestaurant(Restaurant restaurant) async {
-    final r = SavedRestaurant(
-      title: restaurant.title,
-      subtitle: '${restaurant.subtitle} • ${restaurant.distance}',
-      rating: restaurant.rating,
-      distance: restaurant.distance,
+  Future<void> _toggleSaveRestaurant(Store store) async {
+    final r = SavedStore(
+      title: store.title,
+      subtitle: '${store.subtitle} • ${store.distance}',
+      rating: store.rating,
+      distance: store.distance,
     );
-    await SavedService.toggleRestaurant(r);
+    await SavedService.toggleStore(r);
     if (mounted) setState(() {});
   }
 
@@ -187,7 +187,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
             unselectedLabelColor: Colors.grey,
             labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
             tabs: [
-              Tab(text: l10n.restaurants),
+              Tab(text: l10n.stores),
               Tab(text: l10n.products),
             ],
           ),
@@ -203,8 +203,8 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   }
 
   Widget _buildRestaurantsTab(AppLocalizations l10n) {
-    return StreamBuilder<List<Restaurant>>(
-      stream: _firestoreService.getRestaurants(),
+    return StreamBuilder<List<Store>>(
+      stream: _firestoreService.getStores(),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Center(child: CircularProgressIndicator());
@@ -212,26 +212,26 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
         if (snapshot.hasError) {
           return Center(child: Text('Error: ${snapshot.error}'));
         }
-        final restaurants = snapshot.data ?? [];
+        final stores = snapshot.data ?? [];
 
         return ListView(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
           children: [
-            if (restaurants.isEmpty)
+            if (stores.isEmpty)
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 40),
                 child: Center(
                   child: Text(
-                    'No restaurants found.\nTap the cloud icon above to seed the data.',
+                    'No stores found.\nTap the cloud icon above to seed the data.',
                     textAlign: TextAlign.center,
                     style: TextStyle(color: Colors.grey),
                   ),
                 ),
               ),
-            ...restaurants.map((r) => Padding(
+            ...stores.map((r) => Padding(
                   padding: const EdgeInsets.only(bottom: 16),
                   child: FutureBuilder<bool>(
-                    future: SavedService.isRestaurantSaved(r.title),
+                    future: SavedService.isStoreSaved(r.title),
                     builder: (context, savedSnapshot) {
                       return _buildRestaurantCard(
                           l10n, r, savedSnapshot.data ?? false);
@@ -287,14 +287,14 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   }
 
   Widget _buildRestaurantCard(
-      AppLocalizations l10n, Restaurant restaurant, bool isSaved) {
-    final title = restaurant.title;
+      AppLocalizations l10n, Store store, bool isSaved) {
+    final title = store.title;
 
     return GestureDetector(
       onTap: () {
         Navigator.of(context).push(
           MaterialPageRoute(
-            builder: (context) => StoreDetailsScreen(restaurant: restaurant),
+            builder: (context) => StoreDetailsScreen(store: store),
           ),
         );
       },
@@ -314,7 +314,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Badge
-                  if (restaurant.isVerified)
+                  if (store.isVerified)
                     Row(
                       children: [
                         const Icon(Icons.verified, color: _primary, size: 14),
@@ -344,14 +344,14 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                     children: [
                       const Icon(Icons.star, color: Colors.amber, size: 14),
                       const SizedBox(width: 4),
-                      Text(restaurant.rating,
+                      Text(store.rating,
                           style: TextStyle(
                               color: Colors.grey.shade600, fontSize: 13)),
                       const SizedBox(width: 4),
-                      Text(restaurant.reviews,
+                      Text(store.reviews,
                           style: TextStyle(
                               color: Colors.grey.shade600, fontSize: 12)),
-                      Text(' • ${restaurant.distance}',
+                      Text(' • ${store.distance}',
                           style: TextStyle(
                               color: Colors.grey.shade600, fontSize: 13)),
                     ],
@@ -380,7 +380,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                       ),
                       const SizedBox(width: 8),
                       GestureDetector(
-                        onTap: () => _toggleSaveRestaurant(restaurant),
+                        onTap: () => _toggleSaveRestaurant(store),
                         child: Container(
                           width: 36,
                           height: 36,
@@ -411,19 +411,19 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: Colors.grey.shade200),
               ),
-              child: (restaurant.imageUrl != null && restaurant.imageUrl!.isNotEmpty)
+              child: (store.imageUrl != null && store.imageUrl!.isNotEmpty)
                   ? ClipRRect(
                       borderRadius: BorderRadius.circular(12),
                       child: Image.network(
-                        restaurant.imageUrl!,
+                        store.imageUrl!,
                         fit: BoxFit.cover,
                         errorBuilder: (context, error, stackTrace) => Icon(
-                            Icons.restaurant,
+                            Icons.store,
                             size: 32,
                             color: Colors.grey.shade400),
                       ),
                     )
-                  : Icon(Icons.restaurant, size: 32, color: Colors.grey.shade400),
+                  : Icon(Icons.store, size: 32, color: Colors.grey.shade400),
             ),
           ],
         ),

@@ -1,43 +1,43 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import '../models/restaurant.dart';
+import '../models/store.dart';
 import '../models/product.dart';
 import '../models/menu_item.dart';
 
 class FirestoreService {
   final FirebaseFirestore _db = FirebaseFirestore.instance;
 
-  // ── Restaurants ────────────────────────────────────────────────────────────
+  // ── Stores ────────────────────────────────────────────────────────────
 
-  Stream<List<Restaurant>> getRestaurants() {
-    return _db.collection('restaurants').snapshots().map((snapshot) =>
-        snapshot.docs.map((doc) => Restaurant.fromFirestore(doc)).toList());
+  Stream<List<Store>> getStores() {
+    return _db.collection('stores').snapshots().map((snapshot) =>
+        snapshot.docs.map((doc) => Store.fromFirestore(doc)).toList());
   }
 
-  Future<List<Restaurant>> getRestaurantsOnce() async {
-    final snapshot = await _db.collection('restaurants').get();
-    return snapshot.docs.map((doc) => Restaurant.fromFirestore(doc)).toList();
+  Future<List<Store>> getStoresOnce() async {
+    final snapshot = await _db.collection('stores').get();
+    return snapshot.docs.map((doc) => Store.fromFirestore(doc)).toList();
   }
 
-  Future<DocumentReference> createRestaurant(Map<String, dynamic> restaurant) async {
-    return await _db.collection('restaurants').add(restaurant);
+  Future<DocumentReference> createStore(Map<String, dynamic> store) async {
+    return await _db.collection('stores').add(store);
   }
 
-  Future<Restaurant?> getRestaurantByTitle(String title) async {
+  Future<Store?> getStoreByTitle(String title) async {
     final snapshot = await _db
-        .collection('restaurants')
+        .collection('stores')
         .where('title', isEqualTo: title)
         .limit(1)
         .get();
     if (snapshot.docs.isNotEmpty) {
-      return Restaurant.fromFirestore(snapshot.docs.first);
+      return Store.fromFirestore(snapshot.docs.first);
     }
     return null;
   }
 
-  Future<void> seedRestaurants(List<Map<String, dynamic>> restaurants) async {
+  Future<void> seedStores(List<Map<String, dynamic>> stores) async {
     final batch = _db.batch();
-    for (var r in restaurants) {
-      final docRef = _db.collection('restaurants').doc();
+    for (var r in stores) {
+      final docRef = _db.collection('stores').doc();
       batch.set(docRef, r);
     }
     await batch.commit();
@@ -45,10 +45,10 @@ class FirestoreService {
 
   // ── Menu Items ─────────────────────────────────────────────────────────────
 
-  Stream<List<MenuItem>> getMenuItems(String restaurantId) {
+  Stream<List<MenuItem>> getMenuItems(String storeId) {
     return _db
-        .collection('restaurants')
-        .doc(restaurantId)
+        .collection('stores')
+        .doc(storeId)
         .collection('menuItems')
         .snapshots()
         .map((snapshot) =>
@@ -56,12 +56,12 @@ class FirestoreService {
   }
 
   Future<void> seedMenuItems(
-      String restaurantId, List<Map<String, dynamic>> items) async {
+      String storeId, List<Map<String, dynamic>> items) async {
     final batch = _db.batch();
     for (var item in items) {
       final docRef = _db
-          .collection('restaurants')
-          .doc(restaurantId)
+          .collection('stores')
+          .doc(storeId)
           .collection('menuItems')
           .doc();
       batch.set(docRef, item);

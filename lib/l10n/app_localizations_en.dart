@@ -113,7 +113,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get findSafePlacesDesc =>
-      'Discover restaurants and stores nearby that cater specifically to your allergy needs with verified menus.';
+      'Discover stores and stores nearby that cater specifically to your allergy needs with verified menus.';
 
   @override
   String get scanProduct => 'Scan Product';
@@ -171,7 +171,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get safePlacesFinder => 'Safe Places Finder';
 
   @override
-  String get searchSafeRestaurants => 'Search for safe restaurants or stores';
+  String get searchSafeRestaurants => 'Search for safe stores or stores';
 
   @override
   String get nutFree => 'Nut-Free';
@@ -301,7 +301,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get proximityAlerts => 'Proximity Alerts';
 
   @override
-  String get proximityAlertsDesc => 'Notify when near safe restaurants';
+  String get proximityAlertsDesc => 'Notify when near safe stores';
 
   @override
   String get productRecalls => 'Product Recalls';
@@ -326,25 +326,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noSavedItemsDesc =>
-      'Save your favorite safe restaurants and products to find them easily later.';
+      'Save your favorite safe stores and products to find them easily later.';
 
   @override
   String get startExploring => 'Start Exploring';
 
   @override
-  String get restaurants => 'Restaurants';
+  String get stores => 'Stores';
 
   @override
   String get products => 'Products';
 
   @override
-  String get savedRestaurants => 'Favorite Restaurants';
+  String get savedRestaurants => 'Favorite Stores';
 
   @override
   String get savedProducts => 'Saved Products';
 
   @override
-  String get noSavedRestaurants => 'No saved restaurants yet';
+  String get noSavedRestaurants => 'No saved stores yet';
 
   @override
   String get noSavedProducts => 'No saved products yet';

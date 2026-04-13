@@ -1,14 +1,14 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Represents a saved restaurant.
-class SavedRestaurant {
+/// Represents a saved store.
+class SavedStore {
   final String title;
   final String subtitle; // e.g. "صحي، نباتي • 4.5 كم"
   final String rating;
   final String distance;
 
-  const SavedRestaurant({
+  const SavedStore({
     required this.title,
     required this.subtitle,
     required this.rating,
@@ -22,8 +22,8 @@ class SavedRestaurant {
         'distance': distance,
       };
 
-  factory SavedRestaurant.fromJson(Map<String, dynamic> json) =>
-      SavedRestaurant(
+  factory SavedStore.fromJson(Map<String, dynamic> json) =>
+      SavedStore(
         title: json['title'] as String,
         subtitle: json['subtitle'] as String,
         rating: json['rating'] as String,
@@ -65,46 +65,46 @@ class SavedProduct {
 }
 
 class SavedService {
-  static const _restaurantsKey = 'saved_restaurants';
+  static const _storesKey = 'saved_stores';
   static const _productsKey = 'saved_products';
 
-  // ── Restaurants ────────────────────────────────────────────────────────────
+  // ── Stores ────────────────────────────────────────────────────────────
 
-  static Future<List<SavedRestaurant>> getRestaurants() async {
+  static Future<List<SavedStore>> getStores() async {
     final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getStringList(_restaurantsKey) ?? [];
+    final raw = prefs.getStringList(_storesKey) ?? [];
     return raw
-        .map((s) => SavedRestaurant.fromJson(jsonDecode(s) as Map<String, dynamic>))
+        .map((s) => SavedStore.fromJson(jsonDecode(s) as Map<String, dynamic>))
         .toList();
   }
 
-  static Future<bool> isRestaurantSaved(String title) async {
-    final list = await getRestaurants();
+  static Future<bool> isStoreSaved(String title) async {
+    final list = await getStores();
     return list.any((r) => r.title == title);
   }
 
-  static Future<void> saveRestaurant(SavedRestaurant restaurant) async {
+  static Future<void> saveStore(SavedStore store) async {
     final prefs = await SharedPreferences.getInstance();
-    final list = await getRestaurants();
-    if (list.any((r) => r.title == restaurant.title)) return; // already saved
-    list.add(restaurant);
+    final list = await getStores();
+    if (list.any((r) => r.title == store.title)) return; // already saved
+    list.add(store);
     await prefs.setStringList(
-        _restaurantsKey, list.map((r) => jsonEncode(r.toJson())).toList());
+        _storesKey, list.map((r) => jsonEncode(r.toJson())).toList());
   }
 
-  static Future<void> unsaveRestaurant(String title) async {
+  static Future<void> unsaveStore(String title) async {
     final prefs = await SharedPreferences.getInstance();
-    final list = await getRestaurants();
+    final list = await getStores();
     list.removeWhere((r) => r.title == title);
     await prefs.setStringList(
-        _restaurantsKey, list.map((r) => jsonEncode(r.toJson())).toList());
+        _storesKey, list.map((r) => jsonEncode(r.toJson())).toList());
   }
 
-  static Future<void> toggleRestaurant(SavedRestaurant restaurant) async {
-    if (await isRestaurantSaved(restaurant.title)) {
-      await unsaveRestaurant(restaurant.title);
+  static Future<void> toggleStore(SavedStore store) async {
+    if (await isStoreSaved(store.title)) {
+      await unsaveStore(store.title);
     } else {
-      await saveRestaurant(restaurant);
+      await saveStore(store);
     }
   }
 

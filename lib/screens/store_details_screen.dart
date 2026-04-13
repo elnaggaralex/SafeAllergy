@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
-import '../models/restaurant.dart';
+import '../models/store.dart';
 import '../models/menu_item.dart';
 import '../services/firestore_service.dart';
 
 class StoreDetailsScreen extends StatefulWidget {
-  final Restaurant restaurant;
-  const StoreDetailsScreen({super.key, required this.restaurant});
+  final Store store;
+  const StoreDetailsScreen({super.key, required this.store});
 
   @override
   State<StoreDetailsScreen> createState() => _StoreDetailsScreenState();
@@ -67,7 +67,7 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
                           children: [
                             Expanded(
                               child: Text(
-                                widget.restaurant.title,
+                                widget.store.title,
                                 style: const TextStyle(
                                   fontSize: 24,
                                   fontWeight: FontWeight.bold,
@@ -83,12 +83,12 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          widget.restaurant.address ?? '123 شارع السلام، مدينة الغذاء',
+                          widget.store.address ?? '123 شارع السلام، مدينة الغذاء',
                           style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          '${widget.restaurant.subtitle} • على بعد ${widget.restaurant.distance}',
+                          '${widget.store.subtitle} • على بعد ${widget.store.distance}',
                           style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
                         ),
                         const SizedBox(height: 16),
@@ -133,15 +133,15 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
                     height: 100,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(16),
-                      image: widget.restaurant.imageUrl != null
+                      image: widget.store.imageUrl != null
                           ? DecorationImage(
-                              image: NetworkImage(widget.restaurant.imageUrl!),
+                              image: NetworkImage(widget.store.imageUrl!),
                               fit: BoxFit.cover,
                             )
                           : null,
                       color: Colors.grey.shade200,
                     ),
-                    child: widget.restaurant.imageUrl == null
+                    child: widget.store.imageUrl == null
                         ? Icon(Icons.storefront, size: 40, color: Colors.grey.shade400)
                         : null,
                   ),
@@ -232,7 +232,7 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
 
           // Menu Items List
           StreamBuilder<List<MenuItem>>(
-            stream: _firestoreService.getMenuItems(widget.restaurant.id),
+            stream: _firestoreService.getMenuItems(widget.store.id),
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return const SliverToBoxAdapter(
@@ -369,7 +369,7 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
               color: Colors.grey.shade100,
             ),
             child: item.imageUrl == null
-                ? Icon(Icons.restaurant, color: Colors.grey.shade400)
+                ? Icon(Icons.store, color: Colors.grey.shade400)
                 : null,
           ),
         ],

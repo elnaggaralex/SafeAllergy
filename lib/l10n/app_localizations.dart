@@ -293,7 +293,7 @@ abstract class AppLocalizations {
   /// No description provided for @findSafePlacesDesc.
   ///
   /// In en, this message translates to:
-  /// **'Discover restaurants and stores nearby that cater specifically to your allergy needs with verified menus.'**
+  /// **'Discover stores and stores nearby that cater specifically to your allergy needs with verified menus.'**
   String get findSafePlacesDesc;
 
   /// No description provided for @scanProduct.
@@ -407,7 +407,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchSafeRestaurants.
   ///
   /// In en, this message translates to:
-  /// **'Search for safe restaurants or stores'**
+  /// **'Search for safe stores or stores'**
   String get searchSafeRestaurants;
 
   /// No description provided for @nutFree.
@@ -653,7 +653,7 @@ abstract class AppLocalizations {
   /// No description provided for @proximityAlertsDesc.
   ///
   /// In en, this message translates to:
-  /// **'Notify when near safe restaurants'**
+  /// **'Notify when near safe stores'**
   String get proximityAlertsDesc;
 
   /// No description provided for @productRecalls.
@@ -701,7 +701,7 @@ abstract class AppLocalizations {
   /// No description provided for @noSavedItemsDesc.
   ///
   /// In en, this message translates to:
-  /// **'Save your favorite safe restaurants and products to find them easily later.'**
+  /// **'Save your favorite safe stores and products to find them easily later.'**
   String get noSavedItemsDesc;
 
   /// No description provided for @startExploring.
@@ -710,11 +710,11 @@ abstract class AppLocalizations {
   /// **'Start Exploring'**
   String get startExploring;
 
-  /// No description provided for @restaurants.
+  /// No description provided for @stores.
   ///
   /// In en, this message translates to:
-  /// **'Restaurants'**
-  String get restaurants;
+  /// **'Stores'**
+  String get stores;
 
   /// No description provided for @products.
   ///
@@ -725,7 +725,7 @@ abstract class AppLocalizations {
   /// No description provided for @savedRestaurants.
   ///
   /// In en, this message translates to:
-  /// **'Favorite Restaurants'**
+  /// **'Favorite Stores'**
   String get savedRestaurants;
 
   /// No description provided for @savedProducts.
@@ -737,7 +737,7 @@ abstract class AppLocalizations {
   /// No description provided for @noSavedRestaurants.
   ///
   /// In en, this message translates to:
-  /// **'No saved restaurants yet'**
+  /// **'No saved stores yet'**
   String get noSavedRestaurants;
 
   /// No description provided for @noSavedProducts.
