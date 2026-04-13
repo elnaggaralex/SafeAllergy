@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../models/store.dart';
 import '../models/product.dart';
 import '../models/menu_item.dart';
+import '../models/resource.dart';
 
 class FirestoreService {
   final FirebaseFirestore _db = FirebaseFirestore.instance;
@@ -86,6 +87,22 @@ class FirestoreService {
     for (var p in products) {
       final docRef = _db.collection('products').doc();
       batch.set(docRef, p);
+    }
+    await batch.commit();
+  }
+
+  // ── Resources ──────────────────────────────────────────────────────────────
+
+  Stream<List<Resource>> getResources() {
+    return _db.collection('resources').snapshots().map((snapshot) =>
+        snapshot.docs.map((doc) => Resource.fromFirestore(doc)).toList());
+  }
+
+  Future<void> seedResources(List<Map<String, dynamic>> resources) async {
+    final batch = _db.batch();
+    for (var r in resources) {
+      final docRef = _db.collection('resources').doc();
+      batch.set(docRef, r);
     }
     await batch.commit();
   }

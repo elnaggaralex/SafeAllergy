@@ -58,13 +58,13 @@ class AllergyItemChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
           color: isWarning
-              ? Colors.red.withOpacity(0.3)
+              ? Colors.red.withValues(alpha: 0.3)
               : (isDark ? Colors.grey[800]! : Colors.grey.shade200),
           width: isWarning ? 1.5 : 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withValues(alpha: 0.04),
             blurRadius: 4,
             offset: const Offset(0, 2),
           ),

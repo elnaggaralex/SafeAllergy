@@ -128,7 +128,7 @@ class _ScannerScreenState extends State<ScannerScreen>
                         child: Image.network(
                           'https://lh3.googleusercontent.com/aida-public/AB6AXuDYn92LPdgWMwq3WPE6QJBhllHjipBdDffLiCWEbYT6-i-F2y0sHoBlxNx1UNsQKVAJ7TS9J-fhLNI3fKoMCW__zQ-NjODE9YpmTiR30q66lLTrDJAbQEHbw_pXStGeAVmky6J23KXGRxdVCXT78jfPalI1vW8zXCNpl6cCxJrjlexPP7PtjEkyjX6gQSlE2z6E_CGu7AA73yaQgv4l4E4WU8UYK5Vf-2h4ASEXoHCR0-rRgbuao2Fu1vdZiS_Sx1aptmCLuo2wX_o',
                           fit: BoxFit.cover,
-                          color: Colors.black.withOpacity(0.5),
+                          color: Colors.black.withValues(alpha: 0.5),
                           colorBlendMode: BlendMode.darken,
                         ),
                       ),
@@ -139,9 +139,9 @@ class _ScannerScreenState extends State<ScannerScreen>
                               begin: Alignment.topCenter,
                               end: Alignment.bottomCenter,
                               colors: [
-                                Colors.black.withOpacity(0.6),
+                                Colors.black.withValues(alpha: 0.6),
                                 Colors.transparent,
-                                Colors.black.withOpacity(0.6),
+                                Colors.black.withValues(alpha: 0.6),
                               ],
                             ),
                           ),
@@ -170,7 +170,7 @@ class _ScannerScreenState extends State<ScannerScreen>
                           width: 40,
                           height: 40,
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.1),
+                            color: Colors.white.withValues(alpha: 0.1),
                             shape: BoxShape.circle,
                           ),
                           child: const Icon(Icons.close, color: Colors.white),
@@ -191,7 +191,7 @@ class _ScannerScreenState extends State<ScannerScreen>
                           width: 40,
                           height: 40,
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.1),
+                            color: Colors.white.withValues(alpha: 0.1),
                             shape: BoxShape.circle,
                           ),
                           child: const Icon(
@@ -217,7 +217,7 @@ class _ScannerScreenState extends State<ScannerScreen>
                             vertical: 6,
                           ),
                           decoration: BoxDecoration(
-                            color: Colors.black.withOpacity(0.4),
+                            color: Colors.black.withValues(alpha: 0.4),
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Text(
@@ -242,7 +242,7 @@ class _ScannerScreenState extends State<ScannerScreen>
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(8),
                                   border: Border.all(
-                                    color: Colors.white.withOpacity(0.3),
+                                    color: Colors.white.withValues(alpha: 0.3),
                                     width: 2,
                                   ),
                                 ),
@@ -376,9 +376,9 @@ class _ScannerScreenState extends State<ScannerScreen>
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.black.withOpacity(0.4),
+        color: Colors.black.withValues(alpha: 0.4),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white.withOpacity(0.2)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -456,7 +456,7 @@ class _ScannerScreenState extends State<ScannerScreen>
           borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.12),
+              color: Colors.black.withValues(alpha: 0.12),
               offset: const Offset(0, -8),
               blurRadius: 30,
             ),
@@ -532,13 +532,13 @@ class _ScannerScreenState extends State<ScannerScreen>
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
                           color: AllergyService.isProductSafe(_detectedProduct!)
-                              ? _primaryColor.withOpacity(0.1)
-                              : Colors.red.withOpacity(0.1),
+                              ? _primaryColor.withValues(alpha: 0.1)
+                              : Colors.red.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
                             color: AllergyService.isProductSafe(_detectedProduct!)
-                                ? _primaryColor.withOpacity(0.2)
-                                : Colors.red.withOpacity(0.2),
+                                ? _primaryColor.withValues(alpha: 0.2)
+                                : Colors.red.withValues(alpha: 0.2),
                           ),
                         ),
                         child: Row(
@@ -688,21 +688,20 @@ class _ScannerScreenState extends State<ScannerScreen>
                                   barcode: barcode,
                                   tags: [],
                                 );
+                                final messenger = ScaffoldMessenger.of(context);
                                 await SavedService.toggleProduct(sp);
                                 final saved =
                                     await SavedService.isProductSaved(
                                         barcode);
-                                if (mounted) {
-                                  setState(() => _isSaved = saved);
-                                  ScaffoldMessenger.of(context)
-                                      .showSnackBar(SnackBar(
-                                    content: Text(saved
-                                        ? 'تم الحفظ في المحفوظات'
-                                        : 'تم الإزالة من المحفوظات'),
-                                    duration:
-                                        const Duration(seconds: 2),
-                                  ));
-                                }
+                                if (!mounted) return;
+                                setState(() => _isSaved = saved);
+                                messenger.showSnackBar(SnackBar(
+                                  content: Text(saved
+                                      ? 'تم الحفظ في المحفوظات'
+                                      : 'تم الإزالة من المحفوظات'),
+                                  duration:
+                                      const Duration(seconds: 2),
+                                ));
                               },
                         icon: Icon(
                           _isSaved
@@ -777,8 +776,8 @@ class _ScannerScreenState extends State<ScannerScreen>
       padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
       decoration: BoxDecoration(
         color: isDark
-            ? Colors.black.withOpacity(0.8)
-            : Colors.white.withOpacity(0.8),
+            ? Colors.black.withValues(alpha: 0.8)
+            : Colors.white.withValues(alpha: 0.8),
         border: Border(
           top: BorderSide(
             color: isDark ? Colors.grey[800]! : Colors.grey[200]!,
@@ -806,7 +805,7 @@ class _ScannerScreenState extends State<ScannerScreen>
               ),
               boxShadow: [
                 BoxShadow(
-                  color: _primaryColor.withOpacity(0.3),
+                  color: _primaryColor.withValues(alpha: 0.3),
                   blurRadius: 15,
                   offset: const Offset(0, 5),
                 ),

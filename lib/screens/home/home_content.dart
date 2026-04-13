@@ -26,7 +26,7 @@ class HomeContent extends StatelessWidget {
             const ScanNowCard(),
             const AllergyProfileSection(),
             RecommendedStoresSection(onSeeAllTap: onExploreTap),
-            const LatestTipsCard(),
+            const LatestTipsSection(),
             const SizedBox(height: 100), // Space for bottom nav
           ],
         ),

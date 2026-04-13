@@ -32,7 +32,7 @@ class ProductDetailsScreen extends StatelessWidget {
               background: product.imageFrontUrl != null
                   ? Image.network(product.imageFrontUrl!, fit: BoxFit.cover)
                   : Container(
-                      color: primaryColor.withOpacity(0.2),
+                      color: primaryColor.withValues(alpha: 0.2),
                       child: Icon(
                         Icons.fastfood,
                         size: 100,
@@ -43,7 +43,7 @@ class ProductDetailsScreen extends StatelessWidget {
             leading: Padding(
               padding: const EdgeInsets.all(8.0),
               child: CircleAvatar(
-                backgroundColor: Colors.black.withOpacity(0.3),
+                backgroundColor: Colors.black.withValues(alpha: 0.3),
                 child: IconButton(
                   icon: const Icon(Icons.arrow_back, color: Colors.white),
                   onPressed: () => Navigator.pop(context),
@@ -183,9 +183,9 @@ class ProductDetailsScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: isSafe ? primaryColor.withOpacity(0.1) : Colors.red.withOpacity(0.1),
+        color: isSafe ? primaryColor.withValues(alpha: 0.1) : Colors.red.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: isSafe ? primaryColor.withOpacity(0.3) : Colors.red.withOpacity(0.3)),
+        border: Border.all(color: isSafe ? primaryColor.withValues(alpha: 0.3) : Colors.red.withValues(alpha: 0.3)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -275,7 +275,7 @@ class ProductDetailsScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: isDark ? Colors.white.withOpacity(0.05) : Colors.grey[200],
+        color: isDark ? Colors.white.withValues(alpha: 0.05) : Colors.grey[200],
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(

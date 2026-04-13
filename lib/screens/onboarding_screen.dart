@@ -56,7 +56,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: Colors.black.withValues(alpha: 0.05),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
@@ -93,7 +93,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         aspectRatio: 1,
         child: Container(
           decoration: BoxDecoration(
-            color: _primaryColor.withOpacity(0.1),
+            color: _primaryColor.withValues(alpha: 0.1),
             shape: BoxShape.circle,
           ),
           child: Stack(
@@ -107,10 +107,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       ? Colors.grey[800]
                       : Colors.white,
                   borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: _primaryColor.withOpacity(0.2)),
+                  border: Border.all(color: _primaryColor.withValues(alpha: 0.2)),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.1),
+                      color: Colors.black.withValues(alpha: 0.1),
                       blurRadius: 15,
                     ),
                   ],
@@ -131,7 +131,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       right: 40,
                       child: Icon(
                         Icons.location_on,
-                        color: _primaryColor.withOpacity(0.6),
+                        color: _primaryColor.withValues(alpha: 0.6),
                         size: 30,
                       ),
                     ),
@@ -155,7 +155,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.1),
+                        color: Colors.black.withValues(alpha: 0.1),
                         blurRadius: 10,
                       ),
                     ],
@@ -166,7 +166,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       Container(
                         padding: const EdgeInsets.all(6),
                         decoration: BoxDecoration(
-                          color: _primaryColor.withOpacity(0.2),
+                          color: _primaryColor.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Icon(

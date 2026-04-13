@@ -117,7 +117,7 @@ class _AllergySelectionScreenState extends State<AllergySelectionScreen> {
                         borderRadius: BorderRadius.circular(12),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.03),
+                            color: Colors.black.withValues(alpha: 0.03),
                             blurRadius: 10,
                             offset: const Offset(0, 2),
                           ),
@@ -187,7 +187,7 @@ class _AllergySelectionScreenState extends State<AllergySelectionScreen> {
                               boxShadow: [
                                 if (!isDark)
                                   BoxShadow(
-                                    color: Colors.black.withOpacity(0.03),
+                                    color: Colors.black.withValues(alpha: 0.03),
                                     blurRadius: 10,
                                     offset: const Offset(0, 4),
                                   ),
@@ -201,7 +201,7 @@ class _AllergySelectionScreenState extends State<AllergySelectionScreen> {
                                   height: 56,
                                   decoration: BoxDecoration(
                                     color: isSelected
-                                        ? _primaryColor.withOpacity(0.2)
+                                        ? _primaryColor.withValues(alpha: 0.2)
                                         : (isDark
                                               ? Colors.grey[800]
                                               : const Color(0xFFF3F4F6)),

@@ -364,7 +364,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   foregroundColor: Colors.white,
                   disabledBackgroundColor: const Color(
                     0xFF13EC5B,
-                  ).withOpacity(0.6),
+                  ).withValues(alpha: 0.6),
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   elevation: 0,
                   shape: RoundedRectangleBorder(

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 
 class FoodService {
@@ -17,21 +18,21 @@ class FoodService {
     );
 
     try {
-      print('Fetching product for barcode: $barcode...');
+      debugPrint('Fetching product for barcode: $barcode...');
       final ProductResultV3 result = await OpenFoodAPIClient.getProductV3(
         configuration,
       );
 
-      print('OpenFoodFacts API Status: ${result.status}');
+      debugPrint('OpenFoodFacts API Status: ${result.status}');
       if (result.status == ProductResultV3.statusSuccess) {
-        print('Product found: ${result.product?.productName}');
+        debugPrint('Product found: ${result.product?.productName}');
         return result.product;
       } else {
-        print('Product not found for barcode: $barcode');
+        debugPrint('Product not found for barcode: $barcode');
         return null;
       }
     } catch (e) {
-      print('Error fetching product for barcode $barcode: $e');
+      debugPrint('Error fetching product for barcode $barcode: $e');
       return null;
     }
   }

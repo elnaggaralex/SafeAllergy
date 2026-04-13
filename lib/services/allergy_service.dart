@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'preferences_service.dart';
 
@@ -60,7 +61,7 @@ class AllergyService {
       
       return foundAllergens.toSet().toList(); // Remove duplicates
     } catch (e) {
-      print('Error detecting allergens: $e');
+      debugPrint('Error detecting allergens: $e');
       return [];
     }
   }
