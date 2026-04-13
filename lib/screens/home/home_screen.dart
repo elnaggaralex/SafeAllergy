@@ -1,0 +1,150 @@
+import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:safe_allergy/l10n/app_localizations.dart';
+import 'package:safe_allergy/screens/scanner_screen.dart';
+import 'package:safe_allergy/screens/profile_screen.dart';
+import 'package:safe_allergy/screens/discover_screen.dart';
+import 'package:safe_allergy/screens/saved_screen.dart';
+import 'package:safe_allergy/screens/signup_screen.dart';
+import 'home_content.dart';
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int _currentIndex = 0;
+  bool get _isLoggedIn => FirebaseAuth.instance.currentUser != null;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget activeScreen;
+    switch (_currentIndex) {
+      case 0:
+        activeScreen = HomeContent(
+          onProfileTap: () => setState(() => _currentIndex = 3),
+          onExploreTap: () => setState(() => _currentIndex = 1),
+        );
+        break;
+      case 1:
+        activeScreen = DiscoverScreen(
+          onBack: () => setState(() => _currentIndex = 0),
+        );
+        break;
+      case 2:
+        activeScreen = SavedScreen(
+          onExplore: () => setState(() => _currentIndex = 1),
+        );
+        break;
+      case 3:
+        activeScreen = _isLoggedIn
+            ? const ProfileScreen()
+            : const SignupScreen();
+        break;
+      default:
+        activeScreen = HomeContent(
+          onProfileTap: () => setState(() => _currentIndex = 3),
+          onExploreTap: () => setState(() => _currentIndex = 1),
+        );
+    }
+
+    return Scaffold(
+      body: activeScreen,
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.of(context).push(
+            MaterialPageRoute(builder: (context) => const ScannerScreen()),
+          );
+        },
+        backgroundColor: const Color(0xFF13EC5B),
+        shape: const CircleBorder(),
+        elevation: 8,
+        child: const Icon(Icons.qr_code_scanner, color: Colors.black, size: 30),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      bottomNavigationBar: _buildBottomNavigationBar(context),
+    );
+  }
+
+  Widget _buildBottomNavigationBar(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return BottomAppBar(
+      color: Colors.white,
+      shape: const CircularNotchedRectangle(),
+      notchMargin: 8.0,
+      elevation: 10,
+      child: SizedBox(
+        height: 60,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: <Widget>[
+            _buildNavItem(
+              Icons.home,
+              l10n.home,
+              _currentIndex == 0,
+              onTap: () {
+                setState(() => _currentIndex = 0);
+              },
+            ),
+            _buildNavItem(
+              Icons.explore,
+              l10n.discover,
+              _currentIndex == 1,
+              onTap: () {
+                setState(() => _currentIndex = 1);
+              },
+            ),
+            const SizedBox(width: 40), // Spacing for floating action button
+            _buildNavItem(
+              Icons.bookmark,
+              l10n.saved,
+              _currentIndex == 2,
+              onTap: () {
+                setState(() => _currentIndex = 2);
+              },
+            ),
+            _buildNavItem(
+              Icons.person,
+              l10n.profile,
+              _currentIndex == 3,
+              onTap: () {
+                setState(() => _currentIndex = 3);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildNavItem(
+    IconData icon,
+    String label,
+    bool isSelected, {
+    VoidCallback? onTap,
+  }) {
+    final color = isSelected ? const Color(0xFF10C44B) : Colors.grey[400];
+    return InkWell(
+      onTap: onTap ?? () {},
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, color: color, size: 24),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            style: TextStyle(
+              color: color,
+              fontSize: 10,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
