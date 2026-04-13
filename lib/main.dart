@@ -14,6 +14,9 @@ import 'screens/allergy_selection_screen.dart';
 
 import 'package:safe_allergy/services/preferences_service.dart';
 import 'package:safe_allergy/widgets/allergy_item_chip.dart';
+import 'package:safe_allergy/models/store.dart';
+import 'package:safe_allergy/services/firestore_service.dart';
+import 'screens/store_details_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -407,7 +410,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               TextButton(
-                onPressed: () {},
+                onPressed: () {
+                  setState(() => _currentIndex = 1);
+                },
                 style: TextButton.styleFrom(
                   foregroundColor: const Color(0xFF10C44B),
                   padding: EdgeInsets.zero,
@@ -422,134 +427,166 @@ class _HomeScreenState extends State<HomeScreen> {
             ],
           ),
           const SizedBox(height: 12),
-          _buildRestaurantCard(
-            'The Green Bistro',
-            'Peanut-Free Kitchen • 0.8 mi',
-            '4.8',
-            '(120+ reviews)',
-            'https://lh3.googleusercontent.com/aida-public/AB6AXuAMeZBHAFZRmT0BoM8bZRU8ohzw5GgVdaCnQgpKbUbQeoQvZwCyfsfpu2ZkTJITFgigpjibAd8zRGM0V3doTobDX-U3v_bOZSnF319tucPuwTWwIWXEp8KOTs7kbdvsqCKU7-dtmcIhZrw0YtLhXtm8z5IHs-Nm__aHFzxqmTMTEZQFJGHDMiozW69WVEQ08Zr7B7k6x5suwpyMFvMclxEEbkMTEkUzUo57-l68Fko6PkbcUUW-yMbZSf-GjRt7MnNsploJnxtbJrs',
-          ),
-          const SizedBox(height: 12),
-          _buildRestaurantCard(
-            'Pure Eats Cafe',
-            'Dairy-Free Specialist • 1.2 mi',
-            '4.6',
-            '(85 reviews)',
-            'https://lh3.googleusercontent.com/aida-public/AB6AXuCWCZdLyRCWe8muN1u-rINodqT1pJ2m1CavYf0qT0BLWLXQH8PrkV6NfIxx1Bdkk15mJSs3Cn51BxL7tdZsOHn-qhTDA77qFAfculKiHfw41F3ETcXE1gi_SpGblMYXvTZRXhJ78l9d-Q-h0B2ur6rGhd1vWFZRX7Fc8-MyUdbBqYXT72xTghmIMOKJzGXgftefDyI_iL1KBhZrHe5PP8ReDsnhC4ciq5NTzwYU3rxlC5KdnzLIccA-bXmtwqEp-jAm2cR4vp6FS2k',
+          StreamBuilder<List<Store>>(
+            stream: FirestoreService().getStores(),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const Center(child: Padding(
+                  padding: EdgeInsets.all(20.0),
+                  child: CircularProgressIndicator(),
+                ));
+              }
+              if (snapshot.hasError) {
+                return const Center(child: Text('Error loading stores'));
+              }
+              final stores = snapshot.data ?? [];
+              if (stores.isEmpty) {
+                return const Center(child: Padding(
+                  padding: EdgeInsets.all(20.0),
+                  child: Text('No stores available', style: TextStyle(color: Colors.grey)),
+                ));
+              }
+              
+              final displayStores = stores.take(2).toList();
+              
+              return Column(
+                children: displayStores.map((store) => Padding(
+                  padding: const EdgeInsets.only(bottom: 12.0),
+                  child: _buildStoreCard(store),
+                )).toList(),
+              );
+            },
           ),
         ],
       ),
     );
   }
 
-  Widget _buildRestaurantCard(
-    String title,
-    String subtitle,
-    String rating,
-    String reviews,
-    String imageUrl,
-  ) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.grey.shade200),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
-            blurRadius: 4,
-            offset: const Offset(0, 2),
+  Widget _buildStoreCard(Store store) {
+    return GestureDetector(
+      onTap: () {
+        Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (context) => StoreDetailsScreen(store: store),
           ),
-        ],
-      ),
-      child: Row(
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(10),
-            child: Image.network(
-              imageUrl,
-              width: 64,
-              height: 64,
-              fit: BoxFit.cover,
+        );
+      },
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Colors.grey.shade200),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.02),
+              blurRadius: 4,
+              offset: const Offset(0, 2),
             ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        title,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
+          ],
+        ),
+        child: Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: store.imageUrl != null && store.imageUrl!.isNotEmpty
+                  ? Image.network(
+                      store.imageUrl!,
+                      width: 64,
+                      height: 64,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) => Container(
+                        width: 64,
+                        height: 64,
+                        color: Colors.grey.shade200,
+                        child: Icon(Icons.store, color: Colors.grey.shade400),
+                      ),
+                    )
+                  : Container(
+                      width: 64,
+                      height: 64,
+                      color: Colors.grey.shade200,
+                      child: Icon(Icons.store, color: Colors.grey.shade400),
+                    ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          store.title,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 15,
+                          ),
+                          overflow: TextOverflow.ellipsis,
                         ),
-                        overflow: TextOverflow.ellipsis,
                       ),
-                    ),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 6,
-                        vertical: 2,
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF13EC5B).withOpacity(0.2),
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      child: Row(
-                        children: [
-                          const Icon(
-                            Icons.verified_user,
-                            size: 12,
-                            color: Colors.black87,
+                      if (store.isVerified)
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 2,
                           ),
-                          const SizedBox(width: 4),
-                          const Text(
-                            'SAFE',
-                            style: TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black87,
-                            ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF13EC5B).withValues(alpha: 0.2),
+                            borderRadius: BorderRadius.circular(4),
                           ),
-                        ],
+                          child: Row(
+                            children: [
+                              const Icon(
+                                Icons.verified_user,
+                                size: 12,
+                                color: Colors.black87,
+                              ),
+                              const SizedBox(width: 4),
+                              const Text(
+                                'SAFE',
+                                style: TextStyle(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.black87,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    store.subtitle,
+                    style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                  ),
+                  const SizedBox(height: 6),
+                  Row(
+                    children: [
+                      const Icon(Icons.star, size: 14, color: Colors.amber),
+                      const SizedBox(width: 4),
+                      Text(
+                        store.rating,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  subtitle,
-                  style: TextStyle(fontSize: 12, color: Colors.grey[600]),
-                ),
-                const SizedBox(height: 6),
-                Row(
-                  children: [
-                    const Icon(Icons.star, size: 14, color: Colors.amber),
-                    const SizedBox(width: 4),
-                    Text(
-                      rating,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
+                      const SizedBox(width: 4),
+                      Text(
+                        store.reviews,
+                        style: const TextStyle(fontSize: 11, color: Colors.grey),
                       ),
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      reviews,
-                      style: const TextStyle(fontSize: 11, color: Colors.grey),
-                    ),
-                  ],
-                ),
-              ],
+                    ],
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
