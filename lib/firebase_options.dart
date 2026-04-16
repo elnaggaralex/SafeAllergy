@@ -65,6 +65,6 @@ class DefaultFirebaseOptions {
     storageBucket: 'safeallergy-61ab7.firebasestorage.app',
     iosClientId:
         '918108027355-d3emm69smh6p4dmk4d3df2npfkt3jao8.apps.googleusercontent.com',
-    iosBundleId: 'com.example.safeallergy',
+    iosBundleId: 'com.safe-allergy.app',
   );
 }

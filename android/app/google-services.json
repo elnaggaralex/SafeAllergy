@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:918108027355:android:984efb46ca23b274a8cffe",
         "android_client_info": {
-          "package_name": "com.example.safeallergy"
+          "package_name": "com.safe-allergy.app"
         }
       },
       "oauth_client": [
@@ -34,7 +34,7 @@
               "client_id": "918108027355-d3emm69smh6p4dmk4d3df2npfkt3jao8.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.example.safeallergy"
+                "bundle_id": "com.safe-allergy.app"
               }
             }
           ]
