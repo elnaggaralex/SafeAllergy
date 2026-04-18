@@ -76,46 +76,45 @@ class _HomeScreenState extends State<HomeScreen> {
       shape: const CircularNotchedRectangle(),
       notchMargin: 8.0,
       elevation: 10,
-      child: SizedBox(
-        height: 60,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: <Widget>[
-            _buildNavItem(
+      padding: EdgeInsets.zero, // Remove default padding to control layout better
+      height: 70, // Increased height for better clearance
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: <Widget>[
+          Expanded(
+            child: _buildNavItem(
               Icons.home,
               l10n.home,
               _currentIndex == 0,
-              onTap: () {
-                setState(() => _currentIndex = 0);
-              },
+              onTap: () => setState(() => _currentIndex = 0),
             ),
-            _buildNavItem(
+          ),
+          Expanded(
+            child: _buildNavItem(
               Icons.explore,
               l10n.discover,
               _currentIndex == 1,
-              onTap: () {
-                setState(() => _currentIndex = 1);
-              },
+              onTap: () => setState(() => _currentIndex = 1),
             ),
-            const SizedBox(width: 40), // Spacing for floating action button
-            _buildNavItem(
+          ),
+          const SizedBox(width: 80), // Balanced spacing for floating action button
+          Expanded(
+            child: _buildNavItem(
               Icons.bookmark,
               l10n.saved,
               _currentIndex == 2,
-              onTap: () {
-                setState(() => _currentIndex = 2);
-              },
+              onTap: () => setState(() => _currentIndex = 2),
             ),
-            _buildNavItem(
+          ),
+          Expanded(
+            child: _buildNavItem(
               Icons.person,
               l10n.profile,
               _currentIndex == 3,
-              onTap: () {
-                setState(() => _currentIndex = 3);
-              },
+              onTap: () => setState(() => _currentIndex = 3),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
