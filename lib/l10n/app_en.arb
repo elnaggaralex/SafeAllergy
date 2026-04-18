@@ -156,5 +156,7 @@
     "nutsFree": "Nuts free",
     "glutenFree": "Gluten free",
     "soyFree": "Soy free",
-    "category": "Category"
+    "category": "Category",
+    "availableAt": "Available at",
+    "viewStore": "View Store"
 }

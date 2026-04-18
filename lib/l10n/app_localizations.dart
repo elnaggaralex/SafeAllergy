@@ -949,6 +949,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Category'**
   String get category;
+
+  /// No description provided for @availableAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Available at'**
+  String get availableAt;
+
+  /// No description provided for @viewStore.
+  ///
+  /// In en, this message translates to:
+  /// **'View Store'**
+  String get viewStore;
 }
 
 class _AppLocalizationsDelegate

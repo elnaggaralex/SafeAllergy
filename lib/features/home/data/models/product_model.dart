@@ -16,6 +16,7 @@ class ProductModel extends ProductEntity {
     super.calories,
     super.isOrganic = false,
     super.isSafe = true,
+    super.storeId,
   });
 
   factory ProductModel.fromFirestore(DocumentSnapshot doc) {
@@ -33,6 +34,7 @@ class ProductModel extends ProductEntity {
       calories: data?['calories'] as String?,
       isOrganic: data?['isOrganic'] as bool? ?? false,
       isSafe: data?['isSafe'] as bool? ?? true,
+      storeId: data?['storeId'] as String?,
     );
   }
 
@@ -53,6 +55,7 @@ class ProductModel extends ProductEntity {
       // We'll trust our logic for isSafe elsewhere, or a default
       isSafe: true,
       isOrganic: product.labels?.contains('organic') ?? false,
+      storeId: null,
     );
   }
 
@@ -69,6 +72,7 @@ class ProductModel extends ProductEntity {
       if (calories != null) 'calories': calories,
       'isOrganic': isOrganic,
       'isSafe': isSafe,
+      if (storeId != null) 'storeId': storeId,
     };
   }
 }

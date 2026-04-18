@@ -156,5 +156,7 @@
     "nutsFree": "خالٍ من المكسرات",
     "glutenFree": "خالٍ من الجلوتين",
     "soyFree": "خالٍ من الصويا",
-    "category": "الفئة"
+    "category": "الفئة",
+    "availableAt": "متوفر في",
+    "viewStore": "عرض المتجر"
 }

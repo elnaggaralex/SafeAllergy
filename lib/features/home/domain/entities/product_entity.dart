@@ -13,6 +13,7 @@ class ProductEntity extends Equatable {
   final String? calories;
   final bool isOrganic;
   final bool isSafe;
+  final String? storeId;
 
   const ProductEntity({
     required this.id,
@@ -27,6 +28,7 @@ class ProductEntity extends Equatable {
     this.calories,
     this.isOrganic = false,
     this.isSafe = true,
+    this.storeId,
   });
 
   @override
@@ -43,5 +45,6 @@ class ProductEntity extends Equatable {
         calories,
         isOrganic,
         isSafe,
+        storeId,
       ];
 }

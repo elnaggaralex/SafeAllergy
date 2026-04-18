@@ -35,6 +35,14 @@ class FirestoreService {
     return null;
   }
 
+  Future<StoreModel?> getStoreById(String id) async {
+    final doc = await _db.collection('stores').doc(id).get();
+    if (doc.exists) {
+      return StoreModel.fromFirestore(doc);
+    }
+    return null;
+  }
+
   Future<void> seedStores(List<Map<String, dynamic>> stores) async {
     final batch = _db.batch();
     for (var r in stores) {

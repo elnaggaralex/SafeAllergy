@@ -458,4 +458,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get category => 'الفئة';
+
+  @override
+  String get availableAt => 'متوفر في';
+
+  @override
+  String get viewStore => 'عرض المتجر';
 }

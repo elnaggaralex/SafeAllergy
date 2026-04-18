@@ -458,4 +458,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get category => 'Category';
+
+  @override
+  String get availableAt => 'Available at';
+
+  @override
+  String get viewStore => 'View Store';
 }

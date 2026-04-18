@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/features/home/domain/entities/product_entity.dart';
+import 'package:safe_allergy/features/home/domain/entities/store_entity.dart';
 import 'package:safe_allergy/services/saved_service.dart';
 import 'package:safe_allergy/services/preferences_service.dart';
+import 'package:safe_allergy/services/firestore_service.dart';
+import 'package:safe_allergy/screens/store_details_screen.dart';
 
 class ProductDetailsScreen extends StatefulWidget {
   final ProductEntity product;
@@ -15,15 +18,31 @@ class ProductDetailsScreen extends StatefulWidget {
 
 class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   static const _primary = Color(0xFF13EC5B);
+  StoreEntity? _linkedStore;
+  bool _isLoadingStore = false;
 
   @override
   void initState() {
     super.initState();
     _checkIfSaved();
+    _fetchStore();
   }
 
   Future<void> _checkIfSaved() async {
     await SavedService.isProductSaved(widget.product.barcode);
+  }
+
+  Future<void> _fetchStore() async {
+    if (widget.product.storeId == null) return;
+
+    setState(() => _isLoadingStore = true);
+    final store = await FirestoreService().getStoreById(widget.product.storeId!);
+    if (mounted) {
+      setState(() {
+        _linkedStore = store;
+        _isLoadingStore = false;
+      });
+    }
   }
 
   @override
@@ -155,6 +174,80 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 ],
               ),
             ),
+
+            if (_linkedStore != null || _isLoadingStore)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
+                child: GestureDetector(
+                  onTap: _linkedStore != null
+                      ? () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  StoreDetailsScreen(store: _linkedStore!),
+                            ),
+                          )
+                      : null,
+                  child: Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: Colors.grey[100]!),
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: _primary.withValues(alpha: 0.1),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(Icons.storefront, color: _primary, size: 20),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                l10n.availableAt,
+                                style: TextStyle(
+                                  color: Colors.grey[500],
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              if (_isLoadingStore)
+                                Container(
+                                  height: 16,
+                                  width: 100,
+                                  margin: const EdgeInsets.only(top: 4),
+                                  decoration: BoxDecoration(
+                                    color: Colors.grey[100],
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                )
+                              else
+                                Text(
+                                  _linkedStore?.title ?? '',
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 16,
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
+                        Icon(
+                          isAr ? Icons.chevron_left : Icons.chevron_right,
+                          color: Colors.grey[400],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
 
             const SizedBox(height: 24),
 
