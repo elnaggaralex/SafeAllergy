@@ -1,5 +1,13 @@
 import 'package:get_it/get_it.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:safe_allergy/features/home/data/repositories/resource_repository_impl.dart';
+import 'package:safe_allergy/features/home/data/repositories/store_repository_impl.dart';
+import 'package:safe_allergy/features/home/domain/repositories/resource_repository.dart';
+import 'package:safe_allergy/features/home/domain/repositories/store_repository.dart';
+import 'package:safe_allergy/features/home/domain/usecases/get_resources.dart';
+import 'package:safe_allergy/features/home/domain/usecases/get_stores.dart';
+import 'package:safe_allergy/features/home/presentation/blocs/resource_bloc.dart';
+import 'package:safe_allergy/features/home/presentation/blocs/store_bloc.dart';
 import '../../features/home/data/repositories/product_repository_impl.dart';
 import '../../features/home/domain/repositories/product_repository.dart';
 import '../../features/home/domain/usecases/get_products.dart';

@@ -231,7 +231,7 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
           ),
 
           // Menu Items List
-          StreamBuilder<List<MenuItem>>(
+          StreamBuilder<List<MenuItemEntity>>(
             stream: _firestoreService.getMenuItems(widget.store.id),
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
