@@ -859,6 +859,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Contains {allergen}'**
   String containsAllergen(Object allergen);
+
+  /// No description provided for @directionsGoogleMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions (Google Maps)'**
+  String get directionsGoogleMaps;
+
+  /// No description provided for @safeForAllergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe for Allergy'**
+  String get safeForAllergy;
+
+  /// No description provided for @followUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow us'**
+  String get followUs;
+
+  /// No description provided for @verifiedItemsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} verified items'**
+  String verifiedItemsCount(int count);
 }
 
 class _AppLocalizationsDelegate

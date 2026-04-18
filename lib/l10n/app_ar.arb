@@ -140,5 +140,16 @@
     "other": "أخرى",
     "allergies": "الحساسية",
     "notSafeForYou": "غير آمن لك",
-    "containsAllergen": "يحتوي على {allergen}"
+    "containsAllergen": "يحتوي على {allergen}",
+    "directionsGoogleMaps": "الاتجاهات (خرائط Google)",
+    "safeForAllergy": "آمن للحساسية",
+    "followUs": "تابعنا",
+    "verifiedItemsCount": "{count} صنف موثق",
+    "@verifiedItemsCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    }
 }

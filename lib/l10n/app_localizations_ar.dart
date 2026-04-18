@@ -411,4 +411,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String containsAllergen(Object allergen) {
     return 'يحتوي على $allergen';
   }
+
+  @override
+  String get directionsGoogleMaps => 'الاتجاهات (خرائط Google)';
+
+  @override
+  String get safeForAllergy => 'آمن للحساسية';
+
+  @override
+  String get followUs => 'تابعنا';
+
+  @override
+  String verifiedItemsCount(int count) {
+    return '$count صنف موثق';
+  }
 }

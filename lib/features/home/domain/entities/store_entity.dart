@@ -10,6 +10,9 @@ class StoreEntity extends Equatable {
   final String? imageUrl;
   final bool isVerified;
   final String? address;
+  final String? description;
+  final String? phone;
+  final Map<String, String>? socialLinks;
 
   const StoreEntity({
     required this.id,
@@ -21,6 +24,9 @@ class StoreEntity extends Equatable {
     this.imageUrl,
     this.isVerified = true,
     this.address,
+    this.description,
+    this.phone,
+    this.socialLinks,
   });
 
   @override
@@ -34,5 +40,8 @@ class StoreEntity extends Equatable {
         imageUrl,
         isVerified,
         address,
+        description,
+        phone,
+        socialLinks,
       ];
 }

@@ -411,4 +411,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String containsAllergen(Object allergen) {
     return 'Contains $allergen';
   }
+
+  @override
+  String get directionsGoogleMaps => 'Directions (Google Maps)';
+
+  @override
+  String get safeForAllergy => 'Safe for Allergy';
+
+  @override
+  String get followUs => 'Follow us';
+
+  @override
+  String verifiedItemsCount(int count) {
+    return '$count verified items';
+  }
 }

@@ -12,6 +12,9 @@ class StoreModel extends StoreEntity {
     super.imageUrl,
     super.isVerified = true,
     super.address,
+    super.description,
+    super.phone,
+    super.socialLinks,
   });
 
   factory StoreModel.fromFirestore(DocumentSnapshot doc) {
@@ -26,6 +29,11 @@ class StoreModel extends StoreEntity {
       imageUrl: data?['imageUrl'] as String?,
       isVerified: data?['isVerified'] as bool? ?? true,
       address: data?['address'] as String?,
+      description: data?['description'] as String?,
+      phone: data?['phone'] as String?,
+      socialLinks: (data?['socialLinks'] as Map?)?.map(
+        (key, value) => MapEntry(key.toString(), value.toString()),
+      ),
     );
   }
 
@@ -39,6 +47,9 @@ class StoreModel extends StoreEntity {
       if (imageUrl != null) 'imageUrl': imageUrl,
       'isVerified': isVerified,
       if (address != null) 'address': address,
+      if (description != null) 'description': description,
+      if (phone != null) 'phone': phone,
+      if (socialLinks != null) 'socialLinks': socialLinks,
     };
   }
 }
