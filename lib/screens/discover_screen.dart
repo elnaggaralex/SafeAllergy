@@ -1,9 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safe_allergy/core/injection/injection_container.dart';
+import 'package:safe_allergy/features/home/domain/entities/store_entity.dart';
+import 'package:safe_allergy/features/home/domain/entities/product_entity.dart';
+import 'package:safe_allergy/features/home/presentation/blocs/store_bloc.dart';
+import 'package:safe_allergy/features/home/presentation/blocs/product_bloc.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/services/saved_service.dart';
 import 'package:safe_allergy/services/firestore_service.dart';
-import 'package:safe_allergy/models/store.dart';
-import 'package:safe_allergy/models/product.dart';
 import 'package:safe_allergy/screens/store_details_screen.dart';
 
 class DiscoverScreen extends StatefulWidget {
@@ -121,7 +124,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     }
   }
 
-  Future<void> _toggleSaveRestaurant(Store store) async {
+  Future<void> _toggleSaveRestaurant(StoreEntity store) async {
     final r = SavedStore(
       title: store.title,
       subtitle: '${store.subtitle} • ${store.distance}',
@@ -132,7 +135,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     if (mounted) setState(() {});
   }
 
-  Future<void> _toggleSaveProduct(Product product) async {
+  Future<void> _toggleSaveProduct(ProductEntity product) async {
     final p = SavedProduct(
       name: product.name,
       brand: product.brand,
@@ -148,146 +151,156 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return DefaultTabController(
-      length: 2,
-      child: Scaffold(
-        backgroundColor: const Color(0xFFF6F8F6),
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          centerTitle: true,
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back_ios, color: Colors.black87),
-            onPressed: () {
-              if (widget.onBack != null) {
-                widget.onBack!();
-              } else {
-                Navigator.of(context).pop();
-              }
-            },
-          ),
-          title: Text(
-            l10n.safePlacesFinder,
-            style: const TextStyle(
-              color: Colors.black87,
-              fontWeight: FontWeight.bold,
-              fontSize: 18,
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => sl<StoreBloc>()..add(LoadStoresEvent())),
+        BlocProvider(create: (context) => sl<ProductBloc>()..add(LoadProductsEvent())),
+      ],
+      child: DefaultTabController(
+        length: 2,
+        child: Scaffold(
+          backgroundColor: const Color(0xFFF6F8F6),
+          appBar: AppBar(
+            backgroundColor: Colors.transparent,
+            elevation: 0,
+            centerTitle: true,
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back_ios, color: Colors.black87),
+              onPressed: () {
+                if (widget.onBack != null) {
+                  widget.onBack!();
+                } else {
+                  Navigator.of(context).pop();
+                }
+              },
+            ),
+            title: Text(
+              l10n.safePlacesFinder,
+              style: const TextStyle(
+                color: Colors.black87,
+                fontWeight: FontWeight.bold,
+                fontSize: 18,
+              ),
+            ),
+            actions: [
+              IconButton(
+                icon: const Icon(Icons.cloud_upload, color: _primary),
+                tooltip: 'Seed Database',
+                onPressed: _seedDatabase,
+              ),
+            ],
+            bottom: TabBar(
+              indicatorColor: _primary,
+              labelColor: _primary,
+              unselectedLabelColor: Colors.grey,
+              labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+              tabs: [
+                Tab(text: l10n.stores),
+                Tab(text: l10n.products),
+              ],
             ),
           ),
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.cloud_upload, color: _primary),
-              tooltip: 'Seed Database',
-              onPressed: _seedDatabase,
-            ),
-          ],
-          bottom: TabBar(
-            indicatorColor: _primary,
-            labelColor: _primary,
-            unselectedLabelColor: Colors.grey,
-            labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
-            tabs: [
-              Tab(text: l10n.stores),
-              Tab(text: l10n.products),
+          body: TabBarView(
+            children: [
+              _buildRestaurantsTab(l10n),
+              _buildProductsTab(l10n),
             ],
           ),
-        ),
-        body: TabBarView(
-          children: [
-            _buildRestaurantsTab(l10n),
-            _buildProductsTab(l10n),
-          ],
         ),
       ),
     );
   }
 
   Widget _buildRestaurantsTab(AppLocalizations l10n) {
-    return StreamBuilder<List<Store>>(
-      stream: _firestoreService.getStores(),
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
+    return BlocBuilder<StoreBloc, StoreState>(
+      builder: (context, state) {
+        if (state is StoreLoading || state is StoreInitial) {
           return const Center(child: CircularProgressIndicator());
         }
-        if (snapshot.hasError) {
-          return Center(child: Text('Error: ${snapshot.error}'));
+        if (state is StoreError) {
+          return Center(child: Text('Error: ${state.message}'));
         }
-        final stores = snapshot.data ?? [];
+        if (state is StoreLoaded) {
+          final stores = state.stores;
 
-        return ListView(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-          children: [
-            if (stores.isEmpty)
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 40),
-                child: Center(
-                  child: Text(
-                    'No stores found.\nTap the cloud icon above to seed the data.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey),
+          return ListView(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+            children: [
+              if (stores.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 40),
+                  child: Center(
+                    child: Text(
+                      'No stores found.\nTap the cloud icon above to seed the data.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: Colors.grey),
+                    ),
                   ),
                 ),
-              ),
-            ...stores.map((r) => Padding(
-                  padding: const EdgeInsets.only(bottom: 16),
-                  child: FutureBuilder<bool>(
-                    future: SavedService.isStoreSaved(r.title),
-                    builder: (context, savedSnapshot) {
-                      return _buildRestaurantCard(
-                          l10n, r, savedSnapshot.data ?? false);
-                    },
-                  ),
-                )),
-          ],
-        );
+              ...stores.map((r) => Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: FutureBuilder<bool>(
+                      future: SavedService.isStoreSaved(r.title),
+                      builder: (context, savedSnapshot) {
+                        return _buildRestaurantCard(
+                            l10n, r, savedSnapshot.data ?? false);
+                      },
+                    ),
+                  )),
+            ],
+          );
+        }
+        return const SizedBox.shrink();
       },
     );
   }
 
   Widget _buildProductsTab(AppLocalizations l10n) {
-    return StreamBuilder<List<Product>>(
-      stream: _firestoreService.getProducts(),
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
+    return BlocBuilder<ProductBloc, ProductState>(
+      builder: (context, state) {
+        if (state is ProductLoading || state is ProductInitial) {
           return const Center(child: CircularProgressIndicator());
         }
-        if (snapshot.hasError) {
-          return Center(child: Text('Error: ${snapshot.error}'));
+        if (state is ProductError) {
+          return Center(child: Text('Error: ${state.message}'));
         }
-        final products = snapshot.data ?? [];
+        if (state is ProductLoaded) {
+          final products = state.products;
 
-        return ListView(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-          children: [
-            if (products.isEmpty)
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 40),
-                child: Center(
-                  child: Text(
-                    'No products found.\nTap the cloud icon above to seed the data.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey),
+          return ListView(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+            children: [
+              if (products.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 40),
+                  child: Center(
+                    child: Text(
+                      'No products found.\nTap the cloud icon above to seed the data.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: Colors.grey),
+                    ),
                   ),
                 ),
-              ),
-            ...products.map((p) => Padding(
-                  padding: const EdgeInsets.only(bottom: 16),
-                  child: FutureBuilder<bool>(
-                    future: SavedService.isProductSaved(p.barcode),
-                    builder: (context, savedSnapshot) {
-                      return _buildProductCard(
-                          l10n, p, savedSnapshot.data ?? false);
-                    },
-                  ),
-                )),
-          ],
-        );
+              ...products.map((p) => Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: FutureBuilder<bool>(
+                      future: SavedService.isProductSaved(p.barcode),
+                      builder: (context, savedSnapshot) {
+                        return _buildProductCard(
+                            l10n, p, savedSnapshot.data ?? false);
+                      },
+                    ),
+                  )),
+            ],
+          );
+        }
+        return const SizedBox.shrink();
       },
     );
   }
 
   Widget _buildRestaurantCard(
-      AppLocalizations l10n, Store store, bool isSaved) {
+      AppLocalizations l10n, StoreEntity store, bool isSaved) {
     final title = store.title;
 
     return GestureDetector(
@@ -431,7 +444,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     );
   }
 
-  Widget _buildProductCard(AppLocalizations l10n, Product product, bool isSaved) {
+  Widget _buildProductCard(AppLocalizations l10n, ProductEntity product, bool isSaved) {
     return GestureDetector(
       onTap: () {
         ScaffoldMessenger.of(context).showSnackBar(

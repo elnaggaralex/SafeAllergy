@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
-import '../models/store.dart';
-import '../models/menu_item.dart';
+import 'package:safe_allergy/features/home/domain/entities/store_entity.dart';
+import 'package:safe_allergy/features/home/domain/entities/menu_item_entity.dart';
 import '../services/firestore_service.dart';
 
 class StoreDetailsScreen extends StatefulWidget {
-  final Store store;
+  final StoreEntity store;
   const StoreDetailsScreen({super.key, required this.store});
 
   @override
@@ -302,7 +302,7 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
     );
   }
 
-  Widget _buildMenuItemCard(AppLocalizations l10n, MenuItem item) {
+  Widget _buildMenuItemCard(AppLocalizations l10n, MenuItemEntity item) {
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(12),

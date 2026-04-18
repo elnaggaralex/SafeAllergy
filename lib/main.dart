@@ -8,11 +8,12 @@ import 'firebase_options.dart';
 import 'package:safe_allergy/services/preferences_service.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/allergy_selection_screen.dart';
-import 'screens/home/home_screen.dart';
+import 'package:safe_allergy/core/injection/injection_container.dart' as di;
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await di.init();
   await PreferencesService.init();
   OpenFoodAPIConfiguration.userAgent = UserAgent(name: 'SafeAllergy');
   runApp(const SafeFoodApp());

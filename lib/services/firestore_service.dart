@@ -1,36 +1,36 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import '../models/store.dart';
-import '../models/product.dart';
-import '../models/menu_item.dart';
-import '../models/resource.dart';
+import 'package:safe_allergy/features/home/data/models/resource_model.dart';
+import 'package:safe_allergy/features/home/data/models/store_model.dart';
+import 'package:safe_allergy/features/home/data/models/product_model.dart';
+import 'package:safe_allergy/features/home/data/models/menu_item_model.dart';
 
 class FirestoreService {
   final FirebaseFirestore _db = FirebaseFirestore.instance;
 
   // ── Stores ────────────────────────────────────────────────────────────
 
-  Stream<List<Store>> getStores() {
+  Stream<List<StoreModel>> getStores() {
     return _db.collection('stores').snapshots().map((snapshot) =>
-        snapshot.docs.map((doc) => Store.fromFirestore(doc)).toList());
+        snapshot.docs.map((doc) => StoreModel.fromFirestore(doc)).toList());
   }
 
-  Future<List<Store>> getStoresOnce() async {
+  Future<List<StoreModel>> getStoresOnce() async {
     final snapshot = await _db.collection('stores').get();
-    return snapshot.docs.map((doc) => Store.fromFirestore(doc)).toList();
+    return snapshot.docs.map((doc) => StoreModel.fromFirestore(doc)).toList();
   }
 
   Future<DocumentReference> createStore(Map<String, dynamic> store) async {
     return await _db.collection('stores').add(store);
   }
 
-  Future<Store?> getStoreByTitle(String title) async {
+  Future<StoreModel?> getStoreByTitle(String title) async {
     final snapshot = await _db
         .collection('stores')
         .where('title', isEqualTo: title)
         .limit(1)
         .get();
     if (snapshot.docs.isNotEmpty) {
-      return Store.fromFirestore(snapshot.docs.first);
+      return StoreModel.fromFirestore(snapshot.docs.first);
     }
     return null;
   }
@@ -46,14 +46,14 @@ class FirestoreService {
 
   // ── Menu Items ─────────────────────────────────────────────────────────────
 
-  Stream<List<MenuItem>> getMenuItems(String storeId) {
+  Stream<List<MenuItemModel>> getMenuItems(String storeId) {
     return _db
         .collection('stores')
         .doc(storeId)
         .collection('menuItems')
         .snapshots()
         .map((snapshot) =>
-            snapshot.docs.map((doc) => MenuItem.fromFirestore(doc)).toList());
+            snapshot.docs.map((doc) => MenuItemModel.fromFirestore(doc)).toList());
   }
 
   Future<void> seedMenuItems(
@@ -72,14 +72,14 @@ class FirestoreService {
 
   // ── Products ───────────────────────────────────────────────────────────────
 
-  Stream<List<Product>> getProducts() {
+  Stream<List<ProductModel>> getProducts() {
     return _db.collection('products').snapshots().map((snapshot) =>
-        snapshot.docs.map((doc) => Product.fromFirestore(doc)).toList());
+        snapshot.docs.map((doc) => ProductModel.fromFirestore(doc)).toList());
   }
 
-  Future<List<Product>> getProductsOnce() async {
+  Future<List<ProductModel>> getProductsOnce() async {
     final snapshot = await _db.collection('products').get();
-    return snapshot.docs.map((doc) => Product.fromFirestore(doc)).toList();
+    return snapshot.docs.map((doc) => ProductModel.fromFirestore(doc)).toList();
   }
 
   Future<void> seedProducts(List<Map<String, dynamic>> products) async {
@@ -93,9 +93,9 @@ class FirestoreService {
 
   // ── Resources ──────────────────────────────────────────────────────────────
 
-  Stream<List<Resource>> getResources() {
+  Stream<List<ResourceModel>> getResources() {
     return _db.collection('resources').snapshots().map((snapshot) =>
-        snapshot.docs.map((doc) => Resource.fromFirestore(doc)).toList());
+        snapshot.docs.map((doc) => ResourceModel.fromFirestore(doc)).toList());
   }
 
   Future<void> seedResources(List<Map<String, dynamic>> resources) async {

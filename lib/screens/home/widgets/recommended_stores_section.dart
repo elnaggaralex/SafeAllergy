@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safe_allergy/core/injection/injection_container.dart';
+import 'package:safe_allergy/features/home/domain/entities/store_entity.dart';
+import 'package:safe_allergy/features/home/presentation/blocs/store_bloc.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
-import 'package:safe_allergy/models/store.dart';
-import 'package:safe_allergy/services/firestore_service.dart';
 import 'package:safe_allergy/screens/store_details_screen.dart';
 
 class RecommendedStoresSection extends StatelessWidget {
@@ -12,76 +13,90 @@ class RecommendedStoresSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                l10n.recommendedForYou,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black87,
+    return BlocProvider(
+      create: (context) => sl<StoreBloc>()..add(LoadStoresEvent()),
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  l10n.recommendedForYou,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black87,
+                  ),
                 ),
-              ),
-              TextButton(
-                onPressed: onSeeAllTap,
-                style: TextButton.styleFrom(
-                  foregroundColor: const Color(0xFF10C44B),
-                  padding: EdgeInsets.zero,
-                  minimumSize: const Size(0, 0),
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                TextButton(
+                  onPressed: onSeeAllTap,
+                  style: TextButton.styleFrom(
+                    foregroundColor: const Color(0xFF10C44B),
+                    padding: EdgeInsets.zero,
+                    minimumSize: const Size(0, 0),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                  child: Text(
+                    l10n.seeAll,
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
                 ),
-                child: Text(
-                  l10n.seeAll,
-                  style: const TextStyle(fontWeight: FontWeight.bold),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          StreamBuilder<List<Store>>(
-            stream: FirestoreService().getStores(),
-            builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return const Center(child: Padding(
-                  padding: EdgeInsets.all(20.0),
-                  child: CircularProgressIndicator(),
-                ));
-              }
-              if (snapshot.hasError) {
-                return const Center(child: Text('Error loading stores'));
-              }
-              final stores = snapshot.data ?? [];
-              if (stores.isEmpty) {
-                return const Center(child: Padding(
-                  padding: EdgeInsets.all(20.0),
-                  child: Text('No stores available', style: TextStyle(color: Colors.grey)),
-                ));
-              }
-              
-              final displayStores = stores.take(2).toList();
-              
-              return Column(
-                children: displayStores.map((store) => Padding(
-                  padding: const EdgeInsets.only(bottom: 12.0),
-                  child: _StoreCard(store: store),
-                )).toList(),
-              );
-            },
-          ),
-        ],
+              ],
+            ),
+            const SizedBox(height: 12),
+            BlocBuilder<StoreBloc, StoreState>(
+              builder: (context, state) {
+                if (state is StoreLoading || state is StoreInitial) {
+                  return const Center(
+                    child: Padding(
+                      padding: EdgeInsets.all(20.0),
+                      child: CircularProgressIndicator(),
+                    ),
+                  );
+                }
+                if (state is StoreError) {
+                  return const Center(child: Text('Error loading stores'));
+                }
+                if (state is StoreLoaded) {
+                  final stores = state.stores;
+                  if (stores.isEmpty) {
+                    return const Center(
+                      child: Padding(
+                        padding: EdgeInsets.all(20.0),
+                        child: Text(
+                          'No stores available',
+                          style: TextStyle(color: Colors.grey),
+                        ),
+                      ),
+                    );
+                  }
+
+                  final displayStores = stores.take(2).toList();
+
+                  return Column(
+                    children: displayStores
+                        .map((store) => Padding(
+                              padding: const EdgeInsets.only(bottom: 12.0),
+                              child: _StoreCard(store: store),
+                            ))
+                        .toList(),
+                  );
+                }
+                return const SizedBox.shrink();
+              },
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
 class _StoreCard extends StatelessWidget {
-  final Store store;
+  final StoreEntity store;
 
   const _StoreCard({required this.store});
 
