@@ -29,6 +29,8 @@ class _ScannerScreenState extends State<ScannerScreen>
   String? _errorMessage;
   bool _isPanelVisible = false;
   bool _isSaved = false;
+  String? _lastScannedBarcode;
+  DateTime? _lastScanTime;
 
   final Color _primaryColor = const Color(0xFF13EC5B);
 
@@ -400,7 +402,20 @@ class _ScannerScreenState extends State<ScannerScreen>
   }
 
   Future<void> _fetchProductData(String barcode) async {
+    final now = DateTime.now();
+    
+    // Check if we scanned this exact barcode recently (within 2 seconds)
+    if (_lastScannedBarcode == barcode && 
+        _lastScanTime != null && 
+        now.difference(_lastScanTime!).inMilliseconds < 2000) {
+      return;
+    }
+
     if (_isLoading) return;
+    if (_isPanelVisible && _detectedProduct?.barcode == barcode) return;
+
+    _lastScannedBarcode = barcode;
+    _lastScanTime = now;
 
     setState(() {
       _isLoading = true;
