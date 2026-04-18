@@ -12,12 +12,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'SafeFood';
 
   @override
-  String helloName(String name) {
-    return 'Hello, $name!';
+  String helloName(Object name) {
+    return 'Hello $name!';
   }
 
   @override
-  String profileSafePercentage(String percentage) {
+  String profileSafePercentage(Object percentage) {
     return 'Your profile is $percentage% safe';
   }
 
@@ -26,13 +26,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scanNowDesc =>
-      'Instantly check if a product is safe for your allergies.';
+      'Instantly check if a product is safe for your allergy profile.';
 
   @override
   String get openScanner => 'Open Scanner';
 
   @override
-  String get allergyProfile => 'YOUR ALLERGY PROFILE';
+  String get allergyProfile => 'Your Allergy Profile';
 
   @override
   String get edit => 'Edit';
@@ -65,7 +65,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get add => 'Add';
 
   @override
-  String get recommendedForYou => 'Recommended for You';
+  String get recommendedForYou => 'Recommended for you';
 
   @override
   String get seeAll => 'See All';
@@ -99,27 +99,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eatWithConfidenceDesc =>
-      'Navigate menus, scan labels, and discover safe dining options tailored specifically to your unique allergy profile.';
+      'Browse menus, scan labels, and discover safe dining options personalized just for your unique allergy profile.';
 
   @override
-  String get scanAndVerify => 'Scan & Verify';
+  String get scanAndVerify => 'Scan and Verify';
 
   @override
   String get scanAndVerifyDesc =>
-      'Instantly check any product barcode to see if it\'s safe for your specific allergy profile.';
+      'Instantly verify any product\'s barcode to see if it\'s safe for your profile.';
 
   @override
   String get findSafePlaces => 'Find Safe Places';
 
   @override
   String get findSafePlacesDesc =>
-      'Discover stores and stores nearby that cater specifically to your allergy needs with verified menus.';
+      'Discover nearby shops and stores offering expert service for your allergy with verified menus.';
 
   @override
   String get scanProduct => 'Scan Product';
 
   @override
-  String get positionBarcode => 'Position barcode within the frame';
+  String get positionBarcode => 'Position barcode inside frame';
 
   @override
   String get goodLighting => 'Good lighting';
@@ -131,13 +131,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get safeForYou => 'SAFE FOR YOU';
 
   @override
-  String get peanutFree => 'PEANUT-FREE';
+  String get peanutFree => 'Peanut Free';
 
   @override
   String get organicAlmondMilk => 'Organic Almond Milk';
 
   @override
-  String get pureNatureFoods => 'PureNature Foods • 1L';
+  String get pureNatureFoods => 'Pure Nature Foods • 1L';
 
   @override
   String get calories => 'Calories';
@@ -149,7 +149,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fats => 'Fats';
 
   @override
-  String get viewFullIngredientList => 'View Full Ingredient List';
+  String get viewFullIngredientList => 'View full ingredient list';
 
   @override
   String get history => 'History';
@@ -159,7 +159,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cameraPermissionRequired =>
-      'Camera permission is required to scan product barcodes for allergens. Please enable it in your device settings.';
+      'Camera permission is required to scan product barcodes for allergen detection. Please enable it in your device settings.';
 
   @override
   String get settings => 'Settings';
@@ -171,22 +171,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get safePlacesFinder => 'Safe Places Finder';
 
   @override
-  String get searchSafeRestaurants => 'Search for safe stores or stores';
+  String get searchSafeRestaurants => 'Search safe shops or stores';
 
   @override
-  String get nutFree => 'Nut-Free';
+  String get nutFree => 'Nut Free';
 
   @override
-  String get glutenFree => 'Gluten-Free';
+  String get glutenFree => 'Gluten free';
 
   @override
-  String get dairyFree => 'Dairy-Free';
+  String get dairyFree => 'Dairy free';
 
   @override
-  String get nearbySafeChoices => 'Nearby Safe Choices';
+  String get nearbySafeChoices => 'Nearby safe choices';
 
   @override
-  String get safeFoodVerified => 'SAFE FOOD VERIFIED';
+  String get safeFoodVerified => 'Safe food verified';
 
   @override
   String get viewDetails => 'View Details';
@@ -195,7 +195,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get viewMap => 'View Map';
 
   @override
-  String get createAccount => 'Create your account';
+  String get createAccount => 'Create Your Account';
 
   @override
   String get joinCommunity =>
@@ -252,23 +252,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get termsPrivacyText =>
-      'BY SIGNING UP, YOU AGREE TO OUR TERMS OF SERVICE & PRIVACY POLICY';
+      'By signing up, you agree to our Terms of Service and Privacy Policy';
 
   @override
   String get enterFullNameError => 'Please enter your full name.';
 
   @override
-  String get enterEmailPassError => 'Please enter your email and password.';
+  String get enterEmailPassError => 'Please enter email and password.';
 
   @override
   String get somethingWentWrong => 'Something went wrong. Please try again.';
 
   @override
-  String get invalidEmailError => 'Please enter a valid email address.';
+  String get invalidEmailError => 'Please enter a valid email.';
 
   @override
   String get emailInUseError =>
-      'This email is already registered. Please log in.';
+      'This email is already registered. Please login.';
 
   @override
   String get weakPasswordError => 'Password must be at least 6 characters.';
@@ -283,7 +283,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tooManyRequestsError =>
-      'Too many attempts. Please wait a moment and try again.';
+      'Too many requests. Please wait a moment and try again.';
 
   @override
   String get changePhoto => 'Change Photo';
@@ -301,7 +301,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get proximityAlerts => 'Proximity Alerts';
 
   @override
-  String get proximityAlertsDesc => 'Notify when near safe stores';
+  String get proximityAlertsDesc => 'Alert when near safe stores';
 
   @override
   String get productRecalls => 'Product Recalls';
@@ -322,7 +322,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logOutText => 'Log Out';
 
   @override
-  String get noSavedItemsTitle => 'No saved items yet';
+  String get noSavedItemsTitle => 'No items saved yet';
 
   @override
   String get noSavedItemsDesc =>
@@ -338,16 +338,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get products => 'Products';
 
   @override
-  String get savedRestaurants => 'Favorite Stores';
+  String get savedRestaurants => 'Saved Stores';
 
   @override
   String get savedProducts => 'Saved Products';
 
   @override
-  String get noSavedRestaurants => 'No saved stores yet';
+  String get noSavedRestaurants => 'No stores saved yet';
 
   @override
-  String get noSavedProducts => 'No saved products yet';
+  String get noSavedProducts => 'No products saved yet';
 
   @override
   String get storeDetails => 'Store Details';
@@ -389,7 +389,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectAppliedDesc =>
-      'Select all that apply. This helps us filter safe food options for you.';
+      'Select all that apply. This helps us show safe food options for you.';
 
   @override
   String get searchAllergies => 'Search allergies';
@@ -425,4 +425,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String verifiedItemsCount(int count) {
     return '$count verified items';
   }
+
+  @override
+  String get productDetails => 'Product Details';
+
+  @override
+  String get freeFromIngredients => 'Free from following ingredients';
+
+  @override
+  String get aboutProduct => 'About Product';
+
+  @override
+  String get certifiedOrganic => 'Certified Organic';
+
+  @override
+  String get kcal => 'kcal';
+
+  @override
+  String get addToShoppingList => 'Add to shopping list';
+
+  @override
+  String get scanAnotherProduct => 'Scan another product';
+
+  @override
+  String get certifiedSafe => 'Certified Safe';
+
+  @override
+  String get nutsFree => 'Nuts free';
+
+  @override
+  String get soyFree => 'Soy free';
+
+  @override
+  String get category => 'Category';
 }

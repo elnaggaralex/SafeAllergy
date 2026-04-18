@@ -12,12 +12,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appTitle => 'سيف فود';
 
   @override
-  String helloName(String name) {
+  String helloName(Object name) {
     return 'مرحباً $name!';
   }
 
   @override
-  String profileSafePercentage(String percentage) {
+  String profileSafePercentage(Object percentage) {
     return 'ملفك الشخصي آمن بنسبة $percentage%';
   }
 
@@ -38,28 +38,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get edit => 'تعديل';
 
   @override
-  String get peanuts => 'الفول السوداني';
+  String get peanuts => 'فول سوداني';
 
   @override
-  String get dairy => 'منتجات الألبان';
+  String get dairy => 'ألبان';
 
   @override
-  String get eggs => 'البيض';
+  String get eggs => 'بيض';
 
   @override
-  String get shellfish => 'المحار';
+  String get shellfish => 'قشريات';
 
   @override
-  String get soy => 'الصويا';
+  String get soy => 'صويا';
 
   @override
-  String get treeNuts => 'المكسرات';
+  String get treeNuts => 'مكسرات';
 
   @override
-  String get gluten => 'الجلوتين';
+  String get gluten => 'جلوتين';
 
   @override
-  String get other => 'أخرى';
+  String get other => 'آخر';
 
   @override
   String get add => 'إضافة';
@@ -425,4 +425,37 @@ class AppLocalizationsAr extends AppLocalizations {
   String verifiedItemsCount(int count) {
     return '$count صنف موثق';
   }
+
+  @override
+  String get productDetails => 'تفاصيل المنتج';
+
+  @override
+  String get freeFromIngredients => 'خالٍ من المكونات التالية';
+
+  @override
+  String get aboutProduct => 'حول المنتج';
+
+  @override
+  String get certifiedOrganic => 'عضوي معتمد';
+
+  @override
+  String get kcal => 'كيلوكالوري';
+
+  @override
+  String get addToShoppingList => 'إضافة إلى قائمة التسوق';
+
+  @override
+  String get scanAnotherProduct => 'فحص منتج آخر';
+
+  @override
+  String get certifiedSafe => 'آمن معتمد';
+
+  @override
+  String get nutsFree => 'خالٍ من المكسرات';
+
+  @override
+  String get soyFree => 'خالٍ من الصويا';
+
+  @override
+  String get category => 'الفئة';
 }

@@ -9,6 +9,7 @@ import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/services/saved_service.dart';
 import 'package:safe_allergy/services/firestore_service.dart';
 import 'package:safe_allergy/screens/store_details_screen.dart';
+import 'package:safe_allergy/screens/product_details_screen.dart';
 
 class DiscoverScreen extends StatefulWidget {
   final VoidCallback? onBack;
@@ -448,8 +449,13 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   Widget _buildProductCard(AppLocalizations l10n, ProductEntity product, bool isSaved) {
     return GestureDetector(
       onTap: () {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Opening details for ${product.name}')),
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => ProductDetailsScreen(
+              product: product,
+            ),
+          ),
         );
       },
       behavior: HitTestBehavior.opaque,
@@ -511,7 +517,16 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                   Row(
                     children: [
                       ElevatedButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => ProductDetailsScreen(
+                                product: product,
+                              ),
+                            ),
+                          );
+                        },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: _primary,
                           foregroundColor: Colors.white,

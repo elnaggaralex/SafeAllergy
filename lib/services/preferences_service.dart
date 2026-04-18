@@ -49,4 +49,12 @@ class PreferencesService {
         )['labelKey']
         as String;
   }
+
+  static IconData getIconForAllergy(String name) {
+    return allergyData.firstWhere(
+          (a) => a['name'] == name,
+          orElse: () => {'name': name, 'icon': Icons.more_horiz},
+        )['icon']
+        as IconData;
+  }
 }

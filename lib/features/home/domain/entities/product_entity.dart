@@ -7,6 +7,12 @@ class ProductEntity extends Equatable {
   final String? imageUrl;
   final String barcode;
   final List<String> tags;
+  final String? category;
+  final String? description;
+  final List<String> freeFrom;
+  final String? calories;
+  final bool isOrganic;
+  final bool isSafe;
 
   const ProductEntity({
     required this.id,
@@ -15,8 +21,27 @@ class ProductEntity extends Equatable {
     this.imageUrl,
     required this.barcode,
     this.tags = const [],
+    this.category,
+    this.description,
+    this.freeFrom = const [],
+    this.calories,
+    this.isOrganic = false,
+    this.isSafe = true,
   });
 
   @override
-  List<Object?> get props => [id, name, brand, imageUrl, barcode, tags];
+  List<Object?> get props => [
+        id,
+        name,
+        brand,
+        imageUrl,
+        barcode,
+        tags,
+        category,
+        description,
+        freeFrom,
+        calories,
+        isOrganic,
+        isSafe,
+      ];
 }

@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/services/saved_service.dart';
 import 'package:safe_allergy/services/firestore_service.dart';
+import 'package:safe_allergy/features/home/domain/entities/product_entity.dart';
 import 'package:safe_allergy/screens/store_details_screen.dart';
+import 'package:safe_allergy/screens/product_details_screen.dart';
 
 class SavedScreen extends StatefulWidget {
   final VoidCallback? onExplore;
@@ -60,6 +62,26 @@ class _SavedScreenState extends State<SavedScreen> {
     } else if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Could not find store details.')),
+      );
+    }
+  }
+
+  Future<void> _openProductDetails(SavedProduct p) async {
+    // Map SavedProduct to ProductEntity
+    final product = ProductEntity(
+      id: p.barcode,
+      name: p.name,
+      brand: p.brand,
+      barcode: p.barcode,
+      imageUrl: p.imageUrl,
+      tags: p.tags,
+    );
+
+    if (mounted) {
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (context) => ProductDetailsScreen(product: product),
+        ),
       );
     }
   }
@@ -221,96 +243,100 @@ class _SavedScreenState extends State<SavedScreen> {
   // ── Product tile ────────────────────────────────────────────────────────────
 
   Widget _buildProductTile(SavedProduct p) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.grey.shade200),
-      ),
-      child: Row(
-        children: [
-          // Unsave heart
-          GestureDetector(
-            onTap: () => _unsaveProduct(p.barcode),
-            child: const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 8),
-              child: Icon(Icons.favorite, color: _primary, size: 26),
+    return GestureDetector(
+      onTap: () => _openProductDetails(p),
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Colors.grey.shade200),
+        ),
+        child: Row(
+          children: [
+            // Unsave heart
+            GestureDetector(
+              onTap: () => _unsaveProduct(p.barcode),
+              child: const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 8),
+                child: Icon(Icons.favorite, color: _primary, size: 26),
+              ),
             ),
-          ),
-          // Info
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  p.name,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 15,
-                    color: Colors.black87,
+            // Info
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    p.name,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 15,
+                      color: Colors.black87,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  p.brand,
-                  style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                if (p.tags.isNotEmpty) ...[
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 6,
-                    children: p.tags
-                        .map(
-                          (tag) => Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 10, vertical: 3),
-                            decoration: BoxDecoration(
+                  const SizedBox(height: 4),
+                  Text(
+                    p.brand,
+                    style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  if (p.tags.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 6,
+                      children: p.tags
+                          .map(
+                            (tag) => Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 3),
+                              decoration: BoxDecoration(
                                 color: _primary.withValues(alpha: 0.15),
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: Text(
-                              tag,
-                              style: const TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.bold,
-                                color: Color(0xFF0DAB41),
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: Text(
+                                tag,
+                                style: const TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.bold,
+                                  color: Color(0xFF0DAB41),
+                                ),
                               ),
                             ),
-                          ),
-                        )
-                        .toList(),
-                  ),
-                ],
-              ],
-            ),
-          ),
-          // Product image or placeholder
-          Container(
-            width: 72,
-            height: 72,
-            decoration: BoxDecoration(
-              color: Colors.grey.shade100,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Colors.grey.shade200),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: p.imageUrl != null
-                ? Image.network(
-                    p.imageUrl!,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) => Icon(
-                      Icons.inventory_2_outlined,
-                      size: 28,
-                      color: Colors.grey.shade400,
+                          )
+                          .toList(),
                     ),
-                  )
-                : Icon(Icons.inventory_2_outlined,
-                    size: 28, color: Colors.grey.shade400),
-          ),
-        ],
+                  ],
+                ],
+              ),
+            ),
+            // Product image or placeholder
+            Container(
+              width: 72,
+              height: 72,
+              decoration: BoxDecoration(
+                color: Colors.grey.shade100,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.grey.shade200),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: p.imageUrl != null
+                  ? Image.network(
+                      p.imageUrl!,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) => Icon(
+                        Icons.inventory_2_outlined,
+                        size: 28,
+                        color: Colors.grey.shade400,
+                      ),
+                    )
+                  : Icon(Icons.inventory_2_outlined,
+                      size: 28, color: Colors.grey.shade400),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -107,14 +107,14 @@ abstract class AppLocalizations {
   /// No description provided for @helloName.
   ///
   /// In en, this message translates to:
-  /// **'Hello, {name}!'**
-  String helloName(String name);
+  /// **'Hello {name}!'**
+  String helloName(Object name);
 
   /// No description provided for @profileSafePercentage.
   ///
   /// In en, this message translates to:
   /// **'Your profile is {percentage}% safe'**
-  String profileSafePercentage(String percentage);
+  String profileSafePercentage(Object percentage);
 
   /// No description provided for @scanNow.
   ///
@@ -125,7 +125,7 @@ abstract class AppLocalizations {
   /// No description provided for @scanNowDesc.
   ///
   /// In en, this message translates to:
-  /// **'Instantly check if a product is safe for your allergies.'**
+  /// **'Instantly check if a product is safe for your allergy profile.'**
   String get scanNowDesc;
 
   /// No description provided for @openScanner.
@@ -137,7 +137,7 @@ abstract class AppLocalizations {
   /// No description provided for @allergyProfile.
   ///
   /// In en, this message translates to:
-  /// **'YOUR ALLERGY PROFILE'**
+  /// **'Your Allergy Profile'**
   String get allergyProfile;
 
   /// No description provided for @edit.
@@ -203,7 +203,7 @@ abstract class AppLocalizations {
   /// No description provided for @recommendedForYou.
   ///
   /// In en, this message translates to:
-  /// **'Recommended for You'**
+  /// **'Recommended for you'**
   String get recommendedForYou;
 
   /// No description provided for @seeAll.
@@ -269,19 +269,19 @@ abstract class AppLocalizations {
   /// No description provided for @eatWithConfidenceDesc.
   ///
   /// In en, this message translates to:
-  /// **'Navigate menus, scan labels, and discover safe dining options tailored specifically to your unique allergy profile.'**
+  /// **'Browse menus, scan labels, and discover safe dining options personalized just for your unique allergy profile.'**
   String get eatWithConfidenceDesc;
 
   /// No description provided for @scanAndVerify.
   ///
   /// In en, this message translates to:
-  /// **'Scan & Verify'**
+  /// **'Scan and Verify'**
   String get scanAndVerify;
 
   /// No description provided for @scanAndVerifyDesc.
   ///
   /// In en, this message translates to:
-  /// **'Instantly check any product barcode to see if it\'s safe for your specific allergy profile.'**
+  /// **'Instantly verify any product\'s barcode to see if it\'s safe for your profile.'**
   String get scanAndVerifyDesc;
 
   /// No description provided for @findSafePlaces.
@@ -293,7 +293,7 @@ abstract class AppLocalizations {
   /// No description provided for @findSafePlacesDesc.
   ///
   /// In en, this message translates to:
-  /// **'Discover stores and stores nearby that cater specifically to your allergy needs with verified menus.'**
+  /// **'Discover nearby shops and stores offering expert service for your allergy with verified menus.'**
   String get findSafePlacesDesc;
 
   /// No description provided for @scanProduct.
@@ -305,7 +305,7 @@ abstract class AppLocalizations {
   /// No description provided for @positionBarcode.
   ///
   /// In en, this message translates to:
-  /// **'Position barcode within the frame'**
+  /// **'Position barcode inside frame'**
   String get positionBarcode;
 
   /// No description provided for @goodLighting.
@@ -329,7 +329,7 @@ abstract class AppLocalizations {
   /// No description provided for @peanutFree.
   ///
   /// In en, this message translates to:
-  /// **'PEANUT-FREE'**
+  /// **'Peanut Free'**
   String get peanutFree;
 
   /// No description provided for @organicAlmondMilk.
@@ -341,7 +341,7 @@ abstract class AppLocalizations {
   /// No description provided for @pureNatureFoods.
   ///
   /// In en, this message translates to:
-  /// **'PureNature Foods • 1L'**
+  /// **'Pure Nature Foods • 1L'**
   String get pureNatureFoods;
 
   /// No description provided for @calories.
@@ -365,7 +365,7 @@ abstract class AppLocalizations {
   /// No description provided for @viewFullIngredientList.
   ///
   /// In en, this message translates to:
-  /// **'View Full Ingredient List'**
+  /// **'View full ingredient list'**
   String get viewFullIngredientList;
 
   /// No description provided for @history.
@@ -383,7 +383,7 @@ abstract class AppLocalizations {
   /// No description provided for @cameraPermissionRequired.
   ///
   /// In en, this message translates to:
-  /// **'Camera permission is required to scan product barcodes for allergens. Please enable it in your device settings.'**
+  /// **'Camera permission is required to scan product barcodes for allergen detection. Please enable it in your device settings.'**
   String get cameraPermissionRequired;
 
   /// No description provided for @settings.
@@ -407,37 +407,37 @@ abstract class AppLocalizations {
   /// No description provided for @searchSafeRestaurants.
   ///
   /// In en, this message translates to:
-  /// **'Search for safe stores or stores'**
+  /// **'Search safe shops or stores'**
   String get searchSafeRestaurants;
 
   /// No description provided for @nutFree.
   ///
   /// In en, this message translates to:
-  /// **'Nut-Free'**
+  /// **'Nut Free'**
   String get nutFree;
 
   /// No description provided for @glutenFree.
   ///
   /// In en, this message translates to:
-  /// **'Gluten-Free'**
+  /// **'Gluten free'**
   String get glutenFree;
 
   /// No description provided for @dairyFree.
   ///
   /// In en, this message translates to:
-  /// **'Dairy-Free'**
+  /// **'Dairy free'**
   String get dairyFree;
 
   /// No description provided for @nearbySafeChoices.
   ///
   /// In en, this message translates to:
-  /// **'Nearby Safe Choices'**
+  /// **'Nearby safe choices'**
   String get nearbySafeChoices;
 
   /// No description provided for @safeFoodVerified.
   ///
   /// In en, this message translates to:
-  /// **'SAFE FOOD VERIFIED'**
+  /// **'Safe food verified'**
   String get safeFoodVerified;
 
   /// No description provided for @viewDetails.
@@ -455,7 +455,7 @@ abstract class AppLocalizations {
   /// No description provided for @createAccount.
   ///
   /// In en, this message translates to:
-  /// **'Create your account'**
+  /// **'Create Your Account'**
   String get createAccount;
 
   /// No description provided for @joinCommunity.
@@ -563,7 +563,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsPrivacyText.
   ///
   /// In en, this message translates to:
-  /// **'BY SIGNING UP, YOU AGREE TO OUR TERMS OF SERVICE & PRIVACY POLICY'**
+  /// **'By signing up, you agree to our Terms of Service and Privacy Policy'**
   String get termsPrivacyText;
 
   /// No description provided for @enterFullNameError.
@@ -575,7 +575,7 @@ abstract class AppLocalizations {
   /// No description provided for @enterEmailPassError.
   ///
   /// In en, this message translates to:
-  /// **'Please enter your email and password.'**
+  /// **'Please enter email and password.'**
   String get enterEmailPassError;
 
   /// No description provided for @somethingWentWrong.
@@ -587,13 +587,13 @@ abstract class AppLocalizations {
   /// No description provided for @invalidEmailError.
   ///
   /// In en, this message translates to:
-  /// **'Please enter a valid email address.'**
+  /// **'Please enter a valid email.'**
   String get invalidEmailError;
 
   /// No description provided for @emailInUseError.
   ///
   /// In en, this message translates to:
-  /// **'This email is already registered. Please log in.'**
+  /// **'This email is already registered. Please login.'**
   String get emailInUseError;
 
   /// No description provided for @weakPasswordError.
@@ -617,7 +617,7 @@ abstract class AppLocalizations {
   /// No description provided for @tooManyRequestsError.
   ///
   /// In en, this message translates to:
-  /// **'Too many attempts. Please wait a moment and try again.'**
+  /// **'Too many requests. Please wait a moment and try again.'**
   String get tooManyRequestsError;
 
   /// No description provided for @changePhoto.
@@ -653,7 +653,7 @@ abstract class AppLocalizations {
   /// No description provided for @proximityAlertsDesc.
   ///
   /// In en, this message translates to:
-  /// **'Notify when near safe stores'**
+  /// **'Alert when near safe stores'**
   String get proximityAlertsDesc;
 
   /// No description provided for @productRecalls.
@@ -695,7 +695,7 @@ abstract class AppLocalizations {
   /// No description provided for @noSavedItemsTitle.
   ///
   /// In en, this message translates to:
-  /// **'No saved items yet'**
+  /// **'No items saved yet'**
   String get noSavedItemsTitle;
 
   /// No description provided for @noSavedItemsDesc.
@@ -725,7 +725,7 @@ abstract class AppLocalizations {
   /// No description provided for @savedRestaurants.
   ///
   /// In en, this message translates to:
-  /// **'Favorite Stores'**
+  /// **'Saved Stores'**
   String get savedRestaurants;
 
   /// No description provided for @savedProducts.
@@ -737,13 +737,13 @@ abstract class AppLocalizations {
   /// No description provided for @noSavedRestaurants.
   ///
   /// In en, this message translates to:
-  /// **'No saved stores yet'**
+  /// **'No stores saved yet'**
   String get noSavedRestaurants;
 
   /// No description provided for @noSavedProducts.
   ///
   /// In en, this message translates to:
-  /// **'No saved products yet'**
+  /// **'No products saved yet'**
   String get noSavedProducts;
 
   /// No description provided for @storeDetails.
@@ -821,7 +821,7 @@ abstract class AppLocalizations {
   /// No description provided for @selectAppliedDesc.
   ///
   /// In en, this message translates to:
-  /// **'Select all that apply. This helps us filter safe food options for you.'**
+  /// **'Select all that apply. This helps us show safe food options for you.'**
   String get selectAppliedDesc;
 
   /// No description provided for @searchAllergies.
@@ -883,6 +883,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} verified items'**
   String verifiedItemsCount(int count);
+
+  /// No description provided for @productDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Details'**
+  String get productDetails;
+
+  /// No description provided for @freeFromIngredients.
+  ///
+  /// In en, this message translates to:
+  /// **'Free from following ingredients'**
+  String get freeFromIngredients;
+
+  /// No description provided for @aboutProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'About Product'**
+  String get aboutProduct;
+
+  /// No description provided for @certifiedOrganic.
+  ///
+  /// In en, this message translates to:
+  /// **'Certified Organic'**
+  String get certifiedOrganic;
+
+  /// No description provided for @kcal.
+  ///
+  /// In en, this message translates to:
+  /// **'kcal'**
+  String get kcal;
+
+  /// No description provided for @addToShoppingList.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to shopping list'**
+  String get addToShoppingList;
+
+  /// No description provided for @scanAnotherProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan another product'**
+  String get scanAnotherProduct;
+
+  /// No description provided for @certifiedSafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Certified Safe'**
+  String get certifiedSafe;
+
+  /// No description provided for @nutsFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Nuts free'**
+  String get nutsFree;
+
+  /// No description provided for @soyFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Soy free'**
+  String get soyFree;
+
+  /// No description provided for @category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get category;
 }
 
 class _AppLocalizationsDelegate

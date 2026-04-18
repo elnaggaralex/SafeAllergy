@@ -9,6 +9,7 @@ import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:safe_allergy/services/allergy_service.dart';
 import 'package:safe_allergy/services/preferences_service.dart';
 import 'package:safe_allergy/widgets/allergy_item_chip.dart';
+import 'package:safe_allergy/features/home/data/models/product_model.dart';
 
 class ScannerScreen extends StatefulWidget {
   const ScannerScreen({super.key});
@@ -522,7 +523,7 @@ class _ScannerScreenState extends State<ScannerScreen>
                           context,
                           MaterialPageRoute(
                             builder: (context) => ProductDetailsScreen(
-                              product: _detectedProduct!,
+                              product: ProductModel.fromOpenFoodFacts(_detectedProduct!),
                             ),
                           ),
                         );
@@ -737,7 +738,7 @@ class _ScannerScreenState extends State<ScannerScreen>
                                 context,
                                 MaterialPageRoute(
                                   builder: (context) => ProductDetailsScreen(
-                                    product: _detectedProduct!,
+                                    product: ProductModel.fromOpenFoodFacts(_detectedProduct!),
                                   ),
                                 ),
                               );

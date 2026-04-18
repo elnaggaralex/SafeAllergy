@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:openfoodfacts/openfoodfacts.dart' as off;
 import '../../domain/entities/product_entity.dart';
 
 class ProductModel extends ProductEntity {
@@ -9,6 +10,12 @@ class ProductModel extends ProductEntity {
     required super.barcode,
     super.imageUrl,
     super.tags = const [],
+    super.category,
+    super.description,
+    super.freeFrom = const [],
+    super.calories,
+    super.isOrganic = false,
+    super.isSafe = true,
   });
 
   factory ProductModel.fromFirestore(DocumentSnapshot doc) {
@@ -20,6 +27,32 @@ class ProductModel extends ProductEntity {
       barcode: data?['barcode'] as String? ?? '',
       imageUrl: data?['imageUrl'] as String?,
       tags: List<String>.from(data?['tags'] ?? []),
+      category: data?['category'] as String?,
+      description: data?['description'] as String?,
+      freeFrom: List<String>.from(data?['freeFrom'] ?? []),
+      calories: data?['calories'] as String?,
+      isOrganic: data?['isOrganic'] as bool? ?? false,
+      isSafe: data?['isSafe'] as bool? ?? true,
+    );
+  }
+
+  factory ProductModel.fromOpenFoodFacts(off.Product product) {
+    return ProductModel(
+      id: product.barcode ?? '',
+      name: product.productName ?? 'Unknown Product',
+      brand: product.brands ?? 'Unknown Brand',
+      barcode: product.barcode ?? '',
+      imageUrl: product.imageFrontUrl,
+      tags: product.allergens?.names ?? [],
+      category: product.categories,
+      description: product.ingredientsText,
+      calories: product.nutriments
+          ?.getValue(off.Nutrient.energyKCal, off.PerSize.oneHundredGrams)
+          ?.toInt()
+          .toString(),
+      // We'll trust our logic for isSafe elsewhere, or a default
+      isSafe: true,
+      isOrganic: product.labels?.contains('organic') ?? false,
     );
   }
 
@@ -30,6 +63,12 @@ class ProductModel extends ProductEntity {
       'barcode': barcode,
       if (imageUrl != null) 'imageUrl': imageUrl,
       'tags': tags,
+      if (category != null) 'category': category,
+      if (description != null) 'description': description,
+      'freeFrom': freeFrom,
+      if (calories != null) 'calories': calories,
+      'isOrganic': isOrganic,
+      'isSafe': isSafe,
     };
   }
 }
