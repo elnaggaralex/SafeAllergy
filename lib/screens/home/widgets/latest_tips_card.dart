@@ -51,11 +51,11 @@ class LatestTipsSection extends StatelessWidget {
                 if (state is ResourceLoaded) {
                   final resources = state.resources;
                   if (resources.isEmpty) {
-                    return const Center(
+                    return Center(
                       child: Padding(
                         padding: EdgeInsets.all(20.0),
                         child: Text(
-                          'No tips available',
+                          l10n.noResources,
                           style: TextStyle(color: Colors.grey),
                         ),
                       ),

@@ -53,7 +53,9 @@ class HomeHeader extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    l10n.helloName(displayName),
+                    (user == null || user.isAnonymous)
+                        ? l10n.guestGreeting
+                        : l10n.helloName(displayName),
                     style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,

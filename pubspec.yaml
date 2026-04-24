@@ -52,6 +52,7 @@ dependencies:
   flutter_bloc: ^9.1.1
   get_it: ^9.2.1
   equatable: ^2.0.8
+  share_plus: ^13.1.0
 
 flutter_launcher_icons:
   android: "ic_launcher"

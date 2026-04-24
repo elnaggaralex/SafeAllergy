@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/features/home/domain/entities/store_entity.dart';
 import 'package:safe_allergy/features/home/domain/entities/menu_item_entity.dart';
@@ -16,6 +18,49 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
   final FirestoreService _firestoreService = FirestoreService();
   static const _primary = Color(0xFF13EC5B);
   static const _lightBg = Color(0xFFF9FAFB);
+  late Stream<List<MenuItemEntity>> _menuStream;
+
+  @override
+  void initState() {
+    super.initState();
+    _menuStream = _firestoreService.getMenuItems(widget.store.id);
+  }
+
+  Future<void> _launchUrl(String url, {LaunchMode mode = LaunchMode.platformDefault}) async {
+    final uri = Uri.tryParse(url);
+    if (uri != null && await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: mode);
+    }
+  }
+
+  void _shareStore() {
+    final shareText = '${widget.store.title}\n'
+        '${widget.store.description ?? ""}\n'
+        '${widget.store.address ?? ""}\n'
+        '${widget.store.phone ?? ""}';
+    final box = context.findRenderObject() as RenderBox?;
+    SharePlus.instance.share(
+      ShareParams(
+        text: shareText.trim(),
+        sharePositionOrigin: box != null ? box.localToGlobal(Offset.zero) & box.size : null,
+      ),
+    );
+  }
+
+  IconData _getSocialIcon(String key) {
+    switch (key.toLowerCase()) {
+      case 'facebook':
+        return Icons.facebook;
+      case 'instagram':
+        return Icons.camera_alt;
+      case 'youtube':
+        return Icons.play_circle_fill;
+      case 'tiktok':
+        return Icons.music_note;
+      default:
+        return Icons.language;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +94,7 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
                   backgroundColor: Colors.white,
                   child: IconButton(
                     icon: const Icon(Icons.share_outlined, color: Colors.black, size: 20),
-                    onPressed: () {},
+                    onPressed: _shareStore,
                   ),
                 ),
               ),
@@ -114,38 +159,53 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
                   const SizedBox(height: 16),
 
                   // Phone
-                  _buildIconRow(
-                    Icons.phone,
-                    widget.store.phone ?? '6789 345 12 966+',
-                    _primary,
+                  InkWell(
+                    onTap: widget.store.phone != null 
+                        ? () => _launchUrl('tel:${widget.store.phone}')
+                        : null,
+                    borderRadius: BorderRadius.circular(8),
+                    child: _buildIconRow(
+                      Icons.phone,
+                      widget.store.phone ?? '6789 345 12 966+',
+                      _primary,
+                    ),
                   ),
                   const SizedBox(height: 24),
 
                   // Social Media
-                  Row(
-                    children: [
-                      Text(
-                        l10n.followUs,
-                        style: TextStyle(color: Colors.grey.shade500, fontWeight: FontWeight.bold),
-                      ),
-                      const Spacer(),
-                      _buildSocialIcon(Icons.facebook),
-                      const SizedBox(width: 12),
-                      _buildSocialIcon(Icons.camera_alt), // Instagram placeholder
-                      const SizedBox(width: 12),
-                      _buildSocialIcon(Icons.play_circle_fill), // YouTube placeholder
-                      const SizedBox(width: 12),
-                      _buildSocialIcon(Icons.circle_outlined), // TikTok/Other placeholder
-                    ],
-                  ),
-                  const SizedBox(height: 24),
+                  if (widget.store.socialLinks != null && widget.store.socialLinks!.isNotEmpty) ...[
+                    Row(
+                      children: [
+                        Text(
+                          l10n.followUs,
+                          style: TextStyle(color: Colors.grey.shade500, fontWeight: FontWeight.bold),
+                        ),
+                        const Spacer(),
+                        ...widget.store.socialLinks!.entries.map((entry) => Padding(
+                          padding: const EdgeInsets.only(left: 12.0),
+                          child: InkWell(
+                            onTap: () => _launchUrl(entry.value, mode: LaunchMode.externalApplication),
+                            borderRadius: BorderRadius.circular(20),
+                            child: _buildSocialIcon(_getSocialIcon(entry.key)),
+                          ),
+                        )),
+                      ],
+                    ),
+                    const SizedBox(height: 24),
+                  ],
 
                   // Directions Button
                   SizedBox(
                     width: double.infinity,
                     height: 56,
                     child: ElevatedButton.icon(
-                      onPressed: () {},
+                      onPressed: () {
+                        final address = widget.store.address ?? widget.store.title;
+                        _launchUrl(
+                          'https://www.google.com/maps/dir/?api=1&destination=${Uri.encodeComponent(address)}',
+                          mode: LaunchMode.externalApplication,
+                        );
+                      },
                       icon: const Icon(Icons.near_me_outlined),
                       label: Text(
                         l10n.directionsGoogleMaps,
@@ -191,13 +251,19 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
                       color: _primary.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: Text(
-                      l10n.verifiedItemsCount(12),
-                      style: const TextStyle(
-                        color: Color(0xFF0DAB41),
-                        fontWeight: FontWeight.bold,
-                        fontSize: 13,
-                      ),
+                    child: StreamBuilder<List<MenuItemEntity>>(
+                      stream: _menuStream,
+                      builder: (context, snapshot) {
+                        final count = snapshot.data?.length ?? 0;
+                        return Text(
+                          l10n.verifiedItemsCount(count),
+                          style: const TextStyle(
+                            color: Color(0xFF0DAB41),
+                            fontWeight: FontWeight.bold,
+                            fontSize: 13,
+                          ),
+                        );
+                      }
                     ),
                   ),
                 ],
@@ -207,7 +273,7 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
 
           // Menu Items List
           StreamBuilder<List<MenuItemEntity>>(
-            stream: _firestoreService.getMenuItems(widget.store.id),
+            stream: _menuStream,
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return const SliverToBoxAdapter(
@@ -219,10 +285,13 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
               }
               final items = snapshot.data ?? [];
               if (items.isEmpty) {
-                return const SliverToBoxAdapter(
+                return SliverToBoxAdapter(
                   child: Center(child: Padding(
-                    padding: EdgeInsets.all(40.0),
-                    child: Text('No menu items found.'),
+                    padding: const EdgeInsets.all(40.0),
+                    child: Text(
+                      l10n.noProducts,
+                      style: const TextStyle(color: Colors.grey),
+                    ),
                   )),
                 );
               }

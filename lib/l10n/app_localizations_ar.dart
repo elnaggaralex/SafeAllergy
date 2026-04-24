@@ -13,8 +13,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String helloName(Object name) {
-    return 'مرحباً $name!';
+    return 'أهلاً $name';
   }
+
+  @override
+  String get guestGreeting => 'أهلا بالضيف';
 
   @override
   String profileSafePercentage(Object percentage) {
@@ -71,7 +74,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get seeAll => 'عرض الكل';
 
   @override
-  String get latestTips => 'أحدث النصائح';
+  String get latestTips => 'المصادر';
+
+  @override
+  String get noResources => 'لا يوجد مصادر حاليا';
 
   @override
   String get home => 'الرئيسية';
@@ -464,4 +470,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get viewStore => 'عرض المتجر';
+
+  @override
+  String get noProducts => 'لا يوجد منتجات حالياً';
 }

@@ -1,6 +1,7 @@
 {
     "appTitle": "سيف فود",
-    "helloName": "مرحباً {name}!",
+    "helloName": "أهلاً {name}",
+    "guestGreeting": "أهلا بالضيف",
     "profileSafePercentage": "ملفك الشخصي آمن بنسبة {percentage}%",
     "scanNow": "امسح الآن",
     "scanNowDesc": "تحقق فوراً مما إذا كان المنتج آمناً لحالة الحساسية لديك.",
@@ -18,7 +19,8 @@
     "add": "إضافة",
     "recommendedForYou": "موصى به لك",
     "seeAll": "عرض الكل",
-    "latestTips": "أحدث النصائح",
+    "latestTips": "المصادر",
+    "noResources": "لا يوجد مصادر حاليا",
     "home": "الرئيسية",
     "discover": "اكتشف",
     "saved": "المحفوظات",
@@ -158,5 +160,6 @@
     "soyFree": "خالٍ من الصويا",
     "category": "الفئة",
     "availableAt": "متوفر في",
-    "viewStore": "عرض المتجر"
+    "viewStore": "عرض المتجر",
+    "noProducts": "لا يوجد منتجات حالياً"
 }

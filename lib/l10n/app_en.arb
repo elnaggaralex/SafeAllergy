@@ -1,6 +1,7 @@
 {
     "appTitle": "SafeFood",
-    "helloName": "Hello {name}!",
+    "helloName": "Hello {name}",
+    "guestGreeting": "Welcome Guest",
     "profileSafePercentage": "Your profile is {percentage}% safe",
     "scanNow": "Scan Now",
     "scanNowDesc": "Instantly check if a product is safe for your allergy profile.",
@@ -18,7 +19,8 @@
     "add": "Add",
     "recommendedForYou": "Recommended for you",
     "seeAll": "See All",
-    "latestTips": "Latest Tips",
+    "latestTips": "Resources",
+    "noResources": "No resources available currently",
     "home": "Home",
     "discover": "Discover",
     "saved": "Saved",
@@ -158,5 +160,6 @@
     "soyFree": "Soy free",
     "category": "Category",
     "availableAt": "Available at",
-    "viewStore": "View Store"
+    "viewStore": "View Store",
+    "noProducts": "No products currently"
 }

@@ -13,8 +13,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String helloName(Object name) {
-    return 'Hello $name!';
+    return 'Hello $name';
   }
+
+  @override
+  String get guestGreeting => 'Welcome Guest';
 
   @override
   String profileSafePercentage(Object percentage) {
@@ -71,7 +74,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get seeAll => 'See All';
 
   @override
-  String get latestTips => 'Latest Tips';
+  String get latestTips => 'Resources';
+
+  @override
+  String get noResources => 'No resources available currently';
 
   @override
   String get home => 'Home';
@@ -464,4 +470,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get viewStore => 'View Store';
+
+  @override
+  String get noProducts => 'No products currently';
 }

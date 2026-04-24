@@ -107,8 +107,14 @@ abstract class AppLocalizations {
   /// No description provided for @helloName.
   ///
   /// In en, this message translates to:
-  /// **'Hello {name}!'**
+  /// **'Hello {name}'**
   String helloName(Object name);
+
+  /// No description provided for @guestGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome Guest'**
+  String get guestGreeting;
 
   /// No description provided for @profileSafePercentage.
   ///
@@ -215,8 +221,14 @@ abstract class AppLocalizations {
   /// No description provided for @latestTips.
   ///
   /// In en, this message translates to:
-  /// **'Latest Tips'**
+  /// **'Resources'**
   String get latestTips;
+
+  /// No description provided for @noResources.
+  ///
+  /// In en, this message translates to:
+  /// **'No resources available currently'**
+  String get noResources;
 
   /// No description provided for @home.
   ///
@@ -961,6 +973,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View Store'**
   String get viewStore;
+
+  /// No description provided for @noProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'No products currently'**
+  String get noProducts;
 }
 
 class _AppLocalizationsDelegate
