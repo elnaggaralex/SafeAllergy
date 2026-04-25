@@ -199,10 +199,13 @@ class _StoreCard extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 4),
-                  Text(
-                    store.subtitle,
-                    style: TextStyle(fontSize: 12, color: Colors.grey[600]),
-                  ),
+                  if (store.description != null)
+                    Text(
+                      store.description!,
+                      style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   const SizedBox(height: 6),
                   Row(
                     children: [
@@ -214,11 +217,6 @@ class _StoreCard extends StatelessWidget {
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
                         ),
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        store.reviews,
-                        style: const TextStyle(fontSize: 11, color: Colors.grey),
                       ),
                     ],
                   ),

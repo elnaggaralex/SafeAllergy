@@ -24,7 +24,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   Future<void> _toggleSaveRestaurant(StoreEntity store) async {
     final r = SavedStore(
       title: store.title,
-      subtitle: '${store.subtitle} • ${store.distance}',
+      description: store.description ?? "",
       rating: store.rating,
       distance: store.distance,
     );
@@ -270,14 +270,6 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                         style: TextStyle(
                           color: Colors.grey.shade600,
                           fontSize: 13,
-                        ),
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        store.reviews,
-                        style: TextStyle(
-                          color: Colors.grey.shade600,
-                          fontSize: 12,
                         ),
                       ),
                       Text(

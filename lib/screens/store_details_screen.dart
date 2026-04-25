@@ -200,9 +200,11 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
                     height: 56,
                     child: ElevatedButton.icon(
                       onPressed: () {
-                        final address = widget.store.address ?? widget.store.title;
+                        final destination = (widget.store.latitude != null && widget.store.longitude != null)
+                            ? '${widget.store.latitude},${widget.store.longitude}'
+                            : (widget.store.address ?? widget.store.title);
                         _launchUrl(
-                          'https://www.google.com/maps/dir/?api=1&destination=${Uri.encodeComponent(address)}',
+                          'https://www.google.com/maps/dir/?api=1&destination=${Uri.encodeComponent(destination)}',
                           mode: LaunchMode.externalApplication,
                         );
                       },

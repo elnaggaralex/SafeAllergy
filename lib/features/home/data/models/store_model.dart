@@ -5,9 +5,7 @@ class StoreModel extends StoreEntity {
   const StoreModel({
     required super.id,
     required super.title,
-    required super.subtitle,
     required super.rating,
-    required super.reviews,
     required super.distance,
     super.imageUrl,
     super.isVerified = true,
@@ -15,6 +13,8 @@ class StoreModel extends StoreEntity {
     super.description,
     super.phone,
     super.socialLinks,
+    super.latitude,
+    super.longitude,
   });
 
   factory StoreModel.fromFirestore(DocumentSnapshot doc) {
@@ -22,9 +22,7 @@ class StoreModel extends StoreEntity {
     return StoreModel(
       id: doc.id,
       title: data?['title'] as String? ?? '',
-      subtitle: data?['subtitle'] as String? ?? '',
       rating: data?['rating'] as String? ?? '0.0',
-      reviews: data?['reviews'] as String? ?? '(0 reviews)',
       distance: data?['distance'] as String? ?? '0.0 mi',
       imageUrl: data?['imageUrl'] as String?,
       isVerified: data?['isVerified'] as bool? ?? true,
@@ -34,15 +32,15 @@ class StoreModel extends StoreEntity {
       socialLinks: (data?['socialLinks'] as Map?)?.map(
         (key, value) => MapEntry(key.toString(), value.toString()),
       ),
+      latitude: (data?['latitude'] as num?)?.toDouble(),
+      longitude: (data?['longitude'] as num?)?.toDouble(),
     );
   }
 
   Map<String, dynamic> toFirestore() {
     return {
       'title': title,
-      'subtitle': subtitle,
       'rating': rating,
-      'reviews': reviews,
       'distance': distance,
       if (imageUrl != null) 'imageUrl': imageUrl,
       'isVerified': isVerified,
@@ -50,6 +48,8 @@ class StoreModel extends StoreEntity {
       if (description != null) 'description': description,
       if (phone != null) 'phone': phone,
       if (socialLinks != null) 'socialLinks': socialLinks,
+      if (latitude != null) 'latitude': latitude,
+      if (longitude != null) 'longitude': longitude,
     };
   }
 }

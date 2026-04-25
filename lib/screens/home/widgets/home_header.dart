@@ -28,7 +28,9 @@ class HomeHeader extends StatelessWidget {
               height: 48,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: const Color(0xFF13EC5B), width: 2),
+                border: (user == null || user.isAnonymous)
+                    ? null
+                    : Border.all(color: const Color(0xFF13EC5B), width: 2),
               ),
               child: ClipOval(
                 child: (user == null || user.isAnonymous)

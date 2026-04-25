@@ -112,8 +112,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     height: 100,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      border: Border.all(color: Colors.white, width: 4),
-                      color: const Color(0xFFD4E7D6),
+                      border: (user == null || user.isAnonymous)
+                          ? null
+                          : Border.all(color: Colors.white, width: 4),
+                      color: (user == null || user.isAnonymous)
+                          ? Colors.transparent
+                          : const Color(0xFFD4E7D6),
                     ),
                     child: ClipOval(
                       child: (user == null || user.isAnonymous)

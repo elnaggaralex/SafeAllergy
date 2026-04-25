@@ -201,8 +201,10 @@ class _SavedScreenState extends State<SavedScreen> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    r.subtitle,
+                    r.description,
                     style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 6),
                   const Row(

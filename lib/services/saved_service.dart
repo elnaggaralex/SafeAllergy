@@ -4,20 +4,20 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Represents a saved store.
 class SavedStore {
   final String title;
-  final String subtitle; // e.g. "صحي، نباتي • 4.5 كم"
+  final String description; // e.g. "نحن نقدم تجربة طعام إيطالية أصيلة..."
   final String rating;
   final String distance;
 
   const SavedStore({
     required this.title,
-    required this.subtitle,
+    required this.description,
     required this.rating,
     required this.distance,
   });
 
   Map<String, dynamic> toJson() => {
         'title': title,
-        'subtitle': subtitle,
+        'description': description,
         'rating': rating,
         'distance': distance,
       };
@@ -25,7 +25,7 @@ class SavedStore {
   factory SavedStore.fromJson(Map<String, dynamic> json) =>
       SavedStore(
         title: json['title'] as String,
-        subtitle: json['subtitle'] as String,
+        description: (json['description'] ?? json['subtitle'] ?? '') as String,
         rating: json['rating'] as String,
         distance: json['distance'] as String,
       );
