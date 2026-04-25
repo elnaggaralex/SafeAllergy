@@ -5,7 +5,7 @@ class StoreEntity extends Equatable {
   final String title;
   final String rating;
   final String? imageUrl;
-  final String? address;
+  final List<String>? addresses;
   final String? description;
   final String? phone;
   final Map<String, String>? socialLinks;
@@ -17,7 +17,7 @@ class StoreEntity extends Equatable {
     required this.title,
     required this.rating,
     this.imageUrl,
-    this.address,
+    this.addresses,
     this.description,
     this.phone,
     this.socialLinks,
@@ -31,7 +31,7 @@ class StoreEntity extends Equatable {
         title,
         rating,
         imageUrl,
-        address,
+        addresses,
         description,
         phone,
         socialLinks,

@@ -7,7 +7,7 @@ class StoreModel extends StoreEntity {
     required super.title,
     required super.rating,
     super.imageUrl,
-    super.address,
+    super.addresses,
     super.description,
     super.phone,
     super.socialLinks,
@@ -22,7 +22,8 @@ class StoreModel extends StoreEntity {
       title: data?['title'] as String? ?? '',
       rating: data?['rating'] as String? ?? '0.0',
       imageUrl: data?['imageUrl'] as String?,
-      address: data?['address'] as String?,
+      addresses: (data?['addresses'] as List?)?.map((e) => e.toString()).toList() ?? 
+                (data?['address'] != null ? [data!['address'].toString()] : null),
       description: data?['description'] as String?,
       phone: data?['phone'] as String?,
       socialLinks: (data?['socialLinks'] as Map?)?.map(
@@ -38,7 +39,7 @@ class StoreModel extends StoreEntity {
       'title': title,
       'rating': rating,
       if (imageUrl != null) 'imageUrl': imageUrl,
-      if (address != null) 'address': address,
+      if (addresses != null) 'addresses': addresses,
       if (description != null) 'description': description,
       if (phone != null) 'phone': phone,
       if (socialLinks != null) 'socialLinks': socialLinks,

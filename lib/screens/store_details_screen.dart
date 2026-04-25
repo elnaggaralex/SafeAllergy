@@ -34,9 +34,10 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
   }
 
   void _shareStore() {
+    final addressesText = widget.store.addresses?.join(', ') ?? "";
     final shareText = '${widget.store.title}\n'
         '${widget.store.description ?? ""}\n'
-        '${widget.store.address ?? ""}\n'
+        '$addressesText\n'
         '${widget.store.phone ?? ""}';
     final box = context.findRenderObject() as RenderBox?;
     SharePlus.instance.share(
@@ -149,11 +150,21 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
                   const SizedBox(height: 24),
 
                   // Address
-                  _buildIconRow(
-                    Icons.location_on,
-                    widget.store.address ?? '123 شارع السلام، مدينة الغذاء، الطابق الأرضي',
-                    _primary,
-                  ),
+                  if (widget.store.addresses != null && widget.store.addresses!.isNotEmpty)
+                    ...widget.store.addresses!.map((address) => Padding(
+                      padding: const EdgeInsets.only(bottom: 12.0),
+                      child: _buildIconRow(
+                        Icons.location_on,
+                        address,
+                        _primary,
+                      ),
+                    ))
+                  else
+                    _buildIconRow(
+                      Icons.location_on,
+                      '123 شارع السلام، مدينة الغذاء، الطابق الأرضي',
+                      _primary,
+                    ),
                   const SizedBox(height: 16),
 
                   // Phone
@@ -200,7 +211,7 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
                       onPressed: () {
                         final destination = (widget.store.latitude != null && widget.store.longitude != null)
                             ? '${widget.store.latitude},${widget.store.longitude}'
-                            : (widget.store.address ?? widget.store.title);
+                            : (widget.store.addresses?.firstOrNull ?? widget.store.title);
                         _launchUrl(
                           'https://www.google.com/maps/dir/?api=1&destination=${Uri.encodeComponent(destination)}',
                           mode: LaunchMode.externalApplication,
