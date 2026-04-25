@@ -132,8 +132,6 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 8),
-                      const Icon(Icons.verified, color: _primary, size: 28),
                     ],
                   ),
                   const SizedBox(height: 12),

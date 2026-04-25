@@ -26,7 +26,6 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       title: store.title,
       description: store.description ?? "",
       rating: store.rating,
-      distance: store.distance,
     );
     await SavedService.toggleStore(r);
     if (mounted) setState(() {});
@@ -234,23 +233,6 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Badge
-                  if (store.isVerified)
-                    Row(
-                      children: [
-                        const Icon(Icons.verified, color: _primary, size: 14),
-                        const SizedBox(width: 4),
-                        Text(
-                          l10n.safeFoodVerified,
-                          style: const TextStyle(
-                            color: _primary,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 10,
-                            letterSpacing: 0.5,
-                          ),
-                        ),
-                      ],
-                    ),
                   const SizedBox(height: 8),
                   Text(
                     title,
@@ -267,13 +249,6 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                       const SizedBox(width: 4),
                       Text(
                         store.rating,
-                        style: TextStyle(
-                          color: Colors.grey.shade600,
-                          fontSize: 13,
-                        ),
-                      ),
-                      Text(
-                        ' • ${store.distance}',
                         style: TextStyle(
                           color: Colors.grey.shade600,
                           fontSize: 13,

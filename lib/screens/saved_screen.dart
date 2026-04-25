@@ -206,21 +206,6 @@ class _SavedScreenState extends State<SavedScreen> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(height: 6),
-                  const Row(
-                    children: [
-                      Icon(Icons.verified, color: _primary, size: 13),
-                      SizedBox(width: 4),
-                      Text(
-                        'معتمد آمن',
-                        style: TextStyle(
-                          color: _primary,
-                          fontSize: 11,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
                 ],
               ),
             ),

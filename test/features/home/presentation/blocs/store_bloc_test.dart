@@ -24,11 +24,7 @@ void main() {
     StoreEntity(
       id: '1',
       title: 'Store 1',
-      subtitle: 'Sub 1',
       rating: '4.5',
-      reviews: '10 reviews',
-      distance: '1.0 km',
-      isVerified: true,
     ),
   ];
 

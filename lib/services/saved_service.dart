@@ -6,20 +6,17 @@ class SavedStore {
   final String title;
   final String description; // e.g. "نحن نقدم تجربة طعام إيطالية أصيلة..."
   final String rating;
-  final String distance;
 
   const SavedStore({
     required this.title,
     required this.description,
     required this.rating,
-    required this.distance,
   });
 
   Map<String, dynamic> toJson() => {
         'title': title,
         'description': description,
         'rating': rating,
-        'distance': distance,
       };
 
   factory SavedStore.fromJson(Map<String, dynamic> json) =>
@@ -27,7 +24,6 @@ class SavedStore {
         title: json['title'] as String,
         description: (json['description'] ?? json['subtitle'] ?? '') as String,
         rating: json['rating'] as String,
-        distance: json['distance'] as String,
       );
 }
 
