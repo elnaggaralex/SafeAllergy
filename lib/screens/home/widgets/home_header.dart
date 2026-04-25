@@ -31,20 +31,25 @@ class HomeHeader extends StatelessWidget {
                 border: Border.all(color: const Color(0xFF13EC5B), width: 2),
               ),
               child: ClipOval(
-                child: photoUrl != null
-                    ? Image.network(photoUrl, fit: BoxFit.cover)
-                    : Container(
-                        color: const Color(0xFFD4E7D6),
-                        alignment: Alignment.center,
-                        child: Text(
-                          displayName[0].toUpperCase(),
-                          style: const TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                            color: Color(0xFF13EC5B),
+                child: (user == null || user.isAnonymous)
+                    ? Image.asset(
+                        'assets/images/not_logged_in_icon.png',
+                        fit: BoxFit.cover,
+                      )
+                    : photoUrl != null
+                        ? Image.network(photoUrl, fit: BoxFit.cover)
+                        : Container(
+                            color: const Color(0xFFD4E7D6),
+                            alignment: Alignment.center,
+                            child: Text(
+                              displayName[0].toUpperCase(),
+                              style: const TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF13EC5B),
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
               ),
             ),
             const SizedBox(width: 12),

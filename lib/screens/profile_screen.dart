@@ -116,12 +116,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       color: const Color(0xFFD4E7D6),
                     ),
                     child: ClipOval(
-                      child: photoUrl != null
-                          ? Image.network(photoUrl, fit: BoxFit.cover)
-                          : Image.asset(
-                              'assets/images/app_icon.png',
+                      child: (user == null || user.isAnonymous)
+                          ? Image.asset(
+                              'assets/images/not_logged_in_icon.png',
                               fit: BoxFit.cover,
-                            ),
+                            )
+                          : photoUrl != null
+                              ? Image.network(photoUrl, fit: BoxFit.cover)
+                              : Image.asset(
+                                  'assets/images/app_icon.png',
+                                  fit: BoxFit.cover,
+                                ),
                     ),
                   ),
                   Container(
