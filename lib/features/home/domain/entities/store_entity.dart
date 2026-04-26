@@ -1,16 +1,30 @@
 import 'package:equatable/equatable.dart';
 
+class StoreAddressEntity extends Equatable {
+  final String description;
+  final double latitude;
+  final double longitude;
+
+  const StoreAddressEntity({
+    required this.description,
+    required this.latitude,
+    required this.longitude,
+  });
+
+  @override
+  List<Object?> get props => [description, latitude, longitude];
+}
+
+
 class StoreEntity extends Equatable {
   final String id;
   final String title;
   final String rating;
   final String? imageUrl;
-  final List<String>? addresses;
+  final List<StoreAddressEntity>? addresses;
   final String? description;
   final String? phone;
   final Map<String, String>? socialLinks;
-  final double? latitude;
-  final double? longitude;
 
   const StoreEntity({
     required this.id,
@@ -21,8 +35,6 @@ class StoreEntity extends Equatable {
     this.description,
     this.phone,
     this.socialLinks,
-    this.latitude,
-    this.longitude,
   });
 
   @override
@@ -35,7 +47,5 @@ class StoreEntity extends Equatable {
         description,
         phone,
         socialLinks,
-        latitude,
-        longitude,
       ];
 }

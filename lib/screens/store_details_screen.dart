@@ -19,6 +19,7 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
   static const _primary = Color(0xFF13EC5B);
   static const _lightBg = Color(0xFFF9FAFB);
   late Stream<List<MenuItemEntity>> _menuStream;
+  bool _isAddressesExpanded = false;
 
   @override
   void initState() {
@@ -34,7 +35,7 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
   }
 
   void _shareStore() {
-    final addressesText = widget.store.addresses?.join(', ') ?? "";
+    final addressesText = widget.store.addresses?.map((a) => a.description).join(', ') ?? "";
     final shareText = '${widget.store.title}\n'
         '${widget.store.description ?? ""}\n'
         '$addressesText\n'
@@ -151,19 +152,73 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
 
                   // Address
                   if (widget.store.addresses != null && widget.store.addresses!.isNotEmpty)
-                    ...widget.store.addresses!.map((address) => Padding(
-                      padding: const EdgeInsets.only(bottom: 12.0),
-                      child: _buildIconRow(
-                        Icons.location_on,
-                        address,
-                        _primary,
-                      ),
-                    ))
-                  else
-                    _buildIconRow(
-                      Icons.location_on,
-                      '123 شارع السلام، مدينة الغذاء، الطابق الأرضي',
-                      _primary,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        InkWell(
+                          onTap: () {
+                            setState(() {
+                              _isAddressesExpanded = !_isAddressesExpanded;
+                            });
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 8.0),
+                            child: Row(
+                              children: [
+                                Text(
+                                  l10n.branchesAddresses,
+                                  style: const TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                const Spacer(),
+                                Icon(
+                                  _isAddressesExpanded
+                                      ? Icons.keyboard_arrow_up
+                                      : Icons.keyboard_arrow_down,
+                                  color: Colors.grey.shade600,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        if (_isAddressesExpanded) ...[
+                          const SizedBox(height: 12),
+                          ...widget.store.addresses!.map((address) => Padding(
+                            padding: const EdgeInsets.only(bottom: 12.0),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Icon(Icons.location_on, color: _primary, size: 24),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(top: 2.0),
+                                    child: Text(
+                                      address.description,
+                                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                IconButton(
+                                  padding: EdgeInsets.zero,
+                                  constraints: const BoxConstraints(),
+                                  icon: const Icon(Icons.directions, color: Colors.blue, size: 26),
+                                  onPressed: () {
+                                    final destination = '${address.latitude},${address.longitude}';
+                                    _launchUrl(
+                                      'https://www.google.com/maps/dir/?api=1&destination=${Uri.encodeComponent(destination)}',
+                                      mode: LaunchMode.externalApplication,
+                                    );
+                                  },
+                                )
+                              ],
+                            ),
+                          )),
+                        ],
+                      ],
                     ),
                   const SizedBox(height: 16),
 
@@ -203,35 +258,7 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
                     const SizedBox(height: 24),
                   ],
 
-                  // Directions Button
-                  SizedBox(
-                    width: double.infinity,
-                    height: 56,
-                    child: ElevatedButton.icon(
-                      onPressed: () {
-                        final destination = (widget.store.latitude != null && widget.store.longitude != null)
-                            ? '${widget.store.latitude},${widget.store.longitude}'
-                            : (widget.store.addresses?.firstOrNull ?? widget.store.title);
-                        _launchUrl(
-                          'https://www.google.com/maps/dir/?api=1&destination=${Uri.encodeComponent(destination)}',
-                          mode: LaunchMode.externalApplication,
-                        );
-                      },
-                      icon: const Icon(Icons.near_me_outlined),
-                      label: Text(
-                        l10n.directionsGoogleMaps,
-                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                      ),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: _primary,
-                        foregroundColor: Colors.white,
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                      ),
-                    ),
-                  ),
+                  // Directions removed
                 ],
               ),
             ),

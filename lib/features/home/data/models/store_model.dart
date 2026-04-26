@@ -11,8 +11,6 @@ class StoreModel extends StoreEntity {
     super.description,
     super.phone,
     super.socialLinks,
-    super.latitude,
-    super.longitude,
   });
 
   factory StoreModel.fromFirestore(DocumentSnapshot doc) {
@@ -22,16 +20,54 @@ class StoreModel extends StoreEntity {
       title: data?['title'] as String? ?? '',
       rating: data?['rating'] as String? ?? '0.0',
       imageUrl: data?['imageUrl'] as String?,
-      addresses: (data?['addresses'] as List?)?.map((e) => e.toString()).toList() ?? 
-                (data?['address'] != null ? [data!['address'].toString()] : null),
+      addresses: _parseAddresses(data),
       description: data?['description'] as String?,
       phone: data?['phone'] as String?,
       socialLinks: (data?['socialLinks'] as Map?)?.map(
         (key, value) => MapEntry(key.toString(), value.toString()),
       ),
-      latitude: (data?['latitude'] as num?)?.toDouble(),
-      longitude: (data?['longitude'] as num?)?.toDouble(),
     );
+  }
+
+  static List<StoreAddressEntity>? _parseAddresses(Map<String, dynamic>? data) {
+    if (data == null) return null;
+    
+    // Check if it's a list of objects (the new format)
+    if (data['addresses'] is List) {
+      final list = data['addresses'] as List;
+      if (list.isNotEmpty && list.first is Map) {
+        return list.map((e) {
+          final map = e as Map<String, dynamic>;
+          return StoreAddressEntity(
+            description: map['description'] as String? ?? '',
+            latitude: (map['latitude'] as num?)?.toDouble() ?? 0.0,
+            longitude: (map['longitude'] as num?)?.toDouble() ?? 0.0,
+          );
+        }).toList();
+      } else if (list.isNotEmpty && list.first is String) {
+        // Fallback for old list of strings format
+        return list.map((e) {
+          return StoreAddressEntity(
+            description: e.toString(),
+            latitude: (data['latitude'] as num?)?.toDouble() ?? 0.0,
+            longitude: (data['longitude'] as num?)?.toDouble() ?? 0.0,
+          );
+        }).toList();
+      }
+    }
+    
+    // Fallback for very old single address format
+    if (data['address'] != null) {
+      return [
+        StoreAddressEntity(
+          description: data['address'].toString(),
+          latitude: (data['latitude'] as num?)?.toDouble() ?? 0.0,
+          longitude: (data['longitude'] as num?)?.toDouble() ?? 0.0,
+        )
+      ];
+    }
+
+    return null;
   }
 
   Map<String, dynamic> toFirestore() {
@@ -39,12 +75,14 @@ class StoreModel extends StoreEntity {
       'title': title,
       'rating': rating,
       if (imageUrl != null) 'imageUrl': imageUrl,
-      if (addresses != null) 'addresses': addresses,
+      if (addresses != null) 'addresses': addresses?.map((a) => {
+        'description': a.description,
+        'latitude': a.latitude,
+        'longitude': a.longitude,
+      }).toList(),
       if (description != null) 'description': description,
       if (phone != null) 'phone': phone,
       if (socialLinks != null) 'socialLinks': socialLinks,
-      if (latitude != null) 'latitude': latitude,
-      if (longitude != null) 'longitude': longitude,
     };
   }
 }

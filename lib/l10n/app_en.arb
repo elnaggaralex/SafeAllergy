@@ -161,5 +161,6 @@
     "category": "Category",
     "availableAt": "Available at",
     "viewStore": "View Store",
-    "noProducts": "No products currently"
+    "noProducts": "No products currently",
+    "branchesAddresses": "Branches Addresses"
 }

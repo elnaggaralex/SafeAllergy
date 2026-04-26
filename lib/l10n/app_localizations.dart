@@ -979,6 +979,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No products currently'**
   String get noProducts;
+
+  /// No description provided for @branchesAddresses.
+  ///
+  /// In en, this message translates to:
+  /// **'Branches Addresses'**
+  String get branchesAddresses;
 }
 
 class _AppLocalizationsDelegate

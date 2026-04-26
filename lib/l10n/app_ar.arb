@@ -161,5 +161,6 @@
     "category": "الفئة",
     "availableAt": "متوفر في",
     "viewStore": "عرض المتجر",
-    "noProducts": "لا يوجد منتجات حالياً"
+    "noProducts": "لا يوجد منتجات حالياً",
+    "branchesAddresses": "عناوين الفروع"
 }

@@ -473,4 +473,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noProducts => 'لا يوجد منتجات حالياً';
+
+  @override
+  String get branchesAddresses => 'عناوين الفروع';
 }

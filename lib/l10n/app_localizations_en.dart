@@ -473,4 +473,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noProducts => 'No products currently';
+
+  @override
+  String get branchesAddresses => 'Branches Addresses';
 }
