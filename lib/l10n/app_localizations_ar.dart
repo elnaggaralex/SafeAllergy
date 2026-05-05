@@ -476,4 +476,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get branchesAddresses => 'عناوين الفروع';
+
+  @override
+  String get education => 'ثقافة صحية';
+
+  @override
+  String get readArticle => 'اقرأ المقال';
 }

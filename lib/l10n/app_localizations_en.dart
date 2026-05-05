@@ -476,4 +476,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get branchesAddresses => 'Branches Addresses';
+
+  @override
+  String get education => 'EDUCATION';
+
+  @override
+  String get readArticle => 'Read Article';
 }

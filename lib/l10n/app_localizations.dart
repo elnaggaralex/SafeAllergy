@@ -985,6 +985,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Branches Addresses'**
   String get branchesAddresses;
+
+  /// No description provided for @education.
+  ///
+  /// In en, this message translates to:
+  /// **'EDUCATION'**
+  String get education;
+
+  /// No description provided for @readArticle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read Article'**
+  String get readArticle;
 }
 
 class _AppLocalizationsDelegate

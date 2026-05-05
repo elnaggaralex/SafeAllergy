@@ -94,6 +94,7 @@ class _ResourceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -141,9 +142,9 @@ class _ResourceCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'EDUCATION',
-                    style: TextStyle(
+                  Text(
+                    l10n.education,
+                    style: const TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 1.5,
@@ -167,16 +168,16 @@ class _ResourceCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   Row(
-                    children: const [
+                    children: [
                       Text(
-                        'Read Article',
-                        style: TextStyle(
+                        l10n.readArticle,
+                        style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      SizedBox(width: 4),
-                      Icon(Icons.arrow_forward, size: 16),
+                      const SizedBox(width: 4),
+                      const Icon(Icons.arrow_forward, size: 16),
                     ],
                   ),
                 ],

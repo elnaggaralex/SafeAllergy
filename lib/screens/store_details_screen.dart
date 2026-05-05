@@ -25,6 +25,10 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
   void initState() {
     super.initState();
     _menuStream = _firestoreService.getMenuItems(widget.store.id);
+    // Expand by default if addresses < 3
+    if ((widget.store.addresses?.length ?? 0) < 3) {
+      _isAddressesExpanded = true;
+    }
   }
 
   Future<void> _launchUrl(String url, {LaunchMode mode = LaunchMode.platformDefault}) async {

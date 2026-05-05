@@ -162,5 +162,7 @@
     "availableAt": "Available at",
     "viewStore": "View Store",
     "noProducts": "No products currently",
-    "branchesAddresses": "Branches Addresses"
+    "branchesAddresses": "Branches Addresses",
+    "education": "EDUCATION",
+    "readArticle": "Read Article"
 }
