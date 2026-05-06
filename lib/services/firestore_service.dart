@@ -58,6 +58,15 @@ class FirestoreService {
     await batch.commit();
   }
 
+  Future<void> deleteAllStores() async {
+    final snapshot = await _db.collection('stores').get();
+    final batch = _db.batch();
+    for (var doc in snapshot.docs) {
+      batch.delete(doc.reference);
+    }
+    await batch.commit();
+  }
+
   // ── Menu Items ─────────────────────────────────────────────────────────────
 
   Stream<List<MenuItemModel>> getMenuItems(String storeId) {

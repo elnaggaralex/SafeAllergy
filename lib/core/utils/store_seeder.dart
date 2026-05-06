@@ -146,6 +146,7 @@ class StoreSeeder {
 
   static Future<void> seed() async {
     final firestore = FirestoreService();
+    await firestore.deleteAllStores();
     await firestore.seedStores(stores);
   }
 }
