@@ -108,11 +108,26 @@ class FirestoreService {
   Future<void> seedProducts(List<Map<String, dynamic>> products) async {
     final batch = _db.batch();
     for (var p in products) {
-      final docRef = _db.collection('products').doc();
-      batch.set(docRef, p);
+      final id = p['id'] as String?;
+      final docRef = id != null 
+          ? _db.collection('products').doc(id) 
+          : _db.collection('products').doc();
+      
+      final data = Map<String, dynamic>.from(p)..remove('id');
+      batch.set(docRef, data);
     }
     await batch.commit();
   }
+
+  Future<void> deleteAllProducts() async {
+    final snapshot = await _db.collection('products').get();
+    final batch = _db.batch();
+    for (var doc in snapshot.docs) {
+      batch.delete(doc.reference);
+    }
+    await batch.commit();
+  }
+
 
   // ── Resources ──────────────────────────────────────────────────────────────
 

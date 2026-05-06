@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:safe_allergy/core/injection/injection_container.dart';
 import 'package:safe_allergy/features/home/domain/entities/resource_entity.dart';
 import 'package:safe_allergy/features/home/presentation/blocs/resource_bloc.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';

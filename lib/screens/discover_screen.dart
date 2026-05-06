@@ -10,6 +10,7 @@ import 'package:safe_allergy/services/saved_service.dart';
 import 'package:safe_allergy/screens/store_details_screen.dart';
 import 'package:safe_allergy/screens/product_details_screen.dart';
 import 'package:safe_allergy/core/utils/store_seeder.dart';
+import 'package:safe_allergy/core/utils/product_seeder.dart';
 
 class DiscoverScreen extends StatefulWidget {
   final VoidCallback? onBack;
@@ -89,6 +90,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                   icon: const Icon(Icons.cloud_download_outlined, color: Colors.black87),
                   onPressed: () async {
                     await StoreSeeder.seed();
+                    await ProductSeeder.seed();
                     if (context.mounted) {
                       context.read<StoreBloc>().add(LoadStoresEvent());
                       context.read<ProductBloc>().add(LoadProductsEvent());
