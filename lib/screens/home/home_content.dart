@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safe_allergy/core/injection/injection_container.dart';
+import 'package:safe_allergy/features/home/presentation/blocs/resource_bloc.dart';
 import 'widgets/home_header.dart';
 import 'widgets/scan_now_card.dart';
 import 'widgets/allergy_profile_section.dart';
@@ -26,7 +29,10 @@ class HomeContent extends StatelessWidget {
             const ScanNowCard(),
             const AllergyProfileSection(),
             RecommendedStoresSection(onSeeAllTap: onExploreTap),
-            const LatestTipsSection(),
+            BlocProvider(
+              create: (context) => sl<ResourceBloc>()..add(LoadResourcesEvent()),
+              child: const LatestTipsSection(),
+            ),
             const SizedBox(height: 100), // Space for bottom nav
           ],
         ),

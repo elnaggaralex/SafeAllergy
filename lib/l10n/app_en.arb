@@ -164,5 +164,7 @@
     "noProducts": "No products currently",
     "branchesAddresses": "Branches Addresses",
     "education": "EDUCATION",
-    "readArticle": "Read Article"
+    "readArticle": "Read Article",
+    "showMore": "Show More",
+    "showLess": "Show Less"
 }

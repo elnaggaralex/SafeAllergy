@@ -164,5 +164,8 @@
     "noProducts": "لا يوجد منتجات حالياً",
     "branchesAddresses": "عناوين الفروع",
     "education": "ثقافة صحية",
-    "readArticle": "اقرأ المقال"
+    "readArticle": "اقرأ المقال",
+    "showMore": "عرض المزيد",
+    "showLess": "عرض أقل"
 }
+

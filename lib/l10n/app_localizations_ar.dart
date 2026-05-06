@@ -482,4 +482,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get readArticle => 'اقرأ المقال';
+
+  @override
+  String get showMore => 'عرض المزيد';
+
+  @override
+  String get showLess => 'عرض أقل';
 }

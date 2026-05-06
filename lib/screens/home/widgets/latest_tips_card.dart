@@ -6,8 +6,15 @@ import 'package:safe_allergy/features/home/presentation/blocs/resource_bloc.dart
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class LatestTipsSection extends StatelessWidget {
+class LatestTipsSection extends StatefulWidget {
   const LatestTipsSection({super.key});
+
+  @override
+  State<LatestTipsSection> createState() => _LatestTipsSectionState();
+}
+
+class _LatestTipsSectionState extends State<LatestTipsSection> {
+  bool _isExpanded = true;
 
   Future<void> _openUrl(String url) async {
     final uri = Uri.tryParse(url);
@@ -19,68 +26,87 @@ class LatestTipsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return BlocProvider(
-      create: (context) => sl<ResourceBloc>()..add(LoadResourcesEvent()),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n.latestTips,
-              style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: Colors.black87,
-              ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          GestureDetector(
+            onTap: () {
+              setState(() {
+                _isExpanded = !_isExpanded;
+              });
+            },
+            behavior: HitTestBehavior.opaque,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  l10n.latestTips,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black87,
+                  ),
+                ),
+                Icon(
+                  _isExpanded
+                      ? Icons.keyboard_arrow_up_rounded
+                      : Icons.keyboard_arrow_down_rounded,
+                  color: const Color(0xFF10C44B),
+                  size: 28,
+                ),
+              ],
             ),
-            const SizedBox(height: 12),
-            BlocBuilder<ResourceBloc, ResourceState>(
-              builder: (context, state) {
-                if (state is ResourceLoading || state is ResourceInitial) {
-                  return const Center(
+          ),
+          const SizedBox(height: 12),
+          BlocBuilder<ResourceBloc, ResourceState>(
+            builder: (context, state) {
+              if (state is ResourceLoading || state is ResourceInitial) {
+                return const Center(
+                  child: Padding(
+                    padding: EdgeInsets.all(20.0),
+                    child: CircularProgressIndicator(),
+                  ),
+                );
+              }
+              if (state is ResourceError) {
+                return const Center(child: Text('Error loading tips'));
+              }
+              if (state is ResourceLoaded) {
+                final resources = state.resources;
+                if (resources.isEmpty) {
+                  return Center(
                     child: Padding(
-                      padding: EdgeInsets.all(20.0),
-                      child: CircularProgressIndicator(),
+                      padding: const EdgeInsets.all(20.0),
+                      child: Text(
+                        l10n.noResources,
+                        style: const TextStyle(color: Colors.grey),
+                      ),
                     ),
                   );
                 }
-                if (state is ResourceError) {
-                  return const Center(child: Text('Error loading tips'));
-                }
-                if (state is ResourceLoaded) {
-                  final resources = state.resources;
-                  if (resources.isEmpty) {
-                    return Center(
-                      child: Padding(
-                        padding: EdgeInsets.all(20.0),
-                        child: Text(
-                          l10n.noResources,
-                          style: TextStyle(color: Colors.grey),
-                        ),
-                      ),
-                    );
-                  }
 
-                  final displayResources = resources.take(2).toList();
+                final displayResources = _isExpanded 
+                    ? resources.take(5).toList() 
+                    : <ResourceEntity>[];
 
-                  return Column(
-                    children: displayResources
-                        .map((resource) => Padding(
-                              padding: const EdgeInsets.only(bottom: 12.0),
-                              child: _ResourceCard(
-                                resource: resource,
-                                onTap: () => _openUrl(resource.url),
-                              ),
-                            ))
-                        .toList(),
-                  );
-                }
-                return const SizedBox.shrink();
-              },
-            ),
-          ],
-        ),
+                return Column(
+                  children: displayResources
+                      .map((resource) => Padding(
+                            padding: const EdgeInsets.only(bottom: 12.0),
+                            child: _ResourceCard(
+                              resource: resource,
+                              onTap: () => _openUrl(resource.url),
+                            ),
+                          ))
+                      .toList(),
+                );
+              }
+              return const SizedBox.shrink();
+            },
+          ),
+        ],
       ),
     );
   }
