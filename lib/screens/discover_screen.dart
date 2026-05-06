@@ -9,6 +9,7 @@ import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/services/saved_service.dart';
 import 'package:safe_allergy/screens/store_details_screen.dart';
 import 'package:safe_allergy/screens/product_details_screen.dart';
+import 'package:safe_allergy/core/utils/store_seeder.dart';
 
 class DiscoverScreen extends StatefulWidget {
   final VoidCallback? onBack;
@@ -56,49 +57,65 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
           create: (context) => sl<ProductBloc>()..add(LoadProductsEvent()),
         ),
       ],
-      child: DefaultTabController(
-        length: 2,
-        child: Scaffold(
-          backgroundColor: const Color(0xFFF6F8F6),
-          appBar: AppBar(
-            backgroundColor: Colors.transparent,
-            elevation: 0,
-            centerTitle: true,
-            leading: IconButton(
-              icon: const Icon(Icons.arrow_back_ios, color: Colors.black87),
-              onPressed: () {
-                if (widget.onBack != null) {
-                  widget.onBack!();
-                } else {
-                  Navigator.of(context).pop();
-                }
-              },
-            ),
-            title: Text(
-              l10n.safePlacesFinder,
-              style: const TextStyle(
-                color: Colors.black87,
-                fontWeight: FontWeight.bold,
-                fontSize: 18,
+      child: Builder(
+        builder: (context) => DefaultTabController(
+          length: 2,
+          child: Scaffold(
+            backgroundColor: const Color(0xFFF6F8F6),
+            appBar: AppBar(
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              centerTitle: true,
+              leading: IconButton(
+                icon: const Icon(Icons.arrow_back_ios, color: Colors.black87),
+                onPressed: () {
+                  if (widget.onBack != null) {
+                    widget.onBack!();
+                  } else {
+                    Navigator.of(context).pop();
+                  }
+                },
               ),
-            ),
-            actions: const [],
-            bottom: TabBar(
-              indicatorColor: _primary,
-              labelColor: _primary,
-              unselectedLabelColor: Colors.grey,
-              labelStyle: const TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 15,
+              title: Text(
+                l10n.safePlacesFinder,
+                style: const TextStyle(
+                  color: Colors.black87,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                ),
               ),
-              tabs: [
-                Tab(text: l10n.stores),
-                Tab(text: l10n.products),
+              actions: [
+                IconButton(
+                  icon: const Icon(Icons.cloud_download_outlined, color: Colors.black87),
+                  onPressed: () async {
+                    await StoreSeeder.seed();
+                    if (context.mounted) {
+                      context.read<StoreBloc>().add(LoadStoresEvent());
+                      context.read<ProductBloc>().add(LoadProductsEvent());
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Data seeded successfully!')),
+                      );
+                    }
+                  },
+                ),
               ],
+              bottom: TabBar(
+                indicatorColor: _primary,
+                labelColor: _primary,
+                unselectedLabelColor: Colors.grey,
+                labelStyle: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 15,
+                ),
+                tabs: [
+                  Tab(text: l10n.stores),
+                  Tab(text: l10n.products),
+                ],
+              ),
             ),
-          ),
-          body: TabBarView(
-            children: [_buildRestaurantsTab(l10n), _buildProductsTab(l10n)],
+            body: TabBarView(
+              children: [_buildRestaurantsTab(l10n), _buildProductsTab(l10n)],
+            ),
           ),
         ),
       ),

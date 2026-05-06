@@ -46,8 +46,14 @@ class FirestoreService {
   Future<void> seedStores(List<Map<String, dynamic>> stores) async {
     final batch = _db.batch();
     for (var r in stores) {
-      final docRef = _db.collection('stores').doc();
-      batch.set(docRef, r);
+      final id = r['id'] as String?;
+      final docRef = id != null 
+          ? _db.collection('stores').doc(id) 
+          : _db.collection('stores').doc();
+      
+      // Remove id from data before saving to firestore if you don't want it inside the doc
+      final data = Map<String, dynamic>.from(r)..remove('id');
+      batch.set(docRef, data);
     }
     await batch.commit();
   }
