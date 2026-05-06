@@ -48,7 +48,6 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final isAr = Localizations.localeOf(context).languageCode == 'ar';
 
     return MultiBlocProvider(
       providers: [
@@ -69,8 +68,8 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
               elevation: 0,
               centerTitle: true,
               leading: IconButton(
-                icon: Icon(
-                  isAr ? Icons.arrow_forward : Icons.arrow_back, 
+                icon: const Icon(
+                  Icons.arrow_back_ios_new, 
                   color: Colors.black87
                 ),
                 onPressed: () {

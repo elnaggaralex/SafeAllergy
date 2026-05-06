@@ -66,9 +66,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
           ),
         ),
         leading: IconButton(
-          icon: Icon(
-            isAr ? Icons.arrow_forward : Icons.arrow_back,
-            color: _primary,
+          icon: const Icon(
+            Icons.arrow_back_ios_new,
+            color: Colors.black,
           ),
           onPressed: () => Navigator.pop(context),
         ),
