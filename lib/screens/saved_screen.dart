@@ -170,23 +170,25 @@ class _SavedScreenState extends State<SavedScreen> {
       onTap: () => _openRestaurantDetails(r),
       behavior: HitTestBehavior.opaque,
       child: Container(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(color: Colors.grey.shade200),
         ),
         child: Row(
           children: [
-            // Unsave heart
-            GestureDetector(
-              onTap: () => _unsaveStore(r.title),
-              child: const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 8),
-                child: Icon(Icons.favorite, color: _primary, size: 26),
+            Container(
+              width: 64,
+              height: 64,
+              decoration: BoxDecoration(
+                color: Colors.grey.shade100,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: Colors.grey.shade200),
               ),
+              child: const Icon(Icons.store, size: 24, color: Colors.grey),
             ),
-            // Info
+            const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -194,10 +196,12 @@ class _SavedScreenState extends State<SavedScreen> {
                   Text(
                     r.title,
                     style: const TextStyle(
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.bold,
                       fontSize: 15,
                       color: Colors.black87,
                     ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 4),
                   Text(
@@ -209,17 +213,11 @@ class _SavedScreenState extends State<SavedScreen> {
                 ],
               ),
             ),
-            // Placeholder image
-            Container(
-              width: 72,
-              height: 72,
-              decoration: BoxDecoration(
-                color: Colors.grey.shade100,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.grey.shade200),
-              ),
-              child:
-                  const Icon(Icons.store, size: 28, color: Colors.grey),
+            const SizedBox(width: 8),
+            Icon(
+              Icons.arrow_forward_ios,
+              color: Colors.grey[300],
+              size: 14,
             ),
           ],
         ),
@@ -234,23 +232,37 @@ class _SavedScreenState extends State<SavedScreen> {
       onTap: () => _openProductDetails(p),
       behavior: HitTestBehavior.opaque,
       child: Container(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(color: Colors.grey.shade200),
         ),
         child: Row(
           children: [
-            // Unsave heart
-            GestureDetector(
-              onTap: () => _unsaveProduct(p.barcode),
-              child: const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 8),
-                child: Icon(Icons.favorite, color: _primary, size: 26),
+            Container(
+              width: 64,
+              height: 64,
+              decoration: BoxDecoration(
+                color: Colors.grey.shade100,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: Colors.grey.shade200),
               ),
+              clipBehavior: Clip.antiAlias,
+              child: p.imageUrl != null
+                  ? Image.network(
+                      p.imageUrl!,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) => Icon(
+                        Icons.inventory_2_outlined,
+                        size: 24,
+                        color: Colors.grey.shade400,
+                      ),
+                    )
+                  : Icon(Icons.inventory_2_outlined,
+                      size: 24, color: Colors.grey.shade400),
             ),
-            // Info
+            const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -258,12 +270,14 @@ class _SavedScreenState extends State<SavedScreen> {
                   Text(
                     p.name,
                     style: const TextStyle(
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.bold,
                       fontSize: 15,
                       color: Colors.black87,
                     ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 2),
                   Text(
                     p.brand,
                     style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
@@ -271,22 +285,23 @@ class _SavedScreenState extends State<SavedScreen> {
                     overflow: TextOverflow.ellipsis,
                   ),
                   if (p.tags.isNotEmpty) ...[
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 6),
                     Wrap(
-                      spacing: 6,
+                      spacing: 4,
                       children: p.tags
+                          .take(2)
                           .map(
                             (tag) => Container(
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 10, vertical: 3),
+                                  horizontal: 8, vertical: 2),
                               decoration: BoxDecoration(
-                                color: _primary.withValues(alpha: 0.15),
-                                borderRadius: BorderRadius.circular(20),
+                                color: _primary.withValues(alpha: 0.1),
+                                borderRadius: BorderRadius.circular(4),
                               ),
                               child: Text(
                                 tag,
                                 style: const TextStyle(
-                                  fontSize: 11,
+                                  fontSize: 10,
                                   fontWeight: FontWeight.bold,
                                   color: Color(0xFF0DAB41),
                                 ),
@@ -299,28 +314,11 @@ class _SavedScreenState extends State<SavedScreen> {
                 ],
               ),
             ),
-            // Product image or placeholder
-            Container(
-              width: 72,
-              height: 72,
-              decoration: BoxDecoration(
-                color: Colors.grey.shade100,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.grey.shade200),
-              ),
-              clipBehavior: Clip.antiAlias,
-              child: p.imageUrl != null
-                  ? Image.network(
-                      p.imageUrl!,
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) => Icon(
-                        Icons.inventory_2_outlined,
-                        size: 28,
-                        color: Colors.grey.shade400,
-                      ),
-                    )
-                  : Icon(Icons.inventory_2_outlined,
-                      size: 28, color: Colors.grey.shade400),
+            const SizedBox(width: 8),
+            Icon(
+              Icons.arrow_forward_ios,
+              color: Colors.grey[300],
+              size: 14,
             ),
           ],
         ),

@@ -20,6 +20,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   static const _primary = Color(0xFF13EC5B);
   StoreEntity? _linkedStore;
   bool _isLoadingStore = false;
+  bool _isSaved = false;
 
   @override
   void initState() {
@@ -29,7 +30,22 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   }
 
   Future<void> _checkIfSaved() async {
-    await SavedService.isProductSaved(widget.product.barcode);
+    final saved = await SavedService.isProductSaved(widget.product.barcode);
+    if (mounted) {
+      setState(() => _isSaved = saved);
+    }
+  }
+
+  Future<void> _toggleSave() async {
+    final p = SavedProduct(
+      name: widget.product.name,
+      brand: widget.product.brand,
+      imageUrl: widget.product.imageUrl,
+      barcode: widget.product.barcode,
+      tags: widget.product.tags,
+    );
+    await SavedService.toggleProduct(p);
+    _checkIfSaved();
   }
 
   Future<void> _fetchStore() async {
@@ -73,6 +89,13 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
           onPressed: () => Navigator.pop(context),
         ),
         actions: [
+          IconButton(
+            icon: Icon(
+              _isSaved ? Icons.favorite : Icons.favorite_border,
+              color: _isSaved ? _primary : Colors.grey,
+            ),
+            onPressed: _toggleSave,
+          ),
           IconButton(
             icon: const Icon(Icons.share, color: _primary),
             onPressed: () {},

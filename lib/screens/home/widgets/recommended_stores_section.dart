@@ -194,6 +194,11 @@ class _StoreCard extends StatelessWidget {
                 ],
               ),
             ),
+            Icon(
+              Icons.arrow_forward_ios,
+              color: Colors.grey[300],
+              size: 14,
+            ),
           ],
         ),
       ),

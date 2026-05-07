@@ -5,6 +5,7 @@ import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/features/home/domain/entities/store_entity.dart';
 import 'package:safe_allergy/features/home/domain/entities/menu_item_entity.dart';
 import '../services/firestore_service.dart';
+import '../services/saved_service.dart';
 
 class StoreDetailsScreen extends StatefulWidget {
   final StoreEntity store;
@@ -20,15 +21,34 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
   static const _lightBg = Color(0xFFF9FAFB);
   late Stream<List<MenuItemEntity>> _menuStream;
   bool _isAddressesExpanded = false;
+  bool _isSaved = false;
 
   @override
   void initState() {
     super.initState();
     _menuStream = _firestoreService.getMenuItems(widget.store.id);
+    _checkIfSaved();
     // Expand by default if addresses < 3
     if ((widget.store.addresses?.length ?? 0) < 3) {
       _isAddressesExpanded = true;
     }
+  }
+
+  Future<void> _checkIfSaved() async {
+    final saved = await SavedService.isStoreSaved(widget.store.title);
+    if (mounted) {
+      setState(() => _isSaved = saved);
+    }
+  }
+
+  Future<void> _toggleSave() async {
+    final r = SavedStore(
+      title: widget.store.title,
+      description: widget.store.description ?? "",
+      rating: widget.store.rating,
+    );
+    await SavedService.toggleStore(r);
+    _checkIfSaved();
   }
 
   Future<void> _launchUrl(String url, {LaunchMode mode = LaunchMode.platformDefault}) async {
@@ -94,6 +114,20 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
               ),
             ),
             actions: [
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: CircleAvatar(
+                  backgroundColor: Colors.white,
+                  child: IconButton(
+                    icon: Icon(
+                      _isSaved ? Icons.favorite : Icons.favorite_border,
+                      color: _isSaved ? _primary : Colors.black,
+                      size: 20,
+                    ),
+                    onPressed: _toggleSave,
+                  ),
+                ),
+              ),
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: CircleAvatar(
