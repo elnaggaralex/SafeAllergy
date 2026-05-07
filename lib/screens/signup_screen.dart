@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
+import 'package:safe_allergy/services/preferences_service.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -48,11 +49,15 @@ class _SignupScreenState extends State<SignupScreen> {
           .createUserWithEmailAndPassword(email: email, password: password);
       // Save the display name on the newly created user
       await credential.user?.updateDisplayName(name);
+      // Mark onboarding as seen if user is signing up/logging in
+      PreferencesService.hasSeenOnboarding = true;
       // Pop back to root so the StreamBuilder in main.dart can show HomeScreen.
       if (mounted) Navigator.of(context).popUntil((route) => route.isFirst);
     } on FirebaseAuthException catch (e) {
+      debugPrint('Signup error: ${e.code} - ${e.message}');
       _showError(_friendlyError(e.code));
     } catch (e) {
+      debugPrint('Unexpected error: $e');
       _showError(l10n.somethingWentWrong);
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -76,11 +81,15 @@ class _SignupScreenState extends State<SignupScreen> {
         email: email,
         password: password,
       );
+      // Mark onboarding as seen if user is signing up/logging in
+      PreferencesService.hasSeenOnboarding = true;
       // Pop back to root so the StreamBuilder in main.dart can show HomeScreen.
       if (mounted) Navigator.of(context).popUntil((route) => route.isFirst);
     } on FirebaseAuthException catch (e) {
+      debugPrint('Signin error: ${e.code} - ${e.message}');
       _showError(_friendlyError(e.code));
     } catch (e) {
+      debugPrint('Unexpected error: $e');
       _showError(l10n.somethingWentWrong);
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -107,7 +116,7 @@ class _SignupScreenState extends State<SignupScreen> {
       case 'weak-password':
         return l10n.weakPasswordError;
       case 'operation-not-allowed':
-        return l10n.somethingWentWrong;
+        return 'يرجى تفعيل خيار التسجيل بالبريد الإلكتروني من لوحة تحكم Firebase';
       // Login errors
       case 'user-not-found':
       case 'wrong-password':
@@ -120,8 +129,12 @@ class _SignupScreenState extends State<SignupScreen> {
       // Shared
       case 'invalid-email':
         return l10n.invalidEmailError;
+      case 'network-request-failed':
+        return 'يرجى التحقق من اتصال الإنترنت';
+      case 'channel-error':
+        return 'حدث خطأ في الاتصال بالخدمة';
       default:
-        return l10n.somethingWentWrong;
+        return '${l10n.somethingWentWrong} ($code)';
     }
   }
 
