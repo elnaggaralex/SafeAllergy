@@ -221,33 +221,39 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(color: Colors.grey.shade200),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.02),
+              blurRadius: 4,
+              offset: const Offset(0, 2),
+            ),
+          ],
         ),
         child: Row(
           children: [
-            Container(
-              width: 70,
-              height: 70,
-              decoration: BoxDecoration(
-                color: Colors.grey.shade100,
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Colors.grey.shade200),
-              ),
-              child: (store.imageUrl != null && store.imageUrl!.isNotEmpty)
-                  ? ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      child: Image.network(
-                        store.imageUrl!,
-                        fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) => Icon(
-                          Icons.store,
-                          size: 24,
-                          color: Colors.grey.shade400,
-                        ),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: store.imageUrl != null && store.imageUrl!.isNotEmpty
+                  ? Image.network(
+                      store.imageUrl!,
+                      width: 64,
+                      height: 64,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) => Container(
+                        width: 64,
+                        height: 64,
+                        color: Colors.grey.shade200,
+                        child: Icon(Icons.store, color: Colors.grey.shade400),
                       ),
                     )
-                  : Icon(Icons.store, size: 24, color: Colors.grey.shade400),
+                  : Container(
+                      width: 64,
+                      height: 64,
+                      color: Colors.grey.shade200,
+                      child: Icon(Icons.store, color: Colors.grey.shade400),
+                    ),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -266,15 +272,24 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                     overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 4),
+                  if (store.description != null)
+                    Text(
+                      store.description!,
+                      style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  const SizedBox(height: 6),
                   Row(
                     children: [
                       const Icon(Icons.star, color: Colors.amber, size: 14),
                       const SizedBox(width: 4),
                       Text(
                         store.rating,
-                        style: TextStyle(
-                          color: Colors.grey.shade600,
+                        style: const TextStyle(
                           fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black87,
                         ),
                       ),
                     ],
@@ -313,34 +328,38 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(color: Colors.grey.shade200),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.02),
+              blurRadius: 4,
+              offset: const Offset(0, 2),
+            ),
+          ],
         ),
         child: Row(
           children: [
-            Container(
-              width: 70,
-              height: 70,
-              decoration: BoxDecoration(
-                color: Colors.grey.shade100,
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Colors.grey.shade200),
-              ),
-              clipBehavior: Clip.antiAlias,
-              child: product.imageUrl != null
+            ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: product.imageUrl != null && product.imageUrl!.isNotEmpty
                   ? Image.network(
                       product.imageUrl!,
+                      width: 64,
+                      height: 64,
                       fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) => Icon(
-                        Icons.inventory_2_outlined,
-                        size: 24,
-                        color: Colors.grey.shade400,
+                      errorBuilder: (context, error, stackTrace) => Container(
+                        width: 64,
+                        height: 64,
+                        color: Colors.grey.shade200,
+                        child: Icon(Icons.inventory_2_outlined, color: Colors.grey.shade400),
                       ),
                     )
-                  : Icon(
-                      Icons.inventory_2_outlined,
-                      size: 24,
-                      color: Colors.grey.shade400,
+                  : Container(
+                      width: 64,
+                      height: 64,
+                      color: Colors.grey.shade200,
+                      child: Icon(Icons.inventory_2_outlined, color: Colors.grey.shade400),
                     ),
             ),
             const SizedBox(width: 12),
