@@ -6,6 +6,12 @@ import 'package:safe_allergy/features/home/domain/entities/store_entity.dart';
 import 'package:safe_allergy/features/home/domain/entities/menu_item_entity.dart';
 import '../services/firestore_service.dart';
 import '../services/saved_service.dart';
+import 'store_details/widgets/branch_address_tile.dart';
+import 'store_details/widgets/social_icon.dart';
+import 'store_details/widgets/menu_item_card.dart';
+import 'store_info_row.dart'; // Wait, I put it in store_details/widgets/ or screens/? 
+// I put it in store_details/widgets/store_info_row.dart in previous step.
+import 'store_details/widgets/store_info_row.dart';
 
 class StoreDetailsScreen extends StatefulWidget {
   final StoreEntity store;
@@ -223,37 +229,16 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
                         ),
                         if (_isAddressesExpanded) ...[
                           const SizedBox(height: 12),
-                          ...widget.store.addresses!.map((address) => Padding(
-                            padding: const EdgeInsets.only(bottom: 12.0),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Icon(Icons.location_on, color: _primary, size: 24),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(top: 2.0),
-                                    child: Text(
-                                      address.description,
-                                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 8),
-                                IconButton(
-                                  padding: EdgeInsets.zero,
-                                  constraints: const BoxConstraints(),
-                                  icon: const Icon(Icons.directions, color: Colors.blue, size: 26),
-                                  onPressed: () {
-                                    final destination = '${address.latitude},${address.longitude}';
-                                    _launchUrl(
-                                      'https://www.google.com/maps/dir/?api=1&destination=${Uri.encodeComponent(destination)}',
-                                      mode: LaunchMode.externalApplication,
-                                    );
-                                  },
-                                )
-                              ],
-                            ),
+                          ...widget.store.addresses!.map((address) => BranchAddressTile(
+                            address: address,
+                            primaryColor: _primary,
+                            onDirectionsTap: () {
+                              final destination = '${address.latitude},${address.longitude}';
+                              _launchUrl(
+                                'https://www.google.com/maps/dir/?api=1&destination=${Uri.encodeComponent(destination)}',
+                                mode: LaunchMode.externalApplication,
+                              );
+                            },
                           )),
                         ],
                       ],
@@ -261,16 +246,13 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
                   const SizedBox(height: 16),
 
                   // Phone
-                  InkWell(
+                  StoreInfoRow(
+                    icon: Icons.phone,
+                    text: widget.store.phone ?? '6789 345 12 966+',
+                    iconColor: _primary,
                     onTap: widget.store.phone != null 
                         ? () => _launchUrl('tel:${widget.store.phone}')
                         : null,
-                    borderRadius: BorderRadius.circular(8),
-                    child: _buildIconRow(
-                      Icons.phone,
-                      widget.store.phone ?? '6789 345 12 966+',
-                      _primary,
-                    ),
                   ),
                   const SizedBox(height: 24),
 
@@ -283,13 +265,10 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
                           style: TextStyle(color: Colors.grey.shade500, fontWeight: FontWeight.bold),
                         ),
                         const Spacer(),
-                        ...widget.store.socialLinks!.entries.map((entry) => Padding(
-                          padding: const EdgeInsets.only(left: 12.0),
-                          child: InkWell(
-                            onTap: () => _launchUrl(entry.value, mode: LaunchMode.externalApplication),
-                            borderRadius: BorderRadius.circular(20),
-                            child: _buildSocialIcon(_getSocialIcon(entry.key)),
-                          ),
+                        ...widget.store.socialLinks!.entries.map((entry) => SocialIcon(
+                          icon: _getSocialIcon(entry.key),
+                          onTap: () => _launchUrl(entry.value, mode: LaunchMode.externalApplication),
+                          backgroundColor: _lightBg,
                         )),
                       ],
                     ),
@@ -377,7 +356,12 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
                 sliver: SliverList(
                   delegate: SliverChildBuilderDelegate(
                     (context, index) {
-                      return _buildMenuItemCard(l10n, items[index]);
+                      return MenuItemCard(
+                        item: items[index],
+                        safeLabel: l10n.safeForAllergy,
+                        primaryColor: _primary,
+                        lightBg: _lightBg,
+                      );
                     },
                     childCount: items.length,
                   ),
@@ -393,106 +377,5 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
     );
   }
 
-  Widget _buildIconRow(IconData icon, String text, Color color) {
-    return Row(
-      children: [
-        Icon(icon, color: color, size: 24),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Text(
-            text,
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildSocialIcon(IconData icon) {
-    return Container(
-      padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(
-        color: _lightBg,
-        shape: BoxShape.circle,
-        border: Border.all(color: Colors.grey.shade200),
-      ),
-      child: Icon(icon, color: Colors.blueGrey.shade700, size: 20),
-    );
-  }
-
-  Widget _buildMenuItemCard(AppLocalizations l10n, MenuItemEntity item) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 24),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Right: Item Image (First in Row = Right in RTL)
-          Container(
-            width: 90,
-            height: 90,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              image: item.imageUrl != null
-                  ? DecorationImage(
-                      image: NetworkImage(item.imageUrl!),
-                      fit: BoxFit.cover,
-                    )
-                  : null,
-              color: _lightBg,
-            ),
-            child: item.imageUrl == null
-                ? Icon(Icons.restaurant, color: Colors.grey.shade300)
-                : null,
-          ),
-          const SizedBox(width: 16),
-          // Middle: Text Info
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  item.name,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  item.description,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Colors.grey.shade500,
-                    height: 1.4,
-                  ),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: 8),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: _primary.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  child: Text(
-                    l10n.safeForAllergy,
-                    style: const TextStyle(
-                      color: Color(0xFF0DAB41),
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 12),
-          // Left: Safety Check (Last in Row = Left in RTL)
-          const Icon(Icons.check_circle, color: _primary, size: 24),
-        ],
-      ),
-    );
   }
 }
