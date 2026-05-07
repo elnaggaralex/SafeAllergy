@@ -175,6 +175,23 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
               ),
             ),
 
+            const SizedBox(height: 16),
+
+            // About Product Section
+            _buildSection(
+              title: l10n.aboutProduct,
+              child: Text(
+                product.description ?? 'حليب شوفان كريمي عالي الجودة مصنوع من شوفان عضوي معتمد خالٍ من الجلوتين. مثالي للقهوة أو الحبوب أو الشرب مباشرة.',
+                style: TextStyle(
+                  color: Colors.grey[700],
+                  fontSize: 14,
+                  height: 1.6,
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 16),
+
             if (_linkedStore != null || _isLoadingStore)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
@@ -277,22 +294,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
               ),
             ),
 
-            const SizedBox(height: 16),
 
-            // About Product Section
-            _buildSection(
-              title: l10n.aboutProduct,
-              child: Text(
-                product.description ?? 'حليب شوفان كريمي عالي الجودة مصنوع من شوفان عضوي معتمد خالٍ من الجلوتين. مثالي للقهوة أو الحبوب أو الشرب مباشرة.',
-                style: TextStyle(
-                  color: Colors.grey[700],
-                  fontSize: 14,
-                  height: 1.6,
-                ),
-              ),
-            ),
-
-            const SizedBox(height: 16),
 
             // Detail Cards Row
             Padding(
@@ -301,7 +303,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 children: [
                   Expanded(
                     child: _buildDetailCard(
-                      label: l10n.calories,
+                      label: '',
                       value: '${product.calories ?? "120"} ${l10n.kcal}',
                       color: const Color(0xFFE8F9ED),
                       labelColor: Colors.green[800]!,
@@ -310,8 +312,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   const SizedBox(width: 16),
                   Expanded(
                     child: _buildDetailCard(
-                      label: l10n.certifiedOrganic,
-                      value: '',
+                      label: '',
+                      value: l10n.certifiedOrganic,
                       color: const Color(0xFFFFF1EB),
                       labelColor: const Color(0xFFC76239),
                       icon: Icons.eco,
@@ -322,65 +324,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
               ),
             ),
 
-            const SizedBox(height: 32),
-
-            // Action Buttons
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: Column(
-                children: [
-                  SizedBox(
-                    width: double.infinity,
-                    height: 56,
-                    child: ElevatedButton.icon(
-                      onPressed: () {},
-                      icon: const Icon(Icons.shopping_cart_outlined),
-                      label: Text(
-                        l10n.addToShoppingList,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: _primary,
-                        foregroundColor: Colors.white,
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 56,
-                    child: OutlinedButton.icon(
-                      onPressed: () => Navigator.pop(context),
-                      icon: const Icon(Icons.qr_code_scanner),
-                      label: Text(
-                        l10n.scanAnotherProduct,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: Colors.black,
-                        side: BorderSide(color: Colors.grey[300]!),
-                        backgroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 48),
+            const SizedBox(height: 24),
           ],
         ),
       ),
@@ -486,41 +430,33 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     IconData? icon,
     bool isOrganic = false,
   }) {
+    final displayValue = value.isNotEmpty ? value : label;
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(12),
       ),
-      child: Column(
-        crossAxisAlignment: isOrganic ? CrossAxisAlignment.end : CrossAxisAlignment.end,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              if (icon != null) Icon(icon, color: labelColor, size: 24),
-              const Spacer(),
-              Text(
-                label,
-                style: TextStyle(
-                  color: labelColor,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 14,
-                ),
-              ),
-            ],
-          ),
-          if (value.isNotEmpty) ...[
-            const SizedBox(height: 4),
-            Text(
-              value,
+          if (icon != null) ...[
+            Icon(icon, color: labelColor, size: 18),
+            const SizedBox(width: 6),
+          ],
+          Flexible(
+            child: Text(
+              displayValue,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: labelColor,
-                fontWeight: FontWeight.w900,
-                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                fontSize: 14,
               ),
             ),
-          ],
+          ),
         ],
       ),
     );
