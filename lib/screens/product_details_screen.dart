@@ -6,6 +6,9 @@ import 'package:safe_allergy/services/saved_service.dart';
 import 'package:safe_allergy/services/preferences_service.dart';
 import 'package:safe_allergy/services/firestore_service.dart';
 import 'package:safe_allergy/screens/store_details_screen.dart';
+import 'product_details/widgets/product_section.dart';
+import 'product_details/widgets/allergy_chip.dart';
+import 'product_details/widgets/product_detail_card.dart';
 
 class ProductDetailsScreen extends StatefulWidget {
   final ProductEntity product;
@@ -201,8 +204,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
             const SizedBox(height: 16),
 
             // About Product Section
-            _buildSection(
+            ProductSection(
               title: l10n.aboutProduct,
+              primaryColor: _primary,
               child: Text(
                 product.description ?? 'حليب شوفان كريمي عالي الجودة مصنوع من شوفان عضوي معتمد خالٍ من الجلوتين. مثالي للقهوة أو الحبوب أو الشرب مباشرة.',
                 style: TextStyle(
@@ -292,27 +296,41 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
             const SizedBox(height: 24),
 
             // Free From Section
-            _buildSection(
+            ProductSection(
               title: l10n.freeFromIngredients,
+              primaryColor: _primary,
               child: Wrap(
                 spacing: 12,
                 runSpacing: 12,
                 children: product.freeFrom.isNotEmpty
                     ? product.freeFrom.map((name) {
-                        return _buildAllergyChip(
-                          _getAllergyLabel(l10n, name),
-                          PreferencesService.getIconForAllergy(name),
+                        return AllergyChip(
+                          label: _getAllergyLabel(l10n, name),
+                          icon: PreferencesService.getIconForAllergy(name),
+                          primaryColor: _primary,
                         );
                       }).toList()
                     : [
-                        _buildAllergyChip(
-                            l10n.dairyFree, PreferencesService.getIconForAllergy('Dairy')),
-                        _buildAllergyChip(
-                            l10n.nutsFree, PreferencesService.getIconForAllergy('Tree Nuts')),
-                        _buildAllergyChip(
-                            l10n.glutenFree, PreferencesService.getIconForAllergy('Gluten')),
-                        _buildAllergyChip(
-                            l10n.soyFree, PreferencesService.getIconForAllergy('Soy')),
+                        AllergyChip(
+                          label: l10n.dairyFree,
+                          icon: PreferencesService.getIconForAllergy('Dairy'),
+                          primaryColor: _primary,
+                        ),
+                        AllergyChip(
+                          label: l10n.nutsFree,
+                          icon: PreferencesService.getIconForAllergy('Tree Nuts'),
+                          primaryColor: _primary,
+                        ),
+                        AllergyChip(
+                          label: l10n.glutenFree,
+                          icon: PreferencesService.getIconForAllergy('Gluten'),
+                          primaryColor: _primary,
+                        ),
+                        AllergyChip(
+                          label: l10n.soyFree,
+                          icon: PreferencesService.getIconForAllergy('Soy'),
+                          primaryColor: _primary,
+                        ),
                       ],
               ),
             ),
@@ -325,7 +343,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
               child: Row(
                 children: [
                   Expanded(
-                    child: _buildDetailCard(
+                    child: ProductDetailCard(
                       label: '',
                       value: '${product.calories ?? "120"} ${l10n.kcal}',
                       color: const Color(0xFFE8F9ED),
@@ -334,13 +352,12 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   ),
                   const SizedBox(width: 16),
                   Expanded(
-                    child: _buildDetailCard(
+                    child: ProductDetailCard(
                       label: '',
                       value: l10n.certifiedOrganic,
                       color: const Color(0xFFFFF1EB),
                       labelColor: const Color(0xFFC76239),
                       icon: Icons.eco,
-                      isOrganic: true,
                     ),
                   ),
                 ],
@@ -359,7 +376,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
       case 'dairy':
         return l10n.dairyFree;
       case 'peanuts':
-        return l10n.peanutFree; // Wait, l10n has peanutFree
+        return l10n.peanutFree;
       case 'nuts':
       case 'tree nuts':
         return l10n.nutsFree;
@@ -370,118 +387,5 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
       default:
         return name;
     }
-  }
-
-  Widget _buildSection({required String title, required Widget child}) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-      child: Container(
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.03),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Container(
-                  width: 4,
-                  height: 20,
-                  decoration: BoxDecoration(
-                    color: _primary,
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                    color: Colors.black,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            child,
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildAllergyChip(String label, IconData icon) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF6F8F6),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 16, color: _primary),
-          const SizedBox(width: 6),
-          Text(
-            label,
-            style: const TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.bold,
-              color: Colors.black87,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildDetailCard({
-    required String label,
-    required String value,
-    required Color color,
-    required Color labelColor,
-    IconData? icon,
-    bool isOrganic = false,
-  }) {
-    final displayValue = value.isNotEmpty ? value : label;
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          if (icon != null) ...[
-            Icon(icon, color: labelColor, size: 18),
-            const SizedBox(width: 6),
-          ],
-          Flexible(
-            child: Text(
-              displayValue,
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: labelColor,
-                fontWeight: FontWeight.bold,
-                fontSize: 14,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
   }
 }
