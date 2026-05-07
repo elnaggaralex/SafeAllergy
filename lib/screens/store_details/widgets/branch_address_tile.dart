@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:safe_allergy/features/home/domain/entities/store_entity.dart';
 
 class BranchAddressTile extends StatelessWidget {
-  final AddressEntity address;
+  final StoreAddressEntity address;
   final VoidCallback onDirectionsTap;
   final Color primaryColor;
 

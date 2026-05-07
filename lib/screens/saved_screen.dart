@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/services/saved_service.dart';
-import 'package:safe_allergy/services/firestore_service.dart';
 import 'package:safe_allergy/features/home/domain/entities/product_entity.dart';
+import 'package:safe_allergy/features/home/domain/entities/store_entity.dart';
 import 'package:safe_allergy/screens/store_details_screen.dart';
 import 'package:safe_allergy/screens/product_details_screen.dart';
 
@@ -18,7 +18,6 @@ class _SavedScreenState extends State<SavedScreen> {
   List<SavedStore> _restaurants = [];
   List<SavedProduct> _products = [];
   bool _loading = true;
-  final FirestoreService _firestoreService = FirestoreService();
 
   static const _primary = Color(0xFF13EC5B);
 
@@ -39,51 +38,39 @@ class _SavedScreenState extends State<SavedScreen> {
     });
   }
 
-  Future<void> _unsaveStore(String title) async {
-    await SavedService.unsaveStore(title);
-    setState(() => _restaurants.removeWhere((r) => r.title == title));
-  }
-
-  Future<void> _unsaveProduct(String barcode) async {
-    await SavedService.unsaveProduct(barcode);
-    setState(() => _products.removeWhere((p) => p.barcode == barcode));
-  }
-
-  Future<void> _openRestaurantDetails(SavedStore r) async {
-    // Show loading indicator or handle it in details screen fetching
-    // For now, let's fetch full store object
-    final store = await _firestoreService.getStoreByTitle(r.title);
-    if (store != null && mounted) {
-      Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (context) => StoreDetailsScreen(store: store),
+  void _openRestaurantDetails(SavedStore r) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) => StoreDetailsScreen(
+          store: StoreEntity(
+            id: '', 
+            title: r.title,
+            rating: r.rating,
+            description: r.description,
+          ),
         ),
-      );
-    } else if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not find store details.')),
-      );
-    }
-  }
-
-  Future<void> _openProductDetails(SavedProduct p) async {
-    // Map SavedProduct to ProductEntity
-    final product = ProductEntity(
-      id: p.barcode,
-      name: p.name,
-      brand: p.brand,
-      barcode: p.barcode,
-      imageUrl: p.imageUrl,
-      tags: p.tags,
+      ),
     );
+  }
 
-    if (mounted) {
-      Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (context) => ProductDetailsScreen(product: product),
+  void _openProductDetails(SavedProduct p) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ProductDetailsScreen(
+          product: ProductEntity(
+            id: p.barcode,
+            name: p.name,
+            brand: p.brand,
+            imageUrl: p.imageUrl,
+            barcode: p.barcode,
+            tags: p.tags,
+            isSafe: true,
+            freeFrom: [],
+          ),
         ),
-      );
-    }
+      ),
+    );
   }
 
   @override

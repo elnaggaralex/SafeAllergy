@@ -9,8 +9,6 @@ import '../services/saved_service.dart';
 import 'store_details/widgets/branch_address_tile.dart';
 import 'store_details/widgets/social_icon.dart';
 import 'store_details/widgets/menu_item_card.dart';
-import 'store_info_row.dart'; // Wait, I put it in store_details/widgets/ or screens/? 
-// I put it in store_details/widgets/store_info_row.dart in previous step.
 import 'store_details/widgets/store_info_row.dart';
 
 class StoreDetailsScreen extends StatefulWidget {
@@ -375,7 +373,5 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
         ],
       ),
     );
-  }
-
   }
 }

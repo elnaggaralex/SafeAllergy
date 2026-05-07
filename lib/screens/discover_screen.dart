@@ -23,28 +23,6 @@ class DiscoverScreen extends StatefulWidget {
 class _DiscoverScreenState extends State<DiscoverScreen> {
   static const _primary = Color(0xFF13EC5B);
 
-  Future<void> _toggleSaveRestaurant(StoreEntity store) async {
-    final r = SavedStore(
-      title: store.title,
-      description: store.description ?? "",
-      rating: store.rating,
-    );
-    await SavedService.toggleStore(r);
-    if (mounted) setState(() {});
-  }
-
-  Future<void> _toggleSaveProduct(ProductEntity product) async {
-    final p = SavedProduct(
-      name: product.name,
-      brand: product.brand,
-      imageUrl: product.imageUrl,
-      barcode: product.barcode,
-      tags: product.tags,
-    );
-    await SavedService.toggleProduct(p);
-    if (mounted) setState(() {});
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -230,7 +208,6 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     StoreEntity store,
     bool isSaved,
   ) {
-    final isAr = Localizations.localeOf(context).languageCode == 'ar';
     return GestureDetector(
       onTap: () {
         Navigator.of(context).push(
@@ -322,7 +299,6 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     ProductEntity product,
     bool isSaved,
   ) {
-    final isAr = Localizations.localeOf(context).languageCode == 'ar';
     return GestureDetector(
       onTap: () {
         Navigator.push(
