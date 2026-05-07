@@ -72,10 +72,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
       appBar: AppBar(
         backgroundColor: const Color(0xFFF8F9FA),
         elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.settings, color: Colors.black),
-          onPressed: () {},
-        ),
         title: Text(
           l10n.profile,
           style: const TextStyle(
@@ -84,19 +80,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
         ),
         centerTitle: true,
-        actions: [
-          TextButton(
-            onPressed: () {},
-            child: Text(
-              l10n.edit,
-              style: TextStyle(
-                color: _primaryColor,
-                fontWeight: FontWeight.bold,
-                fontSize: 16,
-              ),
-            ),
-          ),
-        ],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
@@ -263,42 +246,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
             const SizedBox(height: 32),
 
-            // Safety Alerts Section
-            _buildSectionHeader(l10n.safetyAlerts),
-            const SizedBox(height: 16),
-            Container(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.02),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: Column(
-                children: [
-                  _buildSwitchTile(
-                    l10n.proximityAlerts,
-                    l10n.proximityAlertsDesc,
-                    Icons.location_on,
-                    true,
-                  ),
-                  const Divider(height: 1, indent: 64, endIndent: 16),
-                  _buildSwitchTile(
-                    l10n.productRecalls,
-                    l10n.productRecallsDesc,
-                    Icons.campaign,
-                    true,
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 32),
 
             // Account Section
             _buildSectionHeader(l10n.account),
@@ -322,12 +269,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     l10n.emailAddress,
                     Icons.email,
                     trailingText: email.isNotEmpty ? email : null,
-                  ),
-                  const Divider(height: 1, indent: 16, endIndent: 16),
-                  _buildActionTile(
-                    l10n.password,
-                    Icons.lock,
-                    trailingIcon: Icons.chevron_right,
                   ),
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   _buildActionTile(
@@ -386,36 +327,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  Widget _buildSwitchTile(
-    String title,
-    String subtitle,
-    IconData icon,
-    bool value,
-  ) {
-    return ListTile(
-      leading: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: const Color(0xFFE8F5E9),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Icon(icon, color: _primaryColor),
-      ),
-      title: Text(
-        title,
-        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-      ),
-      subtitle: Text(
-        subtitle,
-        style: TextStyle(color: Colors.grey[500], fontSize: 13),
-      ),
-      trailing: CupertinoSwitch(
-        value: value,
-        activeTrackColor: _primaryColor,
-        onChanged: (val) {},
-      ),
-    );
-  }
+
 
   Widget _buildActionTile(
     String title,
