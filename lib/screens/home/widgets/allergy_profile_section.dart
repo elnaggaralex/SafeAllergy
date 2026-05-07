@@ -58,18 +58,15 @@ class _AllergyProfileSectionState extends State<AllergyProfileSection> {
             ),
           ),
           const SizedBox(height: 12),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
+          Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
-            child: Row(
+            child: Wrap(
+              spacing: 12,
+              runSpacing: 12,
               children: [
                 ...PreferencesService.selectedAllergies.map((allergy) {
-                  return Padding(
-                    padding: const EdgeInsets.only(right: 12),
-                    child: AllergyItemChip(allergyName: allergy),
-                  );
+                  return AllergyItemChip(allergyName: allergy);
                 }),
-                const SizedBox(width: 8),
                 Container(
                   height: 40,
                   decoration: BoxDecoration(

@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/services/preferences_service.dart';
 import 'package:safe_allergy/screens/allergy_selection_screen.dart';
+import 'package:safe_allergy/screens/home/widgets/allergy_profile_section.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -38,7 +39,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(
-              l10n.logInText,
+              l10n.logOutText,
               style: const TextStyle(
                 color: Colors.red,
                 fontWeight: FontWeight.bold,
@@ -82,7 +83,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         centerTitle: true,
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        padding: const EdgeInsets.symmetric(vertical: 10),
         child: Column(
           children: [
             // Avatar
@@ -133,150 +134,83 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ],
               ),
             ),
-            const SizedBox(height: 16),
-            Text(
-              displayName,
-              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              email,
-              style: TextStyle(fontSize: 14, color: Colors.grey[600]),
-            ),
-            const SizedBox(height: 16),
-            // Change Photo Button
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-              decoration: BoxDecoration(
-                color: const Color(0xFFE8F5E9),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Text(
-                l10n.changePhoto,
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 14,
-                ),
-              ),
-            ),
-            const SizedBox(height: 32),
-
-            // My Allergies Section
-            _buildSectionHeader(l10n.myAllergies),
-            const SizedBox(height: 16),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.02),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
+            // Info Section
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Wrap(
-                    spacing: 12,
-                    runSpacing: 12,
-                    children: PreferencesService.selectedAllergies.isEmpty
-                        ? [
-                            Text(
-                              'No allergies selected',
-                              style: TextStyle(color: Colors.grey[600]),
-                            ),
-                          ]
-                        : PreferencesService.selectedAllergies.map((allergy) {
-                            final data = PreferencesService.allergyData
-                                .firstWhere(
-                                  (a) => a['name'] == allergy,
-                                  orElse: () => {
-                                    'name': allergy,
-                                    'icon': Icons.info,
-                                  },
-                                );
-                            return _buildChip(
-                              allergy,
-                              data['icon'] as IconData,
-                              const Color(0xFFF5F5F5),
-                              Colors.blueGrey,
-                            );
-                          }).toList(),
+                  Text(
+                    displayName,
+                    style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    email,
+                    style: TextStyle(fontSize: 14, color: Colors.grey[600]),
                   ),
                   const SizedBox(height: 16),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 50,
-                    child: ElevatedButton.icon(
-                      onPressed: () async {
-                        await Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                const AllergySelectionScreen(isEditing: true),
-                          ),
-                        );
-                        setState(() {}); // Refresh local UI after saving
-                      },
-                      icon: const Icon(Icons.add_circle, color: Colors.white),
-                      label: Text(
-                        l10n.addNewAllergy,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: _primaryColor,
-                        foregroundColor: Colors.white,
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
+                  // Change Photo Button
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFE8F5E9),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Text(
+                      l10n.changePhoto,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14,
                       ),
                     ),
                   ),
                 ],
               ),
             ),
+            const SizedBox(height: 32),
 
+            // My Allergies Section (Using the same view as Main Screen)
+            const AllergyProfileSection(),
             const SizedBox(height: 32),
 
 
             // Account Section
-            _buildSectionHeader(l10n.account),
-            const SizedBox(height: 16),
-            Container(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.02),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Column(
                 children: [
-                  _buildActionTile(
-                    l10n.emailAddress,
-                    Icons.email,
-                    trailingText: email.isNotEmpty ? email : null,
-                  ),
-                  const Divider(height: 1, indent: 16, endIndent: 16),
-                  _buildActionTile(
-                    'Log Out', // TODO: Localize Log Out
-                    Icons.logout,
-                    textColor: Colors.red,
-                    iconColor: Colors.red,
-                    onTap: () => _handleLogout(context),
+                  _buildSectionHeader(l10n.account),
+                  const SizedBox(height: 16),
+                  Container(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(16),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.02),
+                          blurRadius: 10,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      children: [
+                        _buildActionTile(
+                          l10n.emailAddress,
+                          Icons.email,
+                          trailingText: email.isNotEmpty ? email : null,
+                        ),
+                        const Divider(height: 1, indent: 16, endIndent: 16),
+                        _buildActionTile(
+                          l10n.logOutText,
+                          Icons.logout,
+                          textColor: Colors.red,
+                          iconColor: Colors.red,
+                          onTap: () => _handleLogout(context),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -290,7 +224,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Widget _buildSectionHeader(String title) {
     return Align(
-      alignment: Alignment.centerLeft,
+      alignment: Alignment.centerRight,
       child: Text(
         title,
         style: const TextStyle(
@@ -302,30 +236,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  Widget _buildChip(String label, IconData icon, Color bgColor, Color fgColor) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: BoxDecoration(
-        color: bgColor,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, color: fgColor, size: 16),
-          const SizedBox(width: 8),
-          Text(
-            label,
-            style: TextStyle(
-              color: fgColor,
-              fontWeight: FontWeight.bold,
-              fontSize: 14,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+
 
 
 
