@@ -326,10 +326,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-
-
-
-
   Widget _buildActionTile(
     String title,
     IconData icon, {
@@ -358,13 +354,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   trailingText,
                   style: TextStyle(color: Colors.grey[400], fontSize: 14),
                 ),
-                const SizedBox(width: 4),
-                Icon(Icons.chevron_right, color: Colors.grey[400], size: 20),
+                if (onTap != null) ...[
+                  const SizedBox(width: 4),
+                  Icon(Icons.chevron_right, color: Colors.grey[400], size: 20),
+                ],
               ],
             )
           : (trailingIcon != null
-                ? Icon(trailingIcon, color: Colors.grey[400], size: 20)
-                : null),
+              ? Icon(trailingIcon, color: Colors.grey[400], size: 20)
+              : (onTap != null
+                  ? Icon(Icons.chevron_right, color: Colors.grey[400], size: 20)
+                  : null)),
     );
   }
 }
