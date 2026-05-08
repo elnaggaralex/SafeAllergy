@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:openfoodfacts/openfoodfacts.dart' as off;
+import 'package:safe_allergy/services/allergy_service.dart';
 import '../../domain/entities/product_entity.dart';
 
 class ProductModel extends ProductEntity {
@@ -52,8 +53,8 @@ class ProductModel extends ProductEntity {
           ?.getValue(off.Nutrient.energyKCal, off.PerSize.oneHundredGrams)
           ?.toInt()
           .toString(),
-      // We'll trust our logic for isSafe elsewhere, or a default
-      isSafe: true,
+      isSafe: AllergyService.isProductSafe(product),
+      freeFrom: AllergyService.getFreeFromAllergens(product),
       isOrganic: product.labels?.contains('organic') ?? false,
       storeId: null,
     );

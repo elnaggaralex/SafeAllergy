@@ -194,6 +194,18 @@ abstract class AppLocalizations {
   /// **'Gluten'**
   String get gluten;
 
+  /// No description provided for @shellfishFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Shellfish Free'**
+  String get shellfishFree;
+
+  /// No description provided for @eggsFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Egg Free'**
+  String get eggsFree;
+
   /// No description provided for @other.
   ///
   /// In en, this message translates to:
@@ -1135,6 +1147,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Error fetching product data'**
   String get errorFetchingProduct;
+
+  /// No description provided for @noAllergyInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'No allergy information available'**
+  String get noAllergyInfo;
+
+  /// No description provided for @noDescriptionAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No description available for this product'**
+  String get noDescriptionAvailable;
+
+  /// No description provided for @notOrganic.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard Product'**
+  String get notOrganic;
 }
 
 class _AppLocalizationsDelegate

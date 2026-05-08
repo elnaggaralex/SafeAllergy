@@ -15,6 +15,8 @@
     "soy": "صويا",
     "treeNuts": "مكسرات",
     "gluten": "جلوتين",
+    "shellfishFree": "خالٍ من القشريات",
+    "eggsFree": "خالٍ من البيض",
     "other": "آخر",
     "add": "إضافة",
     "recommendedForYou": "موصى به لك",
@@ -185,5 +187,8 @@
     "contactUs": "اتصل بنا",
     "termsOfService": "شروط الخدمة",
     "productNotFound": "لم يتم العثور على المنتج",
-    "errorFetchingProduct": "حدث خطأ أثناء جلب بيانات المنتج"
+    "errorFetchingProduct": "حدث خطأ أثناء جلب بيانات المنتج",
+    "noAllergyInfo": "لا تتوفر معلومات عن الحساسية",
+    "noDescriptionAvailable": "لا يتوفر وصف لهذا المنتج",
+    "notOrganic": "غير عضوي"
 }

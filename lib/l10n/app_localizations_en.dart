@@ -62,6 +62,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gluten => 'Gluten';
 
   @override
+  String get shellfishFree => 'Shellfish Free';
+
+  @override
+  String get eggsFree => 'Egg Free';
+
+  @override
   String get other => 'Other';
 
   @override
@@ -556,4 +562,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorFetchingProduct => 'Error fetching product data';
+
+  @override
+  String get noAllergyInfo => 'No allergy information available';
+
+  @override
+  String get noDescriptionAvailable =>
+      'No description available for this product';
+
+  @override
+  String get notOrganic => 'Standard Product';
 }

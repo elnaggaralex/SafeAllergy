@@ -15,6 +15,8 @@
     "soy": "Soy",
     "treeNuts": "Tree Nuts",
     "gluten": "Gluten",
+    "shellfishFree": "Shellfish Free",
+    "eggsFree": "Egg Free",
     "other": "Other",
     "add": "Add",
     "recommendedForYou": "Recommended for you",
@@ -185,5 +187,8 @@
     "contactUs": "Contact Us",
     "termsOfService": "Terms of Service",
     "productNotFound": "Product not found",
-    "errorFetchingProduct": "Error fetching product data"
+    "errorFetchingProduct": "Error fetching product data",
+    "noAllergyInfo": "No allergy information available",
+    "noDescriptionAvailable": "No description available for this product",
+    "notOrganic": "Standard Product"
 }

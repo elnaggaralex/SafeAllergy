@@ -208,7 +208,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
               title: l10n.aboutProduct,
               primaryColor: _primary,
               child: Text(
-                product.description ?? 'حليب شوفان كريمي عالي الجودة مصنوع من شوفان عضوي معتمد خالٍ من الجلوتين. مثالي للقهوة أو الحبوب أو الشرب مباشرة.',
+                product.description ?? l10n.noDescriptionAvailable,
                 style: TextStyle(
                   color: Colors.grey[700],
                   fontSize: 14,
@@ -295,44 +295,26 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 
             const SizedBox(height: 24),
 
-            // Free From Section
             ProductSection(
               title: l10n.freeFromIngredients,
               primaryColor: _primary,
-              child: Wrap(
-                spacing: 12,
-                runSpacing: 12,
-                children: product.freeFrom.isNotEmpty
-                    ? product.freeFrom.map((name) {
+              child: product.freeFrom.isNotEmpty
+                  ? Wrap(
+                      spacing: 12,
+                      runSpacing: 12,
+                      alignment: WrapAlignment.start,
+                      children: product.freeFrom.map((name) {
                         return AllergyChip(
                           label: _getAllergyLabel(l10n, name),
                           icon: PreferencesService.getIconForAllergy(name),
                           primaryColor: _primary,
                         );
-                      }).toList()
-                    : [
-                        AllergyChip(
-                          label: l10n.dairyFree,
-                          icon: PreferencesService.getIconForAllergy('Dairy'),
-                          primaryColor: _primary,
-                        ),
-                        AllergyChip(
-                          label: l10n.nutsFree,
-                          icon: PreferencesService.getIconForAllergy('Tree Nuts'),
-                          primaryColor: _primary,
-                        ),
-                        AllergyChip(
-                          label: l10n.glutenFree,
-                          icon: PreferencesService.getIconForAllergy('Gluten'),
-                          primaryColor: _primary,
-                        ),
-                        AllergyChip(
-                          label: l10n.soyFree,
-                          icon: PreferencesService.getIconForAllergy('Soy'),
-                          primaryColor: _primary,
-                        ),
-                      ],
-              ),
+                      }).toList(),
+                    )
+                  : Text(
+                      l10n.noAllergyInfo, // You might need to add this to l10n
+                      style: TextStyle(color: Colors.grey[600]),
+                    ),
             ),
 
 
@@ -345,7 +327,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   Expanded(
                     child: ProductDetailCard(
                       label: '',
-                      value: '${product.calories ?? "120"} ${l10n.kcal}',
+                      value: '${product.calories ?? "--"} ${l10n.kcal}',
                       color: const Color(0xFFE8F9ED),
                       labelColor: Colors.green[800]!,
                     ),
@@ -354,10 +336,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   Expanded(
                     child: ProductDetailCard(
                       label: '',
-                      value: l10n.certifiedOrganic,
-                      color: const Color(0xFFFFF1EB),
-                      labelColor: const Color(0xFFC76239),
-                      icon: Icons.eco,
+                      value: product.isOrganic ? l10n.certifiedOrganic : l10n.notOrganic,
+                      color: product.isOrganic ? const Color(0xFFFFF1EB) : Colors.grey[100]!,
+                      labelColor: product.isOrganic ? const Color(0xFFC76239) : Colors.grey[600]!,
+                      icon: product.isOrganic ? Icons.eco : Icons.info_outline,
                     ),
                   ),
                 ],
@@ -384,6 +366,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
         return l10n.glutenFree;
       case 'soy':
         return l10n.soyFree;
+      case 'shellfish':
+        return l10n.shellfishFree;
+      case 'eggs':
+        return l10n.eggsFree;
       default:
         return name;
     }

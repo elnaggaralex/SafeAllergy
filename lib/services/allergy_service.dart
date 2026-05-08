@@ -4,13 +4,13 @@ import 'preferences_service.dart';
 
 class AllergyService {
   static final Map<String, List<String>> _allergyMap = {
-    'Dairy': ['en:milk', 'en:dairy', 'fr:lait'],
-    'Peanuts': ['en:peanuts', 'fr:arachides'],
-    'Gluten': ['en:gluten', 'fr:gluten'],
-    'Shellfish': ['en:crustaceans', 'en:molluscs', 'fr:crustaces', 'fr:mollusques'],
-    'Eggs': ['en:eggs', 'fr:oeufs'],
-    'Soy': ['en:soya', 'fr:soja'],
-    'Tree Nuts': ['en:nuts', 'fr:fruits-a-coque'],
+    'Dairy': ['en:milk', 'en:dairy', 'fr:lait', 'en:butter', 'en:cheese', 'en:cream', 'en:yogurt'],
+    'Peanuts': ['en:peanuts', 'fr:arachides', 'en:peanut'],
+    'Gluten': ['en:gluten', 'fr:gluten', 'en:wheat', 'en:barley', 'en:rye', 'en:oats'],
+    'Shellfish': ['en:crustaceans', 'en:molluscs', 'fr:crustaces', 'fr:mollusques', 'en:shrimp', 'en:prawns', 'en:crab', 'en:lobster'],
+    'Eggs': ['en:eggs', 'fr:oeufs', 'en:egg'],
+    'Soy': ['en:soya', 'fr:soja', 'en:soy', 'en:soybeans', 'en:soybean'],
+    'Tree Nuts': ['en:nuts', 'fr:fruits-a-coque', 'en:hazelnuts', 'en:hazelnut', 'en:almonds', 'en:almond', 'en:walnuts', 'en:walnut', 'en:cashews', 'en:cashew', 'en:pistachios', 'en:pistachio'],
   };
 
   static List<String> getProductAllergens(Product product) {
@@ -77,5 +77,12 @@ class AllergyService {
     }
     
     return true;
+  }
+
+  static List<String> getFreeFromAllergens(Product product) {
+    final productAllergens = getProductAllergens(product);
+    final allSupportedAllergens = _allergyMap.keys.toList();
+    
+    return allSupportedAllergens.where((a) => !productAllergens.contains(a)).toList();
   }
 }

@@ -62,6 +62,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gluten => 'جلوتين';
 
   @override
+  String get shellfishFree => 'خالٍ من القشريات';
+
+  @override
+  String get eggsFree => 'خالٍ من البيض';
+
+  @override
   String get other => 'آخر';
 
   @override
@@ -556,4 +562,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errorFetchingProduct => 'حدث خطأ أثناء جلب بيانات المنتج';
+
+  @override
+  String get noAllergyInfo => 'لا تتوفر معلومات عن الحساسية';
+
+  @override
+  String get noDescriptionAvailable => 'لا يتوفر وصف لهذا المنتج';
+
+  @override
+  String get notOrganic => 'غير عضوي';
 }

@@ -18,6 +18,7 @@ class _AllergyProfileSectionState extends State<AllergyProfileSection> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16.0),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -63,6 +64,7 @@ class _AllergyProfileSectionState extends State<AllergyProfileSection> {
             child: Wrap(
               spacing: 12,
               runSpacing: 12,
+              alignment: WrapAlignment.start,
               children: [
                 ...PreferencesService.selectedAllergies.map((allergy) {
                   return AllergyItemChip(allergyName: allergy);

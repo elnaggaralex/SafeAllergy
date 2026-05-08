@@ -635,6 +635,7 @@ class _ScannerScreenState extends State<ScannerScreen>
                                     Wrap(
                                       spacing: 8,
                                       runSpacing: 8,
+                                      alignment: WrapAlignment.start,
                                       children: AllergyService.getProductAllergens(_detectedProduct!)
                                           .map((allergy) {
                                         final isUserAllergy = PreferencesService.selectedAllergies.contains(allergy);
