@@ -257,7 +257,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get termsPrivacyText =>
-      'بالتسجيل، فإنك توافق على شروط الخدمة وسياسة الخصوصية الخاصة بنا';
+      'بالتسجيل، فإنك توافق على شروط الاستخدام وسياسة الخصوصية الخاصة بنا';
 
   @override
   String get enterFullNameError => 'يرجى إدخال اسمك الكامل.';

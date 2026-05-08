@@ -3,6 +3,7 @@ import 'package:flutter/gestures.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/services/preferences_service.dart';
+import 'package:safe_allergy/screens/terms_screen.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -390,8 +391,9 @@ class _SignupScreenState extends State<SignupScreen> {
                     ? null
                     : (_isLoginMode ? _signIn : _signUp),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF13EC5B),
-                  foregroundColor: Colors.white,
+                  backgroundColor: _isLoginMode ? Colors.white : const Color(0xFF13EC5B),
+                  foregroundColor: const Color(0xFF13EC5B),
+                  side: _isLoginMode ? const BorderSide(color: Color(0xFF13EC5B), width: 2) : BorderSide.none,
                   disabledBackgroundColor: const Color(
                     0xFF13EC5B,
                   ).withValues(alpha: 0.6),
@@ -417,23 +419,26 @@ class _SignupScreenState extends State<SignupScreen> {
                         children: [
                           Text(
                             _isLoginMode ? l10n.logInText : l10n.signUp,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF0F172A),
+                              color: _isLoginMode ? const Color(0xFF13EC5B) : const Color(0xFF0F172A),
                             ),
                           ),
                           const SizedBox(width: 8),
-                          const Icon(
+                          Icon(
                             Icons.arrow_forward,
-                            color: Color(0xFF0F172A),
+                            color: _isLoginMode ? const Color(0xFF13EC5B) : const Color(0xFF0F172A),
                             size: 18,
                           ),
                         ],
                       ),
               ),
 
-              const SizedBox(height: 32),
+              const SizedBox(height: 12),
+              // Terms & Privacy with clickable links
+              _buildTermsPrivacyText(l10n),
+              const SizedBox(height: 24),
 
               // Toggle between Sign Up and Log In
               Row(
@@ -523,11 +528,6 @@ class _SignupScreenState extends State<SignupScreen> {
                 ],
               ),
 
-              const SizedBox(height: 24),
-
-              // Terms & Privacy with clickable links
-              _buildTermsPrivacyText(l10n),
-
               const SizedBox(height: 40),
             ],
           ),
@@ -541,6 +541,7 @@ class _SignupScreenState extends State<SignupScreen> {
     
     // Arabic specific phrases from app_ar.arb
     const termsAr = 'شروط الخدمة';
+    const termsAr2 = 'شروط الاستخدام';
     const privacyAr = 'سياسة الخصوصية';
     
     // English specific phrases from app_en.arb
@@ -549,6 +550,7 @@ class _SignupScreenState extends State<SignupScreen> {
 
     // Find indices for current locale
     int termsStart = fullText.indexOf(termsAr);
+    if (termsStart == -1) termsStart = fullText.indexOf(termsAr2);
     if (termsStart == -1) termsStart = fullText.indexOf(termsEn);
     
     int privacyStart = fullText.indexOf(privacyAr);
@@ -563,7 +565,9 @@ class _SignupScreenState extends State<SignupScreen> {
       );
     }
 
-    final String termsString = termsStart != -1 ? (fullText.contains(termsAr) ? termsAr : termsEn) : '';
+    final String termsString = termsStart != -1 
+        ? (fullText.contains(termsAr) ? termsAr : (fullText.contains(termsAr2) ? termsAr2 : termsEn)) 
+        : '';
     final String privacyString = privacyStart != -1 ? (fullText.contains(privacyAr) ? privacyAr : privacyEn) : '';
 
     // Logic to split the string into parts for RichText
@@ -582,6 +586,7 @@ class _SignupScreenState extends State<SignupScreen> {
       int start = phrase['start'] as int;
       String text = phrase['text'] as String;
       String title = phrase['title'] as String;
+      bool isTerms = text == termsAr || text == termsAr2 || text == termsEn;
 
       // Add text before the link
       if (start > currentPos) {
@@ -598,7 +603,16 @@ class _SignupScreenState extends State<SignupScreen> {
             decoration: TextDecoration.underline,
           ),
           recognizer: TapGestureRecognizer()
-            ..onTap = () => _showPlaceholderDialog(title),
+            ..onTap = () {
+              if (isTerms) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const TermsScreen()),
+                );
+              } else {
+                _showPlaceholderDialog(title);
+              }
+            },
         ),
       );
       currentPos = start + text.length;
