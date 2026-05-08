@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'SafeFood'**
+  /// **'حساسية آمنة'**
   String get appTitle;
 
   /// No description provided for @helloName.
@@ -1037,7 +1037,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyIntro.
   ///
   /// In en, this message translates to:
-  /// **'At SafeAllergy, we consider your health data part of your sacred privacy. This app is designed to be a safe \'urban haven\' where you can discover food and products without worry. This policy explains how we collect, use, and protect your information.'**
+  /// **'At حساسية آمنة, we consider your health data part of your sacred privacy. This app is designed to be a safe \'urban haven\' where you can discover food and products without worry. This policy explains how we collect, use, and protect your information.'**
   String get privacyIntro;
 
   /// No description provided for @dataCollection.

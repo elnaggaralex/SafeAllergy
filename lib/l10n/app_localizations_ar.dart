@@ -9,7 +9,7 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appTitle => 'سيف فود';
+  String get appTitle => 'حساسية آمنة';
 
   @override
   String helloName(Object name) {
@@ -503,7 +503,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get privacyIntro =>
-      'في SafeAllergy، نعتبر بياناتك الصحية جزءاً من خصوصيتك المقدسة. تم تصميم هذا التطبيق ليكون \"ملاذاً حضرياً\" آمناً، حيث يمكنك اكتشاف الأطعمة والمنتجات دون قلق. توضح هذه السياسة كيف نقوم بجمع واستخدام وحماية معلوماتك.';
+      'في حساسية آمنة، نعتبر بياناتك الصحية جزءاً من خصوصيتك المقدسة. تم تصميم هذا التطبيق ليكون \"ملاذاً حضرياً\" آمناً، حيث يمكنك اكتشاف الأطعمة والمنتجات دون قلق. توضح هذه السياسة كيف نقوم بجمع واستخدام وحماية معلوماتك.';
 
   @override
   String get dataCollection => 'جمع المعلومات';

@@ -17,7 +17,7 @@ void main() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await di.init();
   await PreferencesService.init();
-  OpenFoodAPIConfiguration.userAgent = UserAgent(name: 'SafeAllergy');
+  OpenFoodAPIConfiguration.userAgent = UserAgent(name: 'حساسية آمنة');
   runApp(const SafeFoodApp());
 }
 
@@ -27,7 +27,7 @@ class SafeFoodApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'SafeAllergy',
+      title: 'حساسية آمنة',
       debugShowCheckedModeBanner: false,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
