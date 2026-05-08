@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/services/preferences_service.dart';
@@ -146,6 +147,22 @@ class _SignupScreenState extends State<SignupScreen> {
         backgroundColor: Colors.redAccent,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      ),
+    );
+  }
+
+  void _showPlaceholderDialog(String title) {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(title),
+        content: const Text('هذا النص هو مثال لمساحة محتوى سياسة الخصوصية أو شروط الخدمة. سيتم استبداله بالمحتوى الفعلي لاحقاً.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('إغلاق'),
+          ),
+        ],
       ),
     );
   }
@@ -508,22 +525,100 @@ class _SignupScreenState extends State<SignupScreen> {
 
               const SizedBox(height: 24),
 
-              // Terms & Privacy
-              Text(
-                l10n.termsPrivacyText,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFF94A3B8),
-                  letterSpacing: 0.5,
-                ),
-              ),
+              // Terms & Privacy with clickable links
+              _buildTermsPrivacyText(l10n),
 
               const SizedBox(height: 40),
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildTermsPrivacyText(AppLocalizations l10n) {
+    final fullText = l10n.termsPrivacyText;
+    
+    // Arabic specific phrases from app_ar.arb
+    const termsAr = 'شروط الخدمة';
+    const privacyAr = 'سياسة الخصوصية';
+    
+    // English specific phrases from app_en.arb
+    const termsEn = 'Terms of Service';
+    const privacyEn = 'Privacy Policy';
+
+    // Find indices for current locale
+    int termsStart = fullText.indexOf(termsAr);
+    if (termsStart == -1) termsStart = fullText.indexOf(termsEn);
+    
+    int privacyStart = fullText.indexOf(privacyAr);
+    if (privacyStart == -1) privacyStart = fullText.indexOf(privacyEn);
+
+    // If we can't find them, fall back to simple text
+    if (termsStart == -1 || privacyStart == -1) {
+      return Text(
+        fullText,
+        textAlign: TextAlign.center,
+        style: const TextStyle(fontSize: 10, color: Color(0xFF94A3B8)),
+      );
+    }
+
+    final String termsString = termsStart != -1 ? (fullText.contains(termsAr) ? termsAr : termsEn) : '';
+    final String privacyString = privacyStart != -1 ? (fullText.contains(privacyAr) ? privacyAr : privacyEn) : '';
+
+    // Logic to split the string into parts for RichText
+    // Note: This is a simplified approach assuming terms comes before privacy or vice versa
+    List<TextSpan> spans = [];
+    
+    // Sort the phrases by their position in the string
+    var phrases = [
+      {'text': termsString, 'start': termsStart, 'title': 'شروط الخدمة'},
+      {'text': privacyString, 'start': privacyStart, 'title': 'سياسة الخصوصية'}
+    ];
+    phrases.sort((a, b) => (a['start'] as int).compareTo(b['start'] as int));
+
+    int currentPos = 0;
+    for (var phrase in phrases) {
+      int start = phrase['start'] as int;
+      String text = phrase['text'] as String;
+      String title = phrase['title'] as String;
+
+      // Add text before the link
+      if (start > currentPos) {
+        spans.add(TextSpan(text: fullText.substring(currentPos, start)));
+      }
+
+      // Add the clickable link
+      spans.add(
+        TextSpan(
+          text: text,
+          style: const TextStyle(
+            color: Color(0xFF13EC5B),
+            fontWeight: FontWeight.bold,
+            decoration: TextDecoration.underline,
+          ),
+          recognizer: TapGestureRecognizer()
+            ..onTap = () => _showPlaceholderDialog(title),
+        ),
+      );
+      currentPos = start + text.length;
+    }
+
+    // Add remaining text
+    if (currentPos < fullText.length) {
+      spans.add(TextSpan(text: fullText.substring(currentPos)));
+    }
+
+    return RichText(
+      textAlign: TextAlign.center,
+      text: TextSpan(
+        style: const TextStyle(
+          fontSize: 11,
+          fontFamily: 'Inter',
+          color: Color(0xFF94A3B8),
+          height: 1.5,
+        ),
+        children: spans,
       ),
     );
   }
