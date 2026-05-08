@@ -1,11 +1,49 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'dart:convert';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 
 class HomeHeader extends StatelessWidget {
   final VoidCallback onProfileTap;
 
   const HomeHeader({super.key, required this.onProfileTap});
+
+  Widget _buildAvatarImage(String? photoUrl, String displayName) {
+    if (photoUrl == null || photoUrl.isEmpty) {
+      return Container(
+        color: const Color(0xFFD4E7D6),
+        alignment: Alignment.center,
+        child: Text(
+          displayName.isNotEmpty ? displayName[0].toUpperCase() : 'U',
+          style: const TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF13EC5B),
+          ),
+        ),
+      );
+    }
+
+    if (photoUrl.startsWith('data:image')) {
+      try {
+        final base64String = photoUrl.split(',').last;
+        return Image.memory(
+          base64Decode(base64String),
+          fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) => const Icon(Icons.error),
+        );
+      } catch (e) {
+        return const Icon(Icons.error);
+      }
+    }
+
+    return Image.network(
+      photoUrl,
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) => const Icon(Icons.error),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,20 +76,17 @@ class HomeHeader extends StatelessWidget {
                         'assets/images/not_logged_in_icon.png',
                         fit: BoxFit.cover,
                       )
-                    : photoUrl != null
-                        ? Image.network(photoUrl, fit: BoxFit.cover)
-                        : Container(
-                            color: const Color(0xFFD4E7D6),
-                            alignment: Alignment.center,
-                            child: Text(
-                              displayName[0].toUpperCase(),
-                              style: const TextStyle(
-                                fontSize: 20,
-                                fontWeight: FontWeight.bold,
-                                color: Color(0xFF13EC5B),
-                              ),
-                            ),
-                          ),
+                    : StreamBuilder<DocumentSnapshot>(
+                        stream: FirebaseFirestore.instance
+                            .collection('users')
+                            .doc(user.uid)
+                            .snapshots(),
+                        builder: (context, snapshot) {
+                          final userData = snapshot.data?.data() as Map<String, dynamic>?;
+                          final firestorePhotoUrl = userData?['photoUrl'] as String?;
+                          return _buildAvatarImage(firestorePhotoUrl ?? photoUrl, displayName);
+                        },
+                      ),
               ),
             ),
             const SizedBox(width: 12),

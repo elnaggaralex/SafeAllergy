@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:image_picker/image_picker.dart';
+import 'dart:io';
+import 'dart:convert';
 import 'package:safe_allergy/l10n/app_localizations.dart';
-import 'package:safe_allergy/services/preferences_service.dart';
-import 'package:safe_allergy/screens/allergy_selection_screen.dart';
+import 'package:safe_allergy/services/firestore_service.dart';
 import 'package:safe_allergy/screens/home/widgets/allergy_profile_section.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -15,6 +17,56 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   final Color _primaryColor = const Color(0xFF13EC5B);
+  final ImagePicker _picker = ImagePicker();
+  bool _isUploading = false;
+
+  Future<void> _pickAndUploadImage() async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) return;
+
+    final XFile? image = await _picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 30, // Higher compression
+      maxWidth: 256,    // Small size for Base64 storage
+      maxHeight: 256,
+    );
+
+    if (image == null) return;
+
+    setState(() => _isUploading = true);
+
+    try {
+      // 1. Read bytes and convert to Base64
+      final bytes = await File(image.path).readAsBytes();
+      final String base64Image = 'data:image/jpeg;base64,${base64Encode(bytes)}';
+
+      // 2. Update Firestore
+      await FirestoreService().updateUserProfileImage(user.uid, base64Image);
+
+      // 3. Optional: Try to update Firebase Auth (might fail if too long, but we'll rely on Firestore)
+      try {
+        await user.updatePhotoURL(base64Image);
+      } catch (e) {
+        debugPrint('Auth photoURL update failed (likely too long), continuing with Firestore: $e');
+      }
+
+      if (mounted) {
+        setState(() {}); // Refresh UI
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Profile image updated successfully!')),
+        );
+      }
+    } catch (e) {
+      debugPrint('Error saving image: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Failed to save image: $e')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isUploading = false);
+    }
+  }
 
   Future<void> _handleLogout(BuildContext context) async {
     final l10n = AppLocalizations.of(context)!;
@@ -55,8 +107,35 @@ class _ProfileScreenState extends State<ProfileScreen> {
       navigator.popUntil((route) => route.isFirst);
     }
   }
-  // I actually didn't add a specific "Log Out" button text key, let me add it to the arb files.
-  // Oh wait, I see "logInText" but not "logOutText".
+
+  Widget _buildAvatarImage(String? photoUrl) {
+    if (photoUrl == null || photoUrl.isEmpty) {
+      return Image.asset(
+        'assets/images/app_icon.png',
+        fit: BoxFit.cover,
+      );
+    }
+
+    if (photoUrl.startsWith('data:image')) {
+      try {
+        final base64String = photoUrl.split(',').last;
+        return Image.memory(
+          base64Decode(base64String),
+          fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) => const Icon(Icons.error),
+        );
+      } catch (e) {
+        return const Icon(Icons.error);
+      }
+    }
+
+    return Image.network(
+      photoUrl,
+      fit: BoxFit.cover,
+      key: ValueKey(photoUrl),
+      errorBuilder: (context, error, stackTrace) => const Icon(Icons.error),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -104,16 +183,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           : const Color(0xFFD4E7D6),
                     ),
                     child: ClipOval(
-                      child: (user == null || user.isAnonymous)
-                          ? Image.asset(
-                              'assets/images/not_logged_in_icon.png',
-                              fit: BoxFit.cover,
-                            )
-                          : photoUrl != null
-                              ? Image.network(photoUrl, fit: BoxFit.cover)
-                              : Image.asset(
-                                  'assets/images/app_icon.png',
+                      child: _isUploading
+                          ? const Center(child: CircularProgressIndicator())
+                          : (user == null || user.isAnonymous)
+                              ? Image.asset(
+                                  'assets/images/not_logged_in_icon.png',
                                   fit: BoxFit.cover,
+                                )
+                              : StreamBuilder<DocumentSnapshot>(
+                                  stream: FirebaseFirestore.instance
+                                      .collection('users')
+                                      .doc(user.uid)
+                                      .snapshots(),
+                                  builder: (context, snapshot) {
+                                    final userData = snapshot.data?.data() as Map<String, dynamic>?;
+                                    final firestorePhotoUrl = userData?['photoUrl'] as String?;
+                                    // Fallback to auth photoUrl if firestore is empty
+                                    return _buildAvatarImage(firestorePhotoUrl ?? photoUrl);
+                                  },
                                 ),
                     ),
                   ),
@@ -150,17 +237,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                   const SizedBox(height: 16),
                   // Change Photo Button
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFE8F5E9),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      l10n.changePhoto,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 14,
+                  GestureDetector(
+                    onTap: _isUploading ? null : _pickAndUploadImage,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFE8F5E9),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        _isUploading ? 'Uploading...' : l10n.changePhoto,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                        ),
                       ),
                     ),
                   ),

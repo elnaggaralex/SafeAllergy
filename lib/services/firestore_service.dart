@@ -144,4 +144,13 @@ class FirestoreService {
     }
     await batch.commit();
   }
+
+  // ── Users ─────────────────────────────────────────────────────────────────
+
+  Future<void> updateUserProfileImage(String uid, String photoUrl) async {
+    await _db.collection('users').doc(uid).set({
+      'photoUrl': photoUrl,
+      'updatedAt': FieldValue.serverTimestamp(),
+    }, SetOptions(merge: true));
+  }
 }
