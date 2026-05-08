@@ -183,5 +183,7 @@
     "legalRightsDesc": "You have the full right to access your data, correct it, or request its permanent deletion from our systems at any time. We believe in user ownership of their data.",
     "requestDataReport": "Request Data Report",
     "contactUs": "Contact Us",
-    "termsOfService": "Terms of Service"
+    "termsOfService": "Terms of Service",
+    "productNotFound": "Product not found",
+    "errorFetchingProduct": "Error fetching product data"
 }

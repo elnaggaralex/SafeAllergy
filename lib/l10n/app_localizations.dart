@@ -1123,6 +1123,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Terms of Service'**
   String get termsOfService;
+
+  /// No description provided for @productNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Product not found'**
+  String get productNotFound;
+
+  /// No description provided for @errorFetchingProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Error fetching product data'**
+  String get errorFetchingProduct;
 }
 
 class _AppLocalizationsDelegate

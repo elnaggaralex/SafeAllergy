@@ -550,4 +550,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get termsOfService => 'شروط الخدمة';
+
+  @override
+  String get productNotFound => 'لم يتم العثور على المنتج';
+
+  @override
+  String get errorFetchingProduct => 'حدث خطأ أثناء جلب بيانات المنتج';
 }

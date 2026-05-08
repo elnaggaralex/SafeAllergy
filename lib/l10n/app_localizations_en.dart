@@ -550,4 +550,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get termsOfService => 'Terms of Service';
+
+  @override
+  String get productNotFound => 'Product not found';
+
+  @override
+  String get errorFetchingProduct => 'Error fetching product data';
 }

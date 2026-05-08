@@ -430,6 +430,7 @@ class _ScannerScreenState extends State<ScannerScreen>
       final product = await FoodService.getProduct(barcode);
       if (!mounted) return;
 
+      final l10n = AppLocalizations.of(context)!;
       if (product != null) {
         final alreadySaved = await SavedService.isProductSaved(barcode);
         if (!mounted) return;
@@ -441,14 +442,15 @@ class _ScannerScreenState extends State<ScannerScreen>
       } else {
         setState(() {
           _isLoading = false;
-          _errorMessage = 'Product not found';
+          _errorMessage = l10n.productNotFound;
         });
       }
     } catch (e) {
       if (!mounted) return;
+      final l10n = AppLocalizations.of(context)!;
       setState(() {
         _isLoading = false;
-        _errorMessage = 'Error fetching product';
+        _errorMessage = l10n.errorFetchingProduct;
       });
     }
   }
