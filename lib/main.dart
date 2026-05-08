@@ -9,7 +9,6 @@ import 'package:safe_allergy/services/preferences_service.dart';
 import 'screens/onboarding/onboarding_screen.dart';
 import 'screens/allergy_selection/allergy_selection_screen.dart';
 import 'screens/home/home_screen.dart';
-import 'screens/signup/signup_screen.dart';
 import 'package:safe_allergy/core/injection/injection_container.dart' as di;
 
 void main() async {
@@ -52,14 +51,12 @@ class SafeFoodApp extends StatelessWidget {
             return const OnboardingScreen();
           }
 
-          if (snapshot.data == null) {
-            return const SignupScreen();
-          }
-
-          if (!PreferencesService.hasCompletedSetup) {
+          // If logged in but hasn't completed setup, show allergy selection
+          if (snapshot.data != null && !PreferencesService.hasCompletedSetup) {
             return const AllergySelectionScreen();
           }
 
+          // Otherwise, always show HomeScreen (it handles its own guest mode)
           return const HomeScreen();
         },
       ),
