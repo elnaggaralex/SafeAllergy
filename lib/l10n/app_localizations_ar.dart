@@ -488,4 +488,66 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get showLess => 'عرض أقل';
+
+  @override
+  String get privacyPolicy => 'سياسة الخصوصية';
+
+  @override
+  String get termsAndPrivacy => 'الشروط والخصوصية';
+
+  @override
+  String get privacyIsOurSafety => 'خصوصيتك هي أماننا';
+
+  @override
+  String get privacyCommitment => 'نحن نلتزم بحماية بياناتك';
+
+  @override
+  String get privacyIntro =>
+      'في SafeAllergy، نعتبر بياناتك الصحية جزءاً من خصوصيتك المقدسة. تم تصميم هذا التطبيق ليكون \"ملاذاً حضرياً\" آمناً، حيث يمكنك اكتشاف الأطعمة والمنتجات دون قلق. توضح هذه السياسة كيف نقوم بجمع واستخدام وحماية معلوماتك.';
+
+  @override
+  String get dataCollection => 'جمع المعلومات';
+
+  @override
+  String get dataCollectionDesc =>
+      'نجمع المعلومات التي تقدمها لنا مباشرة، مثل ملفك الشخصي للحساسية، لتقديم تجربة مخصصة. لا نجمع أي بيانات غير ضرورية لعمل التطبيق الأساسي.';
+
+  @override
+  String get profileInfo => 'معلومات الحساب الشخصي';
+
+  @override
+  String get allergyLists => 'قوائم الحساسية والمكونات المحظورة';
+
+  @override
+  String get scanHistoryLocal => 'سجل المسح الضوئي (محلياً فقط)';
+
+  @override
+  String get dataUsage => 'استخدام البيانات';
+
+  @override
+  String get dataUsageDesc =>
+      'نستخدم بياناتك لتحسين دقة خوارزميات الكشف عن مسببات الحساسية وتخصيص التنبيهات الفورية لك عند المسح الضوئي للمنتجات.';
+
+  @override
+  String get dataSecurity => 'أمن المعلومات';
+
+  @override
+  String get dataSecurityDesc =>
+      'نطبق تشفيراً من طرف إلى طرف لجميع البيانات الحساسة. يتم تخزين معلوماتك على خوادم محمية تلتزم بأعلى معايير الأمن السيبراني العالمي.';
+
+  @override
+  String get legalRights => 'حقوقك القانونية';
+
+  @override
+  String get legalRightsDesc =>
+      'لك الحق الكامل في الوصول إلى بياناتك، تصحيحها، أو طلب حذفها نهائياً من أنظمتنا في أي وقت. نحن نؤمن بملكية المستخدم لبياناته.';
+
+  @override
+  String get requestDataReport => 'طلب تقرير البيانات';
+
+  @override
+  String get contactUs => 'اتصل بنا';
+
+  @override
+  String get termsOfService => 'شروط الخدمة';
 }

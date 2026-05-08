@@ -431,13 +431,13 @@ abstract class AppLocalizations {
   /// No description provided for @glutenFree.
   ///
   /// In en, this message translates to:
-  /// **'Gluten free'**
+  /// **'Gluten Free'**
   String get glutenFree;
 
   /// No description provided for @dairyFree.
   ///
   /// In en, this message translates to:
-  /// **'Dairy free'**
+  /// **'Dairy Free'**
   String get dairyFree;
 
   /// No description provided for @nearbySafeChoices.
@@ -1009,6 +1009,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show Less'**
   String get showLess;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @termsAndPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms & Privacy'**
+  String get termsAndPrivacy;
+
+  /// No description provided for @privacyIsOurSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy is Our Safety'**
+  String get privacyIsOurSafety;
+
+  /// No description provided for @privacyCommitment.
+  ///
+  /// In en, this message translates to:
+  /// **'We are committed to protecting your data'**
+  String get privacyCommitment;
+
+  /// No description provided for @privacyIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'At SafeAllergy, we consider your health data part of your sacred privacy. This app is designed to be a safe \'urban haven\' where you can discover food and products without worry. This policy explains how we collect, use, and protect your information.'**
+  String get privacyIntro;
+
+  /// No description provided for @dataCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Data Collection'**
+  String get dataCollection;
+
+  /// No description provided for @dataCollectionDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'We collect information you provide directly to us, such as your allergy profile, to provide a personalized experience. We do not collect any data unnecessary for the core operation of the app.'**
+  String get dataCollectionDesc;
+
+  /// No description provided for @profileInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Profile Information'**
+  String get profileInfo;
+
+  /// No description provided for @allergyLists.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergy Lists & Prohibited Ingredients'**
+  String get allergyLists;
+
+  /// No description provided for @scanHistoryLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan History (Local only)'**
+  String get scanHistoryLocal;
+
+  /// No description provided for @dataUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'Data Usage'**
+  String get dataUsage;
+
+  /// No description provided for @dataUsageDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'We use your data to improve the accuracy of our allergen detection algorithms and customize instant alerts for you when scanning products.'**
+  String get dataUsageDesc;
+
+  /// No description provided for @dataSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Data Security'**
+  String get dataSecurity;
+
+  /// No description provided for @dataSecurityDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'We implement end-to-end encryption for all sensitive data. Your information is stored on protected servers that adhere to the highest global cybersecurity standards.'**
+  String get dataSecurityDesc;
+
+  /// No description provided for @legalRights.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Legal Rights'**
+  String get legalRights;
+
+  /// No description provided for @legalRightsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'You have the full right to access your data, correct it, or request its permanent deletion from our systems at any time. We believe in user ownership of their data.'**
+  String get legalRightsDesc;
+
+  /// No description provided for @requestDataReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Request Data Report'**
+  String get requestDataReport;
+
+  /// No description provided for @contactUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Us'**
+  String get contactUs;
+
+  /// No description provided for @termsOfService.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get termsOfService;
 }
 
 class _AppLocalizationsDelegate

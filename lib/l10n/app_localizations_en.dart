@@ -183,10 +183,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nutFree => 'Nut Free';
 
   @override
-  String get glutenFree => 'Gluten free';
+  String get glutenFree => 'Gluten Free';
 
   @override
-  String get dairyFree => 'Dairy free';
+  String get dairyFree => 'Dairy Free';
 
   @override
   String get nearbySafeChoices => 'Nearby safe choices';
@@ -488,4 +488,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get showLess => 'Show Less';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get termsAndPrivacy => 'Terms & Privacy';
+
+  @override
+  String get privacyIsOurSafety => 'Privacy is Our Safety';
+
+  @override
+  String get privacyCommitment => 'We are committed to protecting your data';
+
+  @override
+  String get privacyIntro =>
+      'At SafeAllergy, we consider your health data part of your sacred privacy. This app is designed to be a safe \'urban haven\' where you can discover food and products without worry. This policy explains how we collect, use, and protect your information.';
+
+  @override
+  String get dataCollection => 'Data Collection';
+
+  @override
+  String get dataCollectionDesc =>
+      'We collect information you provide directly to us, such as your allergy profile, to provide a personalized experience. We do not collect any data unnecessary for the core operation of the app.';
+
+  @override
+  String get profileInfo => 'Personal Profile Information';
+
+  @override
+  String get allergyLists => 'Allergy Lists & Prohibited Ingredients';
+
+  @override
+  String get scanHistoryLocal => 'Scan History (Local only)';
+
+  @override
+  String get dataUsage => 'Data Usage';
+
+  @override
+  String get dataUsageDesc =>
+      'We use your data to improve the accuracy of our allergen detection algorithms and customize instant alerts for you when scanning products.';
+
+  @override
+  String get dataSecurity => 'Data Security';
+
+  @override
+  String get dataSecurityDesc =>
+      'We implement end-to-end encryption for all sensitive data. Your information is stored on protected servers that adhere to the highest global cybersecurity standards.';
+
+  @override
+  String get legalRights => 'Your Legal Rights';
+
+  @override
+  String get legalRightsDesc =>
+      'You have the full right to access your data, correct it, or request its permanent deletion from our systems at any time. We believe in user ownership of their data.';
+
+  @override
+  String get requestDataReport => 'Request Data Report';
+
+  @override
+  String get contactUs => 'Contact Us';
+
+  @override
+  String get termsOfService => 'Terms of Service';
 }

@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/services/preferences_service.dart';
 import 'package:safe_allergy/screens/terms/terms_screen.dart';
+import 'package:safe_allergy/screens/privacy/privacy_screen.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -148,22 +149,6 @@ class _SignupScreenState extends State<SignupScreen> {
         backgroundColor: Colors.redAccent,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      ),
-    );
-  }
-
-  void _showPlaceholderDialog(String title) {
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(title),
-        content: const Text('هذا النص هو مثال لمساحة محتوى سياسة الخصوصية أو شروط الخدمة. سيتم استبداله بالمحتوى الفعلي لاحقاً.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('إغلاق'),
-          ),
-        ],
       ),
     );
   }
@@ -571,13 +556,12 @@ class _SignupScreenState extends State<SignupScreen> {
     final String privacyString = privacyStart != -1 ? (fullText.contains(privacyAr) ? privacyAr : privacyEn) : '';
 
     // Logic to split the string into parts for RichText
-    // Note: This is a simplified approach assuming terms comes before privacy or vice versa
     List<TextSpan> spans = [];
     
     // Sort the phrases by their position in the string
     var phrases = [
-      {'text': termsString, 'start': termsStart, 'title': 'شروط الخدمة'},
-      {'text': privacyString, 'start': privacyStart, 'title': 'سياسة الخصوصية'}
+      {'text': termsString, 'start': termsStart},
+      {'text': privacyString, 'start': privacyStart}
     ];
     phrases.sort((a, b) => (a['start'] as int).compareTo(b['start'] as int));
 
@@ -585,7 +569,6 @@ class _SignupScreenState extends State<SignupScreen> {
     for (var phrase in phrases) {
       int start = phrase['start'] as int;
       String text = phrase['text'] as String;
-      String title = phrase['title'] as String;
       bool isTerms = text == termsAr || text == termsAr2 || text == termsEn;
 
       // Add text before the link
@@ -610,7 +593,10 @@ class _SignupScreenState extends State<SignupScreen> {
                   MaterialPageRoute(builder: (context) => const TermsScreen()),
                 );
               } else {
-                _showPlaceholderDialog(title);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const PrivacyScreen()),
+                );
               }
             },
         ),
