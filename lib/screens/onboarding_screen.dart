@@ -381,11 +381,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           ),
                         );
                       },
-                      child: Text(
-                        '${l10n.alreadyHaveAccount} ${l10n.logInText}',
-                        style: TextStyle(
-                          color: isDark ? Colors.grey[400] : Colors.grey[600],
-                          fontWeight: FontWeight.w600,
+                      child: RichText(
+                        text: TextSpan(
+                          style: TextStyle(
+                            color: isDark ? Colors.grey[400] : Colors.grey[600],
+                            fontWeight: FontWeight.w600,
+                            fontFamily: 'Inter',
+                          ),
+                          children: [
+                            TextSpan(text: '${l10n.alreadyHaveAccount} '),
+                            TextSpan(
+                              text: l10n.logInText,
+                              style: TextStyle(color: _primaryColor),
+                            ),
+                          ],
                         ),
                       ),
                     ),
