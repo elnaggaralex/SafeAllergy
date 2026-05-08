@@ -46,9 +46,12 @@ class SafeFoodApp extends StatelessWidget {
               body: Center(child: CircularProgressIndicator()),
             );
           }
-          if (!PreferencesService.hasSeenOnboarding) {
+          
+          // Temporarily always show onboarding
+          if (true || !PreferencesService.hasSeenOnboarding) {
             return const OnboardingScreen();
           }
+
           if (!PreferencesService.hasCompletedSetup) {
             return const AllergySelectionScreen();
           }
