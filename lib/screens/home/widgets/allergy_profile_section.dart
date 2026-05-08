@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/services/preferences_service.dart';
 import 'package:safe_allergy/widgets/allergy_item_chip.dart';
-import 'package:safe_allergy/screens/allergy_selection_screen.dart';
+import 'package:safe_allergy/screens/allergy_selection/allergy_selection_screen.dart';
 
 class AllergyProfileSection extends StatefulWidget {
   const AllergyProfileSection({super.key});

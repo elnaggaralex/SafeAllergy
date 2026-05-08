@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:safe_allergy/services/preferences_service.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/screens/home/home_screen.dart';
-import 'package:safe_allergy/screens/onboarding_screen.dart';
+import 'package:safe_allergy/screens/onboarding/onboarding_screen.dart';
 
 class AllergySelectionScreen extends StatefulWidget {
   final bool isEditing;

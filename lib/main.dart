@@ -6,9 +6,10 @@ import 'package:firebase_auth/firebase_auth.dart' show FirebaseAuth;
 import 'firebase_options.dart';
 
 import 'package:safe_allergy/services/preferences_service.dart';
-import 'screens/onboarding_screen.dart';
-import 'screens/allergy_selection_screen.dart';
+import 'screens/onboarding/onboarding_screen.dart';
+import 'screens/allergy_selection/allergy_selection_screen.dart';
 import 'screens/home/home_screen.dart';
+import 'screens/signup/signup_screen.dart';
 import 'package:safe_allergy/core/injection/injection_container.dart' as di;
 
 void main() async {
@@ -47,14 +48,18 @@ class SafeFoodApp extends StatelessWidget {
             );
           }
           
-          // Temporarily always show onboarding
-          if (true || !PreferencesService.hasSeenOnboarding) {
+          if (!PreferencesService.hasSeenOnboarding) {
             return const OnboardingScreen();
+          }
+
+          if (snapshot.data == null) {
+            return const SignupScreen();
           }
 
           if (!PreferencesService.hasCompletedSetup) {
             return const AllergySelectionScreen();
           }
+
           return const HomeScreen();
         },
       ),

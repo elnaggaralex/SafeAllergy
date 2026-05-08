@@ -3,7 +3,7 @@ import 'package:flutter/gestures.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/services/preferences_service.dart';
-import 'package:safe_allergy/screens/terms_screen.dart';
+import 'package:safe_allergy/screens/terms/terms_screen.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});

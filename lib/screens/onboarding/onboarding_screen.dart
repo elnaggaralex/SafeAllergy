@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/services/preferences_service.dart';
-import 'allergy_selection_screen.dart';
-import 'signup_screen.dart';
+import '../allergy_selection/allergy_selection_screen.dart';
+import '../signup/signup_screen.dart';
+import 'widgets/onboarding_page.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -239,7 +240,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     var isDark = Theme.of(context).brightness == Brightness.dark;
     var bgColor = isDark ? _backgroundDark : _backgroundLight;
     var textColor = isDark ? Colors.white : const Color(0xFF111813);
-    var subTextColor = isDark ? Colors.grey[400] : const Color(0xFF4B5563);
+    var subTextColor = isDark ? Colors.grey[400]! : const Color(0xFF4B5563);
     var pages = _getPages(context);
     final l10n = AppLocalizations.of(context)!;
 
@@ -277,43 +278,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 itemCount: pages.length,
                 itemBuilder: (context, index) {
                   final page = pages[index];
-                  return Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Expanded(
-                        child: Align(
-                          alignment: Alignment.center,
-                          child: page['widget'] as Widget,
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 24.0),
-                        child: Column(
-                          children: [
-                            Text(
-                              page['title'],
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: textColor,
-                                fontSize: 32,
-                                fontWeight: FontWeight.bold,
-                                height: 1.2,
-                              ),
-                            ),
-                            const SizedBox(height: 16),
-                            Text(
-                              page['description'],
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: subTextColor,
-                                fontSize: 16,
-                                height: 1.5,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
+                  return OnboardingPage(
+                    title: page['title'],
+                    description: page['description'],
+                    widget: page['widget'] as Widget,
+                    textColor: textColor,
+                    subTextColor: subTextColor,
                   );
                 },
               ),

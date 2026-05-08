@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
-import 'package:safe_allergy/screens/scanner_screen.dart';
-import 'package:safe_allergy/screens/profile_screen.dart';
-import 'package:safe_allergy/screens/discover_screen.dart';
-import 'package:safe_allergy/screens/saved_screen.dart';
-import 'package:safe_allergy/screens/signup_screen.dart';
+import 'package:safe_allergy/screens/scanner/scanner_screen.dart';
+import 'package:safe_allergy/screens/profile/profile_screen.dart';
+import 'package:safe_allergy/screens/discover/discover_screen.dart';
+import 'package:safe_allergy/screens/saved/saved_screen.dart';
+import 'package:safe_allergy/screens/signup/signup_screen.dart';
 import 'home_content.dart';
 
 class HomeScreen extends StatefulWidget {

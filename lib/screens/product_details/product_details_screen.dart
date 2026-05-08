@@ -5,10 +5,10 @@ import 'package:safe_allergy/features/home/domain/entities/store_entity.dart';
 import 'package:safe_allergy/services/saved_service.dart';
 import 'package:safe_allergy/services/preferences_service.dart';
 import 'package:safe_allergy/services/firestore_service.dart';
-import 'package:safe_allergy/screens/store_details_screen.dart';
-import 'product_details/widgets/product_section.dart';
-import 'product_details/widgets/allergy_chip.dart';
-import 'product_details/widgets/product_detail_card.dart';
+import 'package:safe_allergy/screens/store_details/store_details_screen.dart';
+import 'widgets/product_section.dart';
+import 'widgets/allergy_chip.dart';
+import 'widgets/product_detail_card.dart';
 
 class ProductDetailsScreen extends StatefulWidget {
   final ProductEntity product;

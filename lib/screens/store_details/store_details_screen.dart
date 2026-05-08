@@ -4,12 +4,12 @@ import 'package:share_plus/share_plus.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/features/home/domain/entities/store_entity.dart';
 import 'package:safe_allergy/features/home/domain/entities/menu_item_entity.dart';
-import '../services/firestore_service.dart';
-import '../services/saved_service.dart';
-import 'store_details/widgets/branch_address_tile.dart';
-import 'store_details/widgets/social_icon.dart';
-import 'store_details/widgets/menu_item_card.dart';
-import 'store_details/widgets/store_info_row.dart';
+import 'package:safe_allergy/services/firestore_service.dart';
+import 'package:safe_allergy/services/saved_service.dart';
+import 'widgets/branch_address_tile.dart';
+import 'widgets/social_icon.dart';
+import 'widgets/menu_item_card.dart';
+import 'widgets/store_info_row.dart';
 
 class StoreDetailsScreen extends StatefulWidget {
   final StoreEntity store;

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
-import 'package:safe_allergy/screens/scanner_screen.dart';
+import 'package:safe_allergy/screens/scanner/scanner_screen.dart';
 
 class ScanNowCard extends StatelessWidget {
   const ScanNowCard({super.key});

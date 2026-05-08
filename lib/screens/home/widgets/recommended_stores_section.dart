@@ -4,7 +4,7 @@ import 'package:safe_allergy/core/injection/injection_container.dart';
 import 'package:safe_allergy/features/home/domain/entities/store_entity.dart';
 import 'package:safe_allergy/features/home/presentation/blocs/store_bloc.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
-import 'package:safe_allergy/screens/store_details_screen.dart';
+import 'package:safe_allergy/screens/store_details/store_details_screen.dart';
 
 class RecommendedStoresSection extends StatelessWidget {
   final VoidCallback onSeeAllTap;
