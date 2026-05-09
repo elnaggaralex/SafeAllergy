@@ -50,7 +50,7 @@ class _AllergySelectionViewState extends State<AllergySelectionView> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bgColor = isDark ? const Color(0xFF102216) : const Color(0xFFF9FAF9);
     final textColor = isDark ? Colors.white : const Color(0xFF111813);
-    final subTextColor = isDark ? Colors.grey[400] : const Color(0xFF4B5563);
+    final subTextColor = isDark ? Colors.grey[400]! : const Color(0xFF4B5563);
 
     final filteredAllergies = PreferencesService.allergyData
         .where(

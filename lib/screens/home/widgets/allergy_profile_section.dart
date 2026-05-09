@@ -82,7 +82,7 @@ class _AllergyProfileSectionState extends State<AllergyProfileSection> {
                       await Navigator.of(context).push(
                         MaterialPageRoute(
                           builder: (context) =>
-                              const AllergySelectionScreen(isEditing: true),
+                              const AllergySelectionPage(isEditing: true),
                         ),
                       );
                       setState(() {}); // Refresh after editing

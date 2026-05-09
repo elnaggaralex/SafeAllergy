@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:safe_allergy/features/home/domain/entities/store_entity.dart';
+import 'package:safe_allergy/features/store/domain/entities/store_entity.dart';
 
 class BranchAddressTile extends StatelessWidget {
   final StoreAddressEntity address;

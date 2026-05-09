@@ -229,7 +229,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                             context,
                             MaterialPageRoute(
                               builder: (context) =>
-                                  StoreDetailsScreen(store: _linkedStore!),
+                                  StoreDetailsPage(store: _linkedStore!),
                             ),
                           )
                       : null,

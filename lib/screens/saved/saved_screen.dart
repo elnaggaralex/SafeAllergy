@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/services/saved_service.dart';
-import 'package:safe_allergy/features/home/domain/entities/product_entity.dart';
-import 'package:safe_allergy/features/home/domain/entities/store_entity.dart';
-import 'package:safe_allergy/screens/store_details/store_details_screen.dart';
-import 'package:safe_allergy/screens/product_details/product_details_screen.dart';
+import 'package:safe_allergy/features/product/domain/entities/product_entity.dart';
+import 'package:safe_allergy/features/store/domain/entities/store_entity.dart';
+import 'package:safe_allergy/features/store/presentation/pages/store_details_page.dart';
+import 'package:safe_allergy/features/product/presentation/pages/product_details_page.dart';
 
 class SavedScreen extends StatefulWidget {
   final VoidCallback? onExplore;
@@ -41,7 +41,7 @@ class _SavedScreenState extends State<SavedScreen> {
   void _openRestaurantDetails(SavedStore r) {
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (context) => StoreDetailsScreen(
+        builder: (context) => StoreDetailsPage(
           store: StoreEntity(
             id: '', 
             title: r.title,
@@ -57,7 +57,7 @@ class _SavedScreenState extends State<SavedScreen> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => ProductDetailsScreen(
+        builder: (context) => ProductDetailsPage(
           product: ProductEntity(
             id: p.barcode,
             name: p.name,

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safe_allergy/core/injection/injection_container.dart';
-import 'package:safe_allergy/features/home/domain/entities/store_entity.dart';
-import 'package:safe_allergy/features/home/presentation/blocs/store_bloc.dart';
+import 'package:safe_allergy/features/store/domain/entities/store_entity.dart';
+import 'package:safe_allergy/features/store/presentation/blocs/store_bloc.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
-import 'package:safe_allergy/screens/store_details/store_details_screen.dart';
+import 'package:safe_allergy/features/store/presentation/pages/store_details_page.dart';
 
 class RecommendedStoresSection extends StatelessWidget {
   final VoidCallback onSeeAllTap;
@@ -107,7 +107,7 @@ class _StoreCard extends StatelessWidget {
       onTap: () {
         Navigator.of(context).push(
           MaterialPageRoute(
-            builder: (context) => StoreDetailsScreen(store: store),
+            builder: (context) => StoreDetailsPage(store: store),
           ),
         );
       },

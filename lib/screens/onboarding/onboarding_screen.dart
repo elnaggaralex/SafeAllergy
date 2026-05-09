@@ -231,7 +231,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   void _onSkip() {
     PreferencesService.hasSeenOnboarding = true;
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (context) => const AllergySelectionScreen()),
+      MaterialPageRoute(builder: (context) => const AllergySelectionPage()),
     );
   }
 

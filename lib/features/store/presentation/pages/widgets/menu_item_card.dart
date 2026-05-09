@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:safe_allergy/features/home/domain/entities/menu_item_entity.dart';
+import 'package:safe_allergy/features/store/domain/entities/menu_item_entity.dart';
 
 class MenuItemCard extends StatelessWidget {
   final MenuItemEntity item;
