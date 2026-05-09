@@ -1,8 +1,13 @@
-import 'package:flutter/foundation.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
+import '../../../../core/error/exceptions.dart';
 
-class FoodService {
-  static Future<Product?> getProduct(String barcode) async {
+abstract class ScannerRemoteDataSource {
+  Future<Product> getProductByBarcode(String barcode);
+}
+
+class ScannerRemoteDataSourceImpl implements ScannerRemoteDataSource {
+  @override
+  Future<Product> getProductByBarcode(String barcode) async {
     final ProductQueryConfiguration configuration = ProductQueryConfiguration(
       barcode,
       language: OpenFoodFactsLanguage.ENGLISH,
@@ -18,22 +23,17 @@ class FoodService {
     );
 
     try {
-      debugPrint('Fetching product for barcode: $barcode...');
       final ProductResultV3 result = await OpenFoodAPIClient.getProductV3(
         configuration,
       );
 
-      debugPrint('OpenFoodFacts API Status: ${result.status}');
-      if (result.status == ProductResultV3.statusSuccess) {
-        debugPrint('Product found: ${result.product?.productName}');
-        return result.product;
+      if (result.status == ProductResultV3.statusSuccess && result.product != null) {
+        return result.product!;
       } else {
-        debugPrint('Product not found for barcode: $barcode');
-        return null;
+        throw ServerException('Product not found');
       }
     } catch (e) {
-      debugPrint('Error fetching product for barcode $barcode: $e');
-      return null;
+      throw ServerException(e.toString());
     }
   }
 }

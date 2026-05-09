@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
-import 'package:safe_allergy/screens/scanner/scanner_screen.dart';
+import 'package:safe_allergy/features/scanner/presentation/pages/scanner_page.dart';
 
 class ScanNowCard extends StatelessWidget {
   const ScanNowCard({super.key});
@@ -10,7 +10,7 @@ class ScanNowCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return GestureDetector(
       onTap: () => Navigator.of(context).push(
-        MaterialPageRoute(builder: (context) => const ScannerScreen()),
+        MaterialPageRoute(builder: (context) => const ScannerPage()),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
@@ -54,7 +54,7 @@ class ScanNowCard extends StatelessWidget {
                   ElevatedButton.icon(
                     onPressed: () => Navigator.of(context).push(
                       MaterialPageRoute(
-                        builder: (context) => const ScannerScreen(),
+                        builder: (context) => const ScannerPage(),
                       ),
                     ),
                     style: ElevatedButton.styleFrom(

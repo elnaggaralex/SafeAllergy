@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
-import 'package:safe_allergy/screens/scanner/scanner_screen.dart';
+import 'package:safe_allergy/features/scanner/presentation/pages/scanner_page.dart';
 import 'package:safe_allergy/screens/profile/profile_screen.dart';
 import 'package:safe_allergy/screens/discover/discover_screen.dart';
 import 'package:safe_allergy/screens/saved/saved_screen.dart';
@@ -56,7 +56,7 @@ class _HomeScreenState extends State<HomeScreen> {
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           Navigator.of(context).push(
-            MaterialPageRoute(builder: (context) => const ScannerScreen()),
+            MaterialPageRoute(builder: (context) => const ScannerPage()),
           );
         },
         backgroundColor: const Color(0xFF13EC5B),
