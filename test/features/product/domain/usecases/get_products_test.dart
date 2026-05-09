@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:safe_allergy/features/home/domain/entities/product_entity.dart';
-import 'package:safe_allergy/features/home/domain/repositories/product_repository.dart';
-import 'package:safe_allergy/features/home/domain/usecases/get_products.dart';
+import 'package:safe_allergy/features/product/domain/entities/product_entity.dart';
+import 'package:safe_allergy/features/product/domain/repositories/product_repository.dart';
+import 'package:safe_allergy/features/product/domain/usecases/get_products.dart';
 
 class MockProductRepository extends Mock implements ProductRepository {}
 

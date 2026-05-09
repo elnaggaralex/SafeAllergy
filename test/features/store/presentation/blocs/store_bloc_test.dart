@@ -1,9 +1,9 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:safe_allergy/features/home/domain/entities/store_entity.dart';
-import 'package:safe_allergy/features/home/domain/usecases/get_stores.dart';
-import 'package:safe_allergy/features/home/presentation/blocs/store_bloc.dart';
+import 'package:safe_allergy/features/store/domain/entities/store_entity.dart';
+import 'package:safe_allergy/features/store/domain/usecases/get_stores.dart';
+import 'package:safe_allergy/features/store/presentation/blocs/store_bloc.dart';
 
 class MockGetStores extends Mock implements GetStores {}
 
