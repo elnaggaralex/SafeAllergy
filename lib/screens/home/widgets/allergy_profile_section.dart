@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/services/preferences_service.dart';
 import 'package:safe_allergy/widgets/allergy_item_chip.dart';
-import 'package:safe_allergy/screens/allergy_selection/allergy_selection_screen.dart';
+import 'package:safe_allergy/features/allergy/presentation/pages/allergy_selection_page.dart';
 
 class AllergyProfileSection extends StatefulWidget {
   const AllergyProfileSection({super.key});
@@ -39,7 +39,7 @@ class _AllergyProfileSectionState extends State<AllergyProfileSection> {
                     await Navigator.of(context).push(
                       MaterialPageRoute(
                         builder: (context) =>
-                            const AllergySelectionScreen(isEditing: true),
+                              const AllergySelectionPage(isEditing: true),
                       ),
                     );
                     setState(() {}); // Refresh after editing

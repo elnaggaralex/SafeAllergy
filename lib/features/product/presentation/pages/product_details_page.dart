@@ -1,25 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
-import 'package:safe_allergy/features/home/domain/entities/product_entity.dart';
-import 'package:safe_allergy/features/home/domain/entities/store_entity.dart';
+import 'package:safe_allergy/features/product/domain/entities/product_entity.dart';
+import 'package:safe_allergy/features/store/domain/entities/store_entity.dart';
+import 'package:safe_allergy/features/store/domain/repositories/store_repository.dart';
+import 'package:safe_allergy/core/injection/injection_container.dart';
 import 'package:safe_allergy/services/saved_service.dart';
 import 'package:safe_allergy/services/preferences_service.dart';
-import 'package:safe_allergy/services/firestore_service.dart';
-import 'package:safe_allergy/screens/store_details/store_details_screen.dart';
+import 'package:safe_allergy/features/store/presentation/pages/store_details_page.dart';
 import 'widgets/product_section.dart';
 import 'widgets/allergy_chip.dart';
 import 'widgets/product_detail_card.dart';
 
-class ProductDetailsScreen extends StatefulWidget {
+class ProductDetailsPage extends StatefulWidget {
   final ProductEntity product;
 
-  const ProductDetailsScreen({super.key, required this.product});
+  const ProductDetailsPage({super.key, required this.product});
 
   @override
-  State<ProductDetailsScreen> createState() => _ProductDetailsScreenState();
+  State<ProductDetailsPage> createState() => _ProductDetailsPageState();
 }
 
-class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
+class _ProductDetailsPageState extends State<ProductDetailsPage> {
   static const _primary = Color(0xFF13EC5B);
   StoreEntity? _linkedStore;
   bool _isLoadingStore = false;
@@ -55,7 +56,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     if (widget.product.storeId == null) return;
 
     setState(() => _isLoadingStore = true);
-    final store = await FirestoreService().getStoreById(widget.product.storeId!);
+    final store = await sl<StoreRepository>().getStoreById(widget.product.storeId!);
     if (mounted) {
       setState(() {
         _linkedStore = store;

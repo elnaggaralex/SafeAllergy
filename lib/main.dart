@@ -7,7 +7,7 @@ import 'firebase_options.dart';
 
 import 'package:safe_allergy/services/preferences_service.dart';
 import 'screens/onboarding/onboarding_screen.dart';
-import 'screens/allergy_selection/allergy_selection_screen.dart';
+import 'package:safe_allergy/features/allergy/presentation/pages/allergy_selection_page.dart';
 import 'screens/home/home_screen.dart';
 import 'package:safe_allergy/core/injection/injection_container.dart' as di;
 
@@ -53,7 +53,7 @@ class SafeFoodApp extends StatelessWidget {
 
           // If logged in but hasn't completed setup, show allergy selection
           if (snapshot.data != null && !PreferencesService.hasCompletedSetup) {
-            return const AllergySelectionScreen();
+            return const AllergySelectionPage();
           }
 
           // Otherwise, always show HomeScreen (it handles its own guest mode)

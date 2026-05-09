@@ -1,8 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:safe_allergy/features/home/data/models/resource_model.dart';
-import 'package:safe_allergy/features/home/data/models/store_model.dart';
-import 'package:safe_allergy/features/home/data/models/product_model.dart';
-import 'package:safe_allergy/features/home/data/models/menu_item_model.dart';
+import 'package:safe_allergy/features/store/data/models/store_model.dart';
+import 'package:safe_allergy/features/product/data/models/product_model.dart';
+import 'package:safe_allergy/features/store/data/models/menu_item_model.dart';
 
 class FirestoreService {
   final FirebaseFirestore _db = FirebaseFirestore.instance;

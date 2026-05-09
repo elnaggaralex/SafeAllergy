@@ -1,27 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safe_allergy/core/injection/injection_container.dart';
-import 'package:safe_allergy/features/home/domain/entities/store_entity.dart';
-import 'package:safe_allergy/features/home/domain/entities/product_entity.dart';
-import 'package:safe_allergy/features/home/presentation/blocs/store_bloc.dart';
-import 'package:safe_allergy/features/home/presentation/blocs/product_bloc.dart';
+import 'package:safe_allergy/features/store/domain/entities/store_entity.dart';
+import 'package:safe_allergy/features/product/domain/entities/product_entity.dart';
+import 'package:safe_allergy/features/store/presentation/blocs/store_bloc.dart';
+import 'package:safe_allergy/features/product/presentation/blocs/product_bloc.dart';
+import 'package:safe_allergy/features/store/presentation/pages/store_details_page.dart';
+import 'package:safe_allergy/features/product/presentation/pages/product_details_page.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/services/saved_service.dart';
-import 'package:safe_allergy/screens/store_details/store_details_screen.dart';
-import 'package:safe_allergy/screens/product_details/product_details_screen.dart';
 import 'package:safe_allergy/core/utils/store_seeder.dart';
 import 'package:safe_allergy/core/utils/product_seeder.dart';
 import 'package:safe_allergy/core/utils/menu_item_seeder.dart';
 
-class DiscoverScreen extends StatefulWidget {
+class DiscoverPage extends StatefulWidget {
   final VoidCallback? onBack;
-  const DiscoverScreen({super.key, this.onBack});
+  const DiscoverPage({super.key, this.onBack});
 
   @override
-  State<DiscoverScreen> createState() => _DiscoverScreenState();
+  State<DiscoverPage> createState() => _DiscoverPageState();
 }
 
-class _DiscoverScreenState extends State<DiscoverScreen> {
+class _DiscoverPageState extends State<DiscoverPage> {
   static const _primary = Color(0xFF13EC5B);
 
   @override

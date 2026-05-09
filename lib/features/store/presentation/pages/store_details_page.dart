@@ -2,25 +2,26 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
-import 'package:safe_allergy/features/home/domain/entities/store_entity.dart';
-import 'package:safe_allergy/features/home/domain/entities/menu_item_entity.dart';
-import 'package:safe_allergy/services/firestore_service.dart';
+import 'package:safe_allergy/features/store/domain/entities/store_entity.dart';
+import 'package:safe_allergy/features/store/domain/entities/menu_item_entity.dart';
+import 'package:safe_allergy/features/store/domain/repositories/store_repository.dart';
+import 'package:safe_allergy/core/injection/injection_container.dart';
 import 'package:safe_allergy/services/saved_service.dart';
 import 'widgets/branch_address_tile.dart';
 import 'widgets/social_icon.dart';
 import 'widgets/menu_item_card.dart';
 import 'widgets/store_info_row.dart';
 
-class StoreDetailsScreen extends StatefulWidget {
+class StoreDetailsPage extends StatefulWidget {
   final StoreEntity store;
-  const StoreDetailsScreen({super.key, required this.store});
+  const StoreDetailsPage({super.key, required this.store});
 
   @override
-  State<StoreDetailsScreen> createState() => _StoreDetailsScreenState();
+  State<StoreDetailsPage> createState() => _StoreDetailsPageState();
 }
 
-class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
-  final FirestoreService _firestoreService = FirestoreService();
+class _StoreDetailsPageState extends State<StoreDetailsPage> {
+  final StoreRepository _storeRepository = sl<StoreRepository>();
   static const _primary = Color(0xFF13EC5B);
   static const _lightBg = Color(0xFFF9FAFB);
   late Stream<List<MenuItemEntity>> _menuStream;
@@ -30,7 +31,7 @@ class _StoreDetailsScreenState extends State<StoreDetailsScreen> {
   @override
   void initState() {
     super.initState();
-    _menuStream = _firestoreService.getMenuItems(widget.store.id);
+    _menuStream = _storeRepository.getMenuItems(widget.store.id);
     _checkIfSaved();
     // Expand by default if addresses < 3
     if ((widget.store.addresses?.length ?? 0) < 3) {

@@ -8,8 +8,8 @@ import 'package:safe_allergy/services/allergy_service.dart';
 import 'package:safe_allergy/services/preferences_service.dart';
 import 'package:safe_allergy/services/saved_service.dart';
 import 'package:safe_allergy/widgets/allergy_item_chip.dart';
-import 'package:safe_allergy/features/home/data/models/product_model.dart';
-import 'package:safe_allergy/screens/product_details/product_details_screen.dart';
+import 'package:safe_allergy/features/product/presentation/pages/product_details_page.dart';
+import 'package:safe_allergy/features/product/data/models/product_model.dart';
 import 'package:safe_allergy/core/injection/injection_container.dart';
 import '../blocs/scanner_bloc.dart';
 import '../blocs/scanner_state.dart';
@@ -473,7 +473,7 @@ class _ScannerViewState extends State<ScannerView>
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (context) => ProductDetailsScreen(
+                builder: (context) => ProductDetailsPage(
                   product: ProductModel.fromOpenFoodFacts(product),
                 ),
               ),
@@ -634,7 +634,7 @@ class _ScannerViewState extends State<ScannerView>
         onPressed: () => Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => ProductDetailsScreen(product: ProductModel.fromOpenFoodFacts(product)),
+            builder: (context) => ProductDetailsPage(product: ProductModel.fromOpenFoodFacts(product)),
           ),
         ),
         style: ElevatedButton.styleFrom(

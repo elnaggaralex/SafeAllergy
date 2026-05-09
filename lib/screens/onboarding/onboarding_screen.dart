@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/services/preferences_service.dart';
-import '../allergy_selection/allergy_selection_screen.dart';
+import 'package:safe_allergy/features/allergy/presentation/pages/allergy_selection_page.dart';
 import '../signup/signup_screen.dart';
 import 'widgets/onboarding_page.dart';
 
@@ -223,7 +223,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     } else {
       PreferencesService.hasSeenOnboarding = true;
       Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (context) => const AllergySelectionScreen()),
+        MaterialPageRoute(builder: (context) => const AllergySelectionPage()),
       );
     }
   }
