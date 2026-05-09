@@ -105,8 +105,6 @@ class _ScannerScreenState extends State<ScannerScreen>
 
     return Scaffold(
       backgroundColor: Colors.black,
-      extendBody: true,
-      bottomNavigationBar: _buildBottomCameraControls(),
       body: Stack(
         children: [
           // Background VIEW - Live Camera or Mock
@@ -788,60 +786,6 @@ class _ScannerScreenState extends State<ScannerScreen>
     );
   }
 
-  Widget _buildBottomCameraControls() {
-    final l10n = AppLocalizations.of(context)!;
-    var isDark = Theme.of(context).brightness == Brightness.dark;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-      decoration: BoxDecoration(
-        color: isDark
-            ? Colors.black.withValues(alpha: 0.8)
-            : Colors.white.withValues(alpha: 0.8),
-        border: Border(
-          top: BorderSide(
-            color: isDark ? Colors.grey[800]! : Colors.grey[200]!,
-          ),
-        ),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          _buildBottomControl(
-            Icon(Icons.history, color: Colors.grey[400]),
-            l10n.history,
-            isDark,
-          ),
-          Container(
-            width: 64,
-            height: 64,
-            transform: Matrix4.translationValues(0, -24, 0),
-            decoration: BoxDecoration(
-              color: _primaryColor,
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: isDark ? Colors.black : Colors.white,
-                width: 4,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: _primaryColor.withValues(alpha: 0.3),
-                  blurRadius: 15,
-                  offset: const Offset(0, 5),
-                ),
-              ],
-            ),
-            child: const Icon(
-              Icons.document_scanner,
-              size: 32,
-              color: Colors.black,
-            ),
-          ),
-          const SizedBox(width: 48), // Spacer to keep scanner centered
-        ],
-      ),
-    );
-  }
-
   Widget _buildNutritionBox(String label, String value, bool isDark) {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 12),
@@ -862,32 +806,6 @@ class _ScannerScreenState extends State<ScannerScreen>
               fontSize: 16,
               fontWeight: FontWeight.bold,
               color: isDark ? Colors.white : Colors.black87,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildBottomControl(
-    Widget iconWidget,
-    String label,
-    bool isDark, {
-    VoidCallback? onTap,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          iconWidget,
-          const SizedBox(height: 4),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 10,
-              fontWeight: FontWeight.w500,
-              color: Colors.grey[400],
             ),
           ),
         ],
