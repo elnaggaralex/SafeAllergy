@@ -46,7 +46,7 @@ class SafeFoodApp extends StatelessWidget {
               body: Center(child: CircularProgressIndicator()),
             );
           }
-          
+
           if (!PreferencesService.hasSeenOnboarding) {
             return const OnboardingScreen();
           }

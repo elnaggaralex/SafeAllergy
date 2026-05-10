@@ -87,7 +87,7 @@ class _LatestTipsSectionState extends State<LatestTipsSection> {
                 }
 
                 final displayResources = _isExpanded 
-                    ? resources.take(5).toList() 
+                    ? (resources.toList()..shuffle()).take(3).toList() 
                     : <ResourceEntity>[];
 
                 return Column(

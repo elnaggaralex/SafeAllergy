@@ -145,6 +145,15 @@ class FirestoreService {
     await batch.commit();
   }
 
+  Future<void> deleteAllResources() async {
+    final snapshot = await _db.collection('resources').get();
+    final batch = _db.batch();
+    for (var doc in snapshot.docs) {
+      batch.delete(doc.reference);
+    }
+    await batch.commit();
+  }
+
   // ── Users ─────────────────────────────────────────────────────────────────
 
   Future<void> updateUserProfileImage(String uid, String photoUrl) async {
