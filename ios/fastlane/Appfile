@@ -1,0 +1,6 @@
+app_identifier("com.safe-allergy.app") # The bundle identifier of your app
+apple_id("") # Your Apple ID (not strictly needed since we use API key)
+
+# You can uncomment the lines below and add your Team ID / ITC Team ID if needed
+# itc_team_id("YOUR_ITC_TEAM_ID") # App Store Connect Team ID
+# team_id("85RXCB2H43") # Developer Portal Team ID
