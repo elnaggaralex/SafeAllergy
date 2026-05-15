@@ -34,12 +34,13 @@ jobs:
           security default-keychain -s build.keychain
           security unlock-keychain -p "$KEYCHAIN_PASSWORD" build.keychain
           security set-keychain-settings -t 3600 -u build.keychain
-          security list-keychains -d user -s build.keychain
+          security list-keychains -d user -s build.keychain login.keychain
 
           # Import certificate
           echo "$P12_BASE64" | base64 --decode > release.p12
-          security import release.p12 -k build.keychain -P "$P12_PASSWORD" -T /usr/bin/codesign
+          security import release.p12 -k build.keychain -P "$P12_PASSWORD" -A
           security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" build.keychain
+          security find-identity -v -p codesigning build.keychain
 
           # Import provisioning profile
           mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
