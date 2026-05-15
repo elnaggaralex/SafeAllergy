@@ -32,6 +32,14 @@ import 'package:safe_allergy/features/auth/domain/repositories/auth_repository.d
 import 'package:safe_allergy/features/auth/domain/usecases/login_with_email.dart';
 import 'package:safe_allergy/features/auth/domain/usecases/signup_with_email.dart';
 import 'package:safe_allergy/features/auth/presentation/blocs/auth_bloc.dart';
+import 'package:safe_allergy/features/saved/domain/usecases/get_saved_stores.dart';
+import 'package:safe_allergy/features/saved/domain/usecases/get_saved_products.dart';
+import 'package:safe_allergy/features/saved/domain/usecases/unsave_store.dart';
+import 'package:safe_allergy/features/saved/domain/usecases/unsave_product.dart';
+import 'package:safe_allergy/features/saved/domain/repositories/saved_repository.dart';
+import 'package:safe_allergy/features/saved/data/repositories/saved_repository_impl.dart';
+import 'package:safe_allergy/features/allergy/domain/repositories/allergy_repository.dart';
+import 'package:safe_allergy/features/allergy/data/repositories/allergy_repository_impl.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 final sl = GetIt.instance;

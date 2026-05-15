@@ -9,7 +9,7 @@ import 'package:safe_allergy/features/home/presentation/widgets/allergy_profile_
 import '../blocs/profile_bloc.dart';
 import '../blocs/profile_event.dart';
 import '../blocs/profile_state.dart';
-import '../entities/user_entity.dart';
+import '../../domain/entities/user_entity.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});

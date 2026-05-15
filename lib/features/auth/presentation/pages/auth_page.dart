@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/services/preferences_service.dart';
-import 'package:safe_allergy/features/legal/presentation/pages/terms_page.dart';
-import 'package:safe_allergy/features/legal/presentation/pages/privacy_page.dart';
 import 'package:safe_allergy/core/injection/injection_container.dart';
 import '../blocs/auth_bloc.dart';
 import '../blocs/auth_event.dart';
