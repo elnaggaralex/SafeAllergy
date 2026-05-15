@@ -33,7 +33,11 @@ class ScannerRemoteDataSourceImpl implements ScannerRemoteDataSource {
         throw ServerException('Product not found');
       }
     } catch (e) {
-      throw ServerException(e.toString());
+      final errorMsg = e.toString();
+      if (errorMsg.contains('JSON expected') || errorMsg.contains('Unscheduled downtime')) {
+        throw ServerException('OPEN_FOOD_FACTS_DOWNTIME');
+      }
+      throw ServerException(errorMsg);
     }
   }
 }

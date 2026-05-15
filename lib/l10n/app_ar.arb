@@ -191,5 +191,6 @@
     "errorFetchingProduct": "حدث خطأ أثناء جلب بيانات المنتج",
     "noAllergyInfo": "لا تتوفر معلومات عن الحساسية",
     "noDescriptionAvailable": "لا يتوفر وصف لهذا المنتج",
-    "notOrganic": "غير عضوي"
+    "notOrganic": "غير عضوي",
+    "openFoodFactsDowntime": "خوادم Open Food Facts مشغولة حالياً أو تخضع للصيانة. يرجى المحاولة مرة أخرى بعد قليل."
 }

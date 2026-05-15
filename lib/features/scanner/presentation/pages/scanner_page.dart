@@ -458,10 +458,20 @@ class _ScannerViewState extends State<ScannerView>
     if (state is ScannerLoading) {
       return const SizedBox(height: 100, child: Center(child: CircularProgressIndicator()));
     } else if (state is ScannerError) {
+      final displayMessage = state.message == 'OPEN_FOOD_FACTS_DOWNTIME'
+          ? l10n.openFoodFactsDowntime
+          : state.message;
       return SizedBox(
-        height: 100,
+        height: 120,
         child: Center(
-          child: Text(state.message, style: const TextStyle(color: Colors.red)),
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Text(
+              displayMessage,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.red, fontWeight: FontWeight.bold),
+            ),
+          ),
         ),
       );
     } else if (state is ScannerLoaded) {

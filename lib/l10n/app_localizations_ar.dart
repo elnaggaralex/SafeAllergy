@@ -574,4 +574,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notOrganic => 'غير عضوي';
+
+  @override
+  String get openFoodFactsDowntime =>
+      'خوادم Open Food Facts مشغولة حالياً أو تخضع للصيانة. يرجى المحاولة مرة أخرى بعد قليل.';
 }

@@ -575,4 +575,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notOrganic => 'Standard Product';
+
+  @override
+  String get openFoodFactsDowntime =>
+      'Open Food Facts servers are currently busy or undergoing maintenance. Please try again in a moment.';
 }

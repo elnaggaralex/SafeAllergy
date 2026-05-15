@@ -1171,6 +1171,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Standard Product'**
   String get notOrganic;
+
+  /// No description provided for @openFoodFactsDowntime.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Food Facts servers are currently busy or undergoing maintenance. Please try again in a moment.'**
+  String get openFoodFactsDowntime;
 }
 
 class _AppLocalizationsDelegate

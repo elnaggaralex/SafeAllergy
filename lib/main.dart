@@ -16,7 +16,12 @@ void main() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await di.init();
   await PreferencesService.init();
-  OpenFoodAPIConfiguration.userAgent = UserAgent(name: 'SafeAllergy');
+  OpenFoodAPIConfiguration.userAgent = UserAgent(
+    name: 'SafeAllergy',
+    version: '1.0.0',
+    system: 'iOS/Android',
+    comment: 'Allergy checking app for the Egyptian market',
+  );
   runApp(const SafeFoodApp());
 }
 
