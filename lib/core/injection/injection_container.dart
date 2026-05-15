@@ -19,9 +19,14 @@ import 'package:safe_allergy/features/scanner/data/repositories/scanner_reposito
 import 'package:safe_allergy/features/scanner/domain/repositories/scanner_repository.dart';
 import 'package:safe_allergy/features/scanner/domain/usecases/get_product_details.dart';
 import 'package:safe_allergy/features/scanner/presentation/blocs/scanner_bloc.dart';
-import 'package:safe_allergy/features/allergy/data/repositories/allergy_repository_impl.dart';
-import 'package:safe_allergy/features/allergy/domain/repositories/allergy_repository.dart';
 import 'package:safe_allergy/features/allergy/presentation/blocs/allergy_bloc.dart';
+import 'package:safe_allergy/features/saved/data/repositories/saved_repository_impl.dart';
+import 'package:safe_allergy/features/saved/domain/repositories/saved_repository.dart';
+import 'package:safe_allergy/features/saved/domain/usecases/get_saved_stores.dart';
+import 'package:safe_allergy/features/saved/domain/usecases/get_saved_products.dart';
+import 'package:safe_allergy/features/saved/domain/usecases/unsave_store.dart';
+import 'package:safe_allergy/features/saved/domain/usecases/unsave_product.dart';
+import 'package:safe_allergy/features/saved/presentation/blocs/saved_bloc.dart';
 
 final sl = GetIt.instance;
 
@@ -33,12 +38,22 @@ Future<void> init() async {
   sl.registerFactory(() => ProductBloc(getProducts: sl()));
   sl.registerFactory(() => ScannerBloc(getProductDetails: sl()));
   sl.registerFactory(() => AllergyBloc(repository: sl()));
+  sl.registerFactory(() => SavedBloc(
+        getSavedStores: sl(),
+        getSavedProducts: sl(),
+        unsaveStore: sl(),
+        unsaveProduct: sl(),
+      ));
 
   // Use cases
   sl.registerLazySingleton(() => GetResources(sl()));
   sl.registerLazySingleton(() => GetStores(sl()));
   sl.registerLazySingleton(() => GetProducts(sl()));
   sl.registerLazySingleton(() => GetProductDetails(sl()));
+  sl.registerLazySingleton(() => GetSavedStores(sl()));
+  sl.registerLazySingleton(() => GetSavedProducts(sl()));
+  sl.registerLazySingleton(() => UnsaveStore(sl()));
+  sl.registerLazySingleton(() => UnsaveProduct(sl()));
 
   // Repository
   sl.registerLazySingleton<ResourceRepository>(
@@ -55,6 +70,9 @@ Future<void> init() async {
   );
   sl.registerLazySingleton<AllergyRepository>(
     () => AllergyRepositoryImpl(localDataSource: sl()),
+  );
+  sl.registerLazySingleton<SavedRepository>(
+    () => SavedRepositoryImpl(),
   );
 
   // Data sources
