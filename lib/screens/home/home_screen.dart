@@ -5,7 +5,7 @@ import 'package:safe_allergy/features/scanner/presentation/pages/scanner_page.da
 import 'package:safe_allergy/features/discover/presentation/pages/discover_page.dart';
 import 'package:safe_allergy/features/saved/presentation/pages/saved_page.dart';
 import 'package:safe_allergy/features/profile/presentation/pages/profile_page.dart';
-import 'package:safe_allergy/screens/signup/signup_screen.dart';
+import 'package:safe_allergy/features/auth/presentation/pages/auth_page.dart';
 import 'home_content.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -42,7 +42,7 @@ class _HomeScreenState extends State<HomeScreen> {
       case 3:
         activeScreen = _isLoggedIn
             ? const ProfilePage()
-            : const SignupScreen();
+            : const AuthPage();
         break;
       default:
         activeScreen = HomeContent(

@@ -27,6 +27,11 @@ import 'package:safe_allergy/features/profile/domain/usecases/get_profile_stream
 import 'package:safe_allergy/features/profile/domain/usecases/update_profile_image.dart';
 import 'package:safe_allergy/features/profile/domain/usecases/logout.dart' as profile_logout;
 import 'package:safe_allergy/features/profile/presentation/blocs/profile_bloc.dart';
+import 'package:safe_allergy/features/auth/data/repositories/auth_repository_impl.dart';
+import 'package:safe_allergy/features/auth/domain/repositories/auth_repository.dart';
+import 'package:safe_allergy/features/auth/domain/usecases/login_with_email.dart';
+import 'package:safe_allergy/features/auth/domain/usecases/signup_with_email.dart';
+import 'package:safe_allergy/features/auth/presentation/blocs/auth_bloc.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 final sl = GetIt.instance;
@@ -50,6 +55,10 @@ Future<void> init() async {
         updateProfileImage: sl(),
         logout: sl(),
       ));
+  sl.registerFactory(() => AuthBloc(
+        loginWithEmail: sl(),
+        signupWithEmail: sl(),
+      ));
 
   // Use cases
   sl.registerLazySingleton(() => GetResources(sl()));
@@ -63,6 +72,8 @@ Future<void> init() async {
   sl.registerLazySingleton(() => GetProfileStream(sl()));
   sl.registerLazySingleton(() => UpdateProfileImage(sl()));
   sl.registerLazySingleton(() => profile_logout.Logout(sl()));
+  sl.registerLazySingleton(() => LoginWithEmail(sl()));
+  sl.registerLazySingleton(() => SignupWithEmail(sl()));
 
   // Repository
   sl.registerLazySingleton<ResourceRepository>(
@@ -85,6 +96,9 @@ Future<void> init() async {
   );
   sl.registerLazySingleton<ProfileRepository>(
     () => ProfileRepositoryImpl(auth: sl(), firestore: sl()),
+  );
+  sl.registerLazySingleton<AuthRepository>(
+    () => AuthRepositoryImpl(auth: sl()),
   );
 
   // Data sources
