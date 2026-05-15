@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safe_allergy/services/preferences_service.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
-import 'package:safe_allergy/screens/home/home_screen.dart';
-import 'package:safe_allergy/screens/onboarding/onboarding_screen.dart';
+import 'package:safe_allergy/features/home/presentation/pages/home_page.dart';
+import 'package:safe_allergy/features/onboarding/presentation/pages/onboarding_page.dart';
 import 'package:safe_allergy/core/injection/injection_container.dart';
 import '../blocs/allergy_bloc.dart';
 import '../blocs/allergy_state.dart';
@@ -76,7 +76,7 @@ class _AllergySelectionViewState extends State<AllergySelectionView> {
           } else {
             PreferencesService.hasCompletedSetup = true; // Still using static for now, will refactor main.dart later
             Navigator.of(context).pushAndRemoveUntil(
-              MaterialPageRoute(builder: (context) => const HomeScreen()),
+              MaterialPageRoute(builder: (context) => const HomePage()),
               (route) => false,
             );
           }
@@ -95,7 +95,7 @@ class _AllergySelectionViewState extends State<AllergySelectionView> {
                 Navigator.pop(context);
               } else {
                 Navigator.of(context).pushReplacement(
-                  MaterialPageRoute(builder: (context) => const OnboardingScreen()),
+                  MaterialPageRoute(builder: (context) => const OnboardingPage()),
                 );
               }
             },

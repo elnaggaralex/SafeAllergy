@@ -6,9 +6,9 @@ import 'package:firebase_auth/firebase_auth.dart' show FirebaseAuth;
 import 'firebase_options.dart';
 
 import 'package:safe_allergy/services/preferences_service.dart';
-import 'screens/onboarding/onboarding_screen.dart';
+import 'package:safe_allergy/features/onboarding/presentation/pages/onboarding_page.dart';
 import 'package:safe_allergy/features/allergy/presentation/pages/allergy_selection_page.dart';
-import 'screens/home/home_screen.dart';
+import 'package:safe_allergy/features/home/presentation/pages/home_page.dart';
 import 'package:safe_allergy/core/injection/injection_container.dart' as di;
 
 void main() async {
@@ -53,7 +53,7 @@ class SafeFoodApp extends StatelessWidget {
           }
 
           if (!PreferencesService.hasSeenOnboarding) {
-            return const OnboardingScreen();
+            return const OnboardingPage();
           }
 
           // If logged in but hasn't completed setup, show allergy selection
@@ -61,8 +61,8 @@ class SafeFoodApp extends StatelessWidget {
             return const AllergySelectionPage();
           }
 
-          // Otherwise, always show HomeScreen (it handles its own guest mode)
-          return const HomeScreen();
+          // Otherwise, always show HomePage (it handles its own guest mode)
+          return const HomePage();
         },
       ),
     );

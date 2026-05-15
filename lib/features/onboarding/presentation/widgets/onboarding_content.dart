@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-class OnboardingPage extends StatelessWidget {
+class OnboardingContent extends StatelessWidget {
   final String title;
   final String description;
   final Widget widget;
   final Color textColor;
   final Color subTextColor;
 
-  const OnboardingPage({
+  const OnboardingContent({
     super.key,
     required this.title,
     required this.description,

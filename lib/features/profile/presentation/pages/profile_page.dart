@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/core/injection/injection_container.dart';
-import 'package:safe_allergy/screens/home/widgets/allergy_profile_section.dart';
+import 'package:safe_allergy/features/home/presentation/widgets/allergy_profile_section.dart';
 import '../blocs/profile_bloc.dart';
 import '../blocs/profile_event.dart';
 import '../blocs/profile_state.dart';

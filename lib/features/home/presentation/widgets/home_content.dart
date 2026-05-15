@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safe_allergy/core/injection/injection_container.dart';
 import 'package:safe_allergy/features/home/presentation/blocs/resource_bloc.dart';
-import 'widgets/home_header.dart';
-import 'widgets/scan_now_card.dart';
-import 'widgets/allergy_profile_section.dart';
-import 'widgets/recommended_stores_section.dart';
-import 'widgets/latest_tips_card.dart';
+import 'home_header.dart';
+import 'scan_now_card.dart';
+import 'allergy_profile_section.dart';
+import 'recommended_stores_section.dart';
+import 'latest_tips_card.dart';
 
 class HomeContent extends StatelessWidget {
   final VoidCallback onProfileTap;

@@ -6,16 +6,16 @@ import 'package:safe_allergy/features/discover/presentation/pages/discover_page.
 import 'package:safe_allergy/features/saved/presentation/pages/saved_page.dart';
 import 'package:safe_allergy/features/profile/presentation/pages/profile_page.dart';
 import 'package:safe_allergy/features/auth/presentation/pages/auth_page.dart';
-import 'home_content.dart';
+import '../widgets/home_content.dart';
 
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  State<HomePage> createState() => _HomePageState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomePageState extends State<HomePage> {
   int _currentIndex = 0;
   bool get _isLoggedIn => FirebaseAuth.instance.currentUser != null;
 

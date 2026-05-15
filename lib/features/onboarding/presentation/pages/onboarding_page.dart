@@ -3,17 +3,17 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/services/preferences_service.dart';
 import 'package:safe_allergy/features/allergy/presentation/pages/allergy_selection_page.dart';
-import '../signup/signup_screen.dart';
-import 'widgets/onboarding_page.dart';
+import 'package:safe_allergy/features/auth/presentation/pages/auth_page.dart';
+import '../widgets/onboarding_content.dart';
 
-class OnboardingScreen extends StatefulWidget {
-  const OnboardingScreen({super.key});
+class OnboardingPage extends StatefulWidget {
+  const OnboardingPage({super.key});
 
   @override
-  State<OnboardingScreen> createState() => _OnboardingScreenState();
+  State<OnboardingPage> createState() => _OnboardingPageState();
 }
 
-class _OnboardingScreenState extends State<OnboardingScreen> {
+class _OnboardingPageState extends State<OnboardingPage> {
   final PageController _pageController = PageController();
   int _currentPageIndex = 0;
 
@@ -51,9 +51,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           image: const DecorationImage(
-            image: AssetImage(
-              'assets/images/onboarding1.jpg',
-            ),
+            image: AssetImage('assets/images/onboarding1.jpg'),
             fit: BoxFit.cover,
           ),
           boxShadow: [
@@ -77,9 +75,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(24),
             image: const DecorationImage(
-              image: AssetImage(
-                'assets/images/onboarding2.jpg',
-              ),
+              image: AssetImage('assets/images/onboarding2.jpg'),
               fit: BoxFit.contain,
             ),
           ),
@@ -122,20 +118,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     Positioned(
                       top: 40,
                       left: 60,
-                      child: Icon(
-                        Icons.location_on,
-                        color: _primaryColor,
-                        size: 40,
-                      ),
+                      child: Icon(Icons.location_on, color: _primaryColor, size: 40),
                     ),
                     Positioned(
                       bottom: 60,
                       right: 40,
-                      child: Icon(
-                        Icons.location_on,
-                        color: _primaryColor.withValues(alpha: 0.6),
-                        size: 30,
-                      ),
+                      child: Icon(Icons.location_on, color: _primaryColor.withValues(alpha: 0.6), size: 30),
                     ),
                   ],
                 ),
@@ -143,23 +131,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               Positioned(
                 bottom: 20,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 12,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   decoration: BoxDecoration(
                     color: Theme.of(context).brightness == Brightness.dark
                         ? Colors.grey[700]
                         : Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border(
-                      left: BorderSide(color: _primaryColor, width: 4),
-                    ),
+                    border: Border(left: BorderSide(color: _primaryColor, width: 4)),
                     boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.1),
-                        blurRadius: 10,
-                      ),
+                      BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 10),
                     ],
                   ),
                   child: Row(
@@ -171,34 +151,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           color: _primaryColor.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(6),
                         ),
-                        child: Icon(
-                          Icons.store,
-                          color: _primaryColor,
-                          size: 16,
-                        ),
+                        child: Icon(Icons.store, color: _primaryColor, size: 16),
                       ),
                       const SizedBox(width: 8),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Container(
-                            width: 60,
-                            height: 8,
-                            decoration: BoxDecoration(
-                              color: Colors.grey[300],
-                              borderRadius: BorderRadius.circular(4),
-                            ),
-                          ),
+                          Container(width: 60, height: 8, decoration: BoxDecoration(color: Colors.grey[300], borderRadius: BorderRadius.circular(4))),
                           const SizedBox(height: 4),
-                          Container(
-                            width: 40,
-                            height: 6,
-                            decoration: BoxDecoration(
-                              color: Colors.grey[200],
-                              borderRadius: BorderRadius.circular(4),
-                            ),
-                          ),
+                          Container(width: 40, height: 6, decoration: BoxDecoration(color: Colors.grey[200], borderRadius: BorderRadius.circular(4))),
                         ],
                       ),
                       const SizedBox(width: 16),
@@ -271,14 +233,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               child: PageView.builder(
                 controller: _pageController,
                 onPageChanged: (index) {
-                  setState(() {
-                    _currentPageIndex = index;
-                  });
+                  setState(() => _currentPageIndex = index);
                 },
                 itemCount: pages.length,
                 itemBuilder: (context, index) {
                   final page = pages[index];
-                  return OnboardingPage(
+                  return OnboardingContent(
                     title: page['title'],
                     description: page['description'],
                     widget: page['widget'] as Widget,
@@ -318,22 +278,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: _primaryColor,
                         foregroundColor: const Color(0xFF102216),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                         elevation: 0,
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            _currentPageIndex == 2
-                                ? l10n.getStarted
-                                : l10n.next,
-                            style: const TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                            ),
+                            _currentPageIndex == 2 ? l10n.getStarted : l10n.next,
+                            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                           ),
                           const SizedBox(width: 8),
                           const Icon(Icons.arrow_forward),
@@ -346,9 +299,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     TextButton(
                       onPressed: () {
                         Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (context) => const SignupScreen(),
-                          ),
+                          MaterialPageRoute(builder: (context) => const AuthPage()),
                         );
                       },
                       child: RichText(
@@ -360,10 +311,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           ),
                           children: [
                             TextSpan(text: '${l10n.alreadyHaveAccount} '),
-                            TextSpan(
-                              text: l10n.logInText,
-                              style: TextStyle(color: _primaryColor),
-                            ),
+                            TextSpan(text: l10n.logInText, style: TextStyle(color: _primaryColor)),
                           ],
                         ),
                       ),
