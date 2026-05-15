@@ -11,7 +11,7 @@ platform :ios do
     )
 
     upload_to_testflight(
-      ipa: Dir["../../build/ios/ipa/*.ipa"].first,
+      ipa: Dir[File.expand_path("../../build/ios/ipa/*.ipa", __dir__)].first,
       skip_waiting_for_build_processing: true
     )
   end
