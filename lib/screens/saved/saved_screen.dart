@@ -100,12 +100,24 @@ class _SavedScreenState extends State<SavedScreen> {
             labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
             tabs: [
               Tab(
-                icon: const Icon(Icons.storefront_outlined),
-                text: l10n.stores,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(Icons.storefront_outlined),
+                    const SizedBox(width: 8),
+                    Text(l10n.stores),
+                  ],
+                ),
               ),
               Tab(
-                icon: const Icon(Icons.shopping_bag_outlined),
-                text: l10n.products,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(Icons.shopping_bag_outlined),
+                    const SizedBox(width: 8),
+                    Text(l10n.products),
+                  ],
+                ),
               ),
             ],
           ),
