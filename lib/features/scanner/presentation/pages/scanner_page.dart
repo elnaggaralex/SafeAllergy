@@ -566,11 +566,11 @@ class _ScannerViewState extends State<ScannerView>
   Widget _buildNutritionGrid(Product product, AppLocalizations l10n, bool isDark) {
     return Row(
       children: [
-        Expanded(child: _buildNutritionBox(l10n.calories, '${product.nutriments?.getValue(Nutrient.energyKCal, PerSize.oneHundredGrams)?.toInt() ?? 'N/A'} kcal', isDark)),
+        Expanded(child: _buildNutritionBox(l10n.calories, '${product.nutriments?.getValue(Nutrient.energyKCal, PerSize.oneHundredGrams)?.toInt() ?? 'N/A'} ${l10n.kcal}', isDark)),
         const SizedBox(width: 12),
-        Expanded(child: _buildNutritionBox(l10n.sugar, '${product.nutriments?.getValue(Nutrient.sugars, PerSize.oneHundredGrams)?.toStringAsFixed(1) ?? 'N/A'}g', isDark)),
+        Expanded(child: _buildNutritionBox(l10n.sugar, '${product.nutriments?.getValue(Nutrient.sugars, PerSize.oneHundredGrams)?.toStringAsFixed(1) ?? 'N/A'}${l10n.grams}', isDark)),
         const SizedBox(width: 12),
-        Expanded(child: _buildNutritionBox(l10n.fats, '${product.nutriments?.getValue(Nutrient.fat, PerSize.oneHundredGrams)?.toStringAsFixed(1) ?? 'N/A'}g', isDark)),
+        Expanded(child: _buildNutritionBox(l10n.fats, '${product.nutriments?.getValue(Nutrient.fat, PerSize.oneHundredGrams)?.toStringAsFixed(1) ?? 'N/A'}${l10n.grams}', isDark)),
       ],
     );
   }

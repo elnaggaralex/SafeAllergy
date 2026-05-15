@@ -938,6 +938,12 @@ abstract class AppLocalizations {
   /// **'kcal'**
   String get kcal;
 
+  /// No description provided for @grams.
+  ///
+  /// In en, this message translates to:
+  /// **'g'**
+  String get grams;
+
   /// No description provided for @addToShoppingList.
   ///
   /// In en, this message translates to:

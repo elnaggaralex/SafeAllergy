@@ -451,7 +451,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get certifiedOrganic => 'عضوي معتمد';
 
   @override
-  String get kcal => 'كيلوكالوري';
+  String get kcal => 'سعرة';
+
+  @override
+  String get grams => 'جم';
 
   @override
   String get addToShoppingList => 'إضافة إلى قائمة التسوق';

@@ -454,6 +454,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kcal => 'kcal';
 
   @override
+  String get grams => 'g';
+
+  @override
   String get addToShoppingList => 'Add to shopping list';
 
   @override
