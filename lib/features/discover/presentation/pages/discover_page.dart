@@ -9,9 +9,6 @@ import 'package:safe_allergy/features/store/presentation/pages/store_details_pag
 import 'package:safe_allergy/features/product/presentation/pages/product_details_page.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/services/saved_service.dart';
-import 'package:safe_allergy/core/utils/store_seeder.dart';
-import 'package:safe_allergy/core/utils/product_seeder.dart';
-import 'package:safe_allergy/core/utils/menu_item_seeder.dart';
 
 class DiscoverPage extends StatefulWidget {
   final VoidCallback? onBack;
@@ -67,23 +64,6 @@ class _DiscoverPageState extends State<DiscoverPage> {
                   fontSize: 18,
                 ),
               ),
-              actions: [
-                IconButton(
-                  icon: const Icon(Icons.cloud_download_outlined, color: Colors.black87),
-                  onPressed: () async {
-                    await StoreSeeder.seed();
-                    await MenuItemSeeder.seed();
-                    await ProductSeeder.seed();
-                    if (context.mounted) {
-                      context.read<StoreBloc>().add(LoadStoresEvent());
-                      context.read<ProductBloc>().add(LoadProductsEvent());
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Data seeded successfully!')),
-                      );
-                    }
-                  },
-                ),
-              ],
               bottom: TabBar(
                 indicatorColor: _primary,
                 labelColor: _primary,
@@ -127,7 +107,7 @@ class _DiscoverPageState extends State<DiscoverPage> {
                   padding: EdgeInsets.symmetric(vertical: 40),
                   child: Center(
                     child: Text(
-                      'No stores found.\nTap the cloud icon above to seed the data.',
+                      'No stores found.',
                       textAlign: TextAlign.center,
                       style: TextStyle(color: Colors.grey),
                     ),
@@ -176,7 +156,7 @@ class _DiscoverPageState extends State<DiscoverPage> {
                   padding: EdgeInsets.symmetric(vertical: 40),
                   child: Center(
                     child: Text(
-                      'No products found.\nTap the cloud icon above to seed the data.',
+                      'No products found.',
                       textAlign: TextAlign.center,
                       style: TextStyle(color: Colors.grey),
                     ),

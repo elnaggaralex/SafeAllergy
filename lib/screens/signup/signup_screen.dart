@@ -16,7 +16,7 @@ class SignupScreen extends StatefulWidget {
 class _SignupScreenState extends State<SignupScreen> {
   bool _obscurePassword = true;
   bool _isLoading = false;
-  bool _isLoginMode = false; // false = Sign Up, true = Log In
+  bool _isLoginMode = true; // false = Sign Up, true = Log In
 
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();

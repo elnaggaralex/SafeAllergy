@@ -180,7 +180,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cancel => 'إلغاء';
 
   @override
-  String get safePlacesFinder => 'مكتشف الأماكن الآمنة';
+  String get safePlacesFinder => 'ألمحلات والمنتجات الآمنة';
 
   @override
   String get searchSafeRestaurants => 'ابحث عن متاجر أو متاجر آمنة';
