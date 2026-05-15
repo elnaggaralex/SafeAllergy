@@ -4,7 +4,7 @@ import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/features/scanner/presentation/pages/scanner_page.dart';
 import 'package:safe_allergy/features/discover/presentation/pages/discover_page.dart';
 import 'package:safe_allergy/features/saved/presentation/pages/saved_page.dart';
-import 'package:safe_allergy/screens/profile/profile_screen.dart';
+import 'package:safe_allergy/features/profile/presentation/pages/profile_page.dart';
 import 'package:safe_allergy/screens/signup/signup_screen.dart';
 import 'home_content.dart';
 
@@ -41,7 +41,7 @@ class _HomeScreenState extends State<HomeScreen> {
         break;
       case 3:
         activeScreen = _isLoggedIn
-            ? const ProfileScreen()
+            ? const ProfilePage()
             : const SignupScreen();
         break;
       default:

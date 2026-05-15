@@ -20,13 +20,14 @@ import 'package:safe_allergy/features/scanner/domain/repositories/scanner_reposi
 import 'package:safe_allergy/features/scanner/domain/usecases/get_product_details.dart';
 import 'package:safe_allergy/features/scanner/presentation/blocs/scanner_bloc.dart';
 import 'package:safe_allergy/features/allergy/presentation/blocs/allergy_bloc.dart';
-import 'package:safe_allergy/features/saved/data/repositories/saved_repository_impl.dart';
-import 'package:safe_allergy/features/saved/domain/repositories/saved_repository.dart';
-import 'package:safe_allergy/features/saved/domain/usecases/get_saved_stores.dart';
-import 'package:safe_allergy/features/saved/domain/usecases/get_saved_products.dart';
-import 'package:safe_allergy/features/saved/domain/usecases/unsave_store.dart';
-import 'package:safe_allergy/features/saved/domain/usecases/unsave_product.dart';
 import 'package:safe_allergy/features/saved/presentation/blocs/saved_bloc.dart';
+import 'package:safe_allergy/features/profile/data/repositories/profile_repository_impl.dart';
+import 'package:safe_allergy/features/profile/domain/repositories/profile_repository.dart';
+import 'package:safe_allergy/features/profile/domain/usecases/get_profile_stream.dart';
+import 'package:safe_allergy/features/profile/domain/usecases/update_profile_image.dart';
+import 'package:safe_allergy/features/profile/domain/usecases/logout.dart' as profile_logout;
+import 'package:safe_allergy/features/profile/presentation/blocs/profile_bloc.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 final sl = GetIt.instance;
 
@@ -44,6 +45,11 @@ Future<void> init() async {
         unsaveStore: sl(),
         unsaveProduct: sl(),
       ));
+  sl.registerFactory(() => ProfileBloc(
+        getProfileStream: sl(),
+        updateProfileImage: sl(),
+        logout: sl(),
+      ));
 
   // Use cases
   sl.registerLazySingleton(() => GetResources(sl()));
@@ -54,6 +60,9 @@ Future<void> init() async {
   sl.registerLazySingleton(() => GetSavedProducts(sl()));
   sl.registerLazySingleton(() => UnsaveStore(sl()));
   sl.registerLazySingleton(() => UnsaveProduct(sl()));
+  sl.registerLazySingleton(() => GetProfileStream(sl()));
+  sl.registerLazySingleton(() => UpdateProfileImage(sl()));
+  sl.registerLazySingleton(() => profile_logout.Logout(sl()));
 
   // Repository
   sl.registerLazySingleton<ResourceRepository>(
@@ -74,6 +83,9 @@ Future<void> init() async {
   sl.registerLazySingleton<SavedRepository>(
     () => SavedRepositoryImpl(),
   );
+  sl.registerLazySingleton<ProfileRepository>(
+    () => ProfileRepositoryImpl(auth: sl(), firestore: sl()),
+  );
 
   // Data sources
   sl.registerLazySingleton<ScannerRemoteDataSource>(
@@ -84,6 +96,7 @@ Future<void> init() async {
   final sharedPreferences = await SharedPreferences.getInstance();
   sl.registerLazySingleton(() => sharedPreferences);
   sl.registerLazySingleton(() => FirebaseFirestore.instance);
+  sl.registerLazySingleton(() => FirebaseAuth.instance);
 
   // Core
   sl.registerLazySingleton<PreferencesLocalDataSource>(
