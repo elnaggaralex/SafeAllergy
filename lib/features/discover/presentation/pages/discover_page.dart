@@ -73,8 +73,14 @@ class _DiscoverPageState extends State<DiscoverPage> {
                   fontSize: 15,
                 ),
                 tabs: [
-                  Tab(text: l10n.stores),
-                  Tab(text: l10n.products),
+                  Tab(
+                    icon: const Icon(Icons.storefront_outlined),
+                    text: l10n.stores,
+                  ),
+                  Tab(
+                    icon: const Icon(Icons.shopping_bag_outlined),
+                    text: l10n.products,
+                  ),
                 ],
               ),
             ),

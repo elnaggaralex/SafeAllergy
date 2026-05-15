@@ -99,8 +99,14 @@ class _SavedScreenState extends State<SavedScreen> {
             unselectedLabelColor: Colors.grey,
             labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
             tabs: [
-              Tab(text: l10n.stores),
-              Tab(text: l10n.products),
+              Tab(
+                icon: const Icon(Icons.storefront_outlined),
+                text: l10n.stores,
+              ),
+              Tab(
+                icon: const Icon(Icons.shopping_bag_outlined),
+                text: l10n.products,
+              ),
             ],
           ),
         ),
@@ -127,7 +133,32 @@ class _SavedScreenState extends State<SavedScreen> {
         final r = _restaurants[index];
         return Padding(
           padding: const EdgeInsets.only(bottom: 12),
-          child: _buildRestaurantTile(r),
+          child: Dismissible(
+            key: Key('store_${r.title}'),
+            direction: DismissDirection.endToStart,
+            onDismissed: (direction) {
+              SavedService.unsaveStore(r.title);
+              setState(() {
+                _restaurants.removeAt(index);
+              });
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text('${r.title} removed'),
+                  duration: const Duration(seconds: 2),
+                ),
+              );
+            },
+            background: Container(
+              alignment: Alignment.centerRight,
+              padding: const EdgeInsets.only(right: 20),
+              decoration: BoxDecoration(
+                color: Colors.red.shade400,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: const Icon(Icons.delete_outline, color: Colors.white),
+            ),
+            child: _buildRestaurantTile(r),
+          ),
         );
       },
     );
@@ -144,7 +175,32 @@ class _SavedScreenState extends State<SavedScreen> {
         final p = _products[index];
         return Padding(
           padding: const EdgeInsets.only(bottom: 12),
-          child: _buildProductTile(p),
+          child: Dismissible(
+            key: Key('product_${p.barcode}'),
+            direction: DismissDirection.endToStart,
+            onDismissed: (direction) {
+              SavedService.unsaveProduct(p.barcode);
+              setState(() {
+                _products.removeAt(index);
+              });
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text('${p.name} removed'),
+                  duration: const Duration(seconds: 2),
+                ),
+              );
+            },
+            background: Container(
+              alignment: Alignment.centerRight,
+              padding: const EdgeInsets.only(right: 20),
+              decoration: BoxDecoration(
+                color: Colors.red.shade400,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: const Icon(Icons.delete_outline, color: Colors.white),
+            ),
+            child: _buildProductTile(p),
+          ),
         );
       },
     );
