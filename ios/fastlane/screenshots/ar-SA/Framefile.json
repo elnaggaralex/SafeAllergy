@@ -1,0 +1,28 @@
+{
+  "default": {
+    "title": {
+      "color": "#FFFFFF"
+    },
+    "keyword": {
+      "color": "#FFFFFF"
+    },
+    "background": "#FF5722",
+    "padding": 50,
+    "show_complete_frame": false,
+    "frame": "WHITE"
+  },
+  "data": [
+    {
+      "filter": "scan",
+      "background": "#009688"
+    },
+    {
+      "filter": "discover",
+      "background": "#9C27B0"
+    },
+    {
+      "filter": "profile",
+      "background": "#2196F3"
+    }
+  ]
+}
