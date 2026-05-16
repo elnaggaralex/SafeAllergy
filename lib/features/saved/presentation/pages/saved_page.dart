@@ -109,14 +109,8 @@ class SavedPage extends StatelessWidget {
             direction: DismissDirection.endToStart,
             onDismissed: (direction) {
               context.read<SavedBloc>().add(UnsaveStoreEvent(r.title));
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text('${r.title} removed'),
-                  duration: const Duration(seconds: 2),
-                ),
-              );
             },
-            background: Container(
+            secondaryBackground: Container(
               alignment: Alignment.centerRight,
               padding: const EdgeInsets.only(right: 20),
               decoration: BoxDecoration(
@@ -125,6 +119,7 @@ class SavedPage extends StatelessWidget {
               ),
               child: const Icon(Icons.delete_outline, color: Colors.white),
             ),
+            background: const SizedBox.shrink(),
             child: SavedStoreTile(
               store: r,
               onTap: () => _openRestaurantDetails(context, r),
@@ -151,14 +146,8 @@ class SavedPage extends StatelessWidget {
             direction: DismissDirection.endToStart,
             onDismissed: (direction) {
               context.read<SavedBloc>().add(UnsaveProductEvent(p.barcode));
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text('${p.name} removed'),
-                  duration: const Duration(seconds: 2),
-                ),
-              );
             },
-            background: Container(
+            secondaryBackground: Container(
               alignment: Alignment.centerRight,
               padding: const EdgeInsets.only(right: 20),
               decoration: BoxDecoration(
@@ -167,6 +156,7 @@ class SavedPage extends StatelessWidget {
               ),
               child: const Icon(Icons.delete_outline, color: Colors.white),
             ),
+            background: const SizedBox.shrink(),
             child: SavedProductTile(
               product: p,
               primaryColor: _primary,
