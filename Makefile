@@ -1,4 +1,4 @@
-.PHONY: setup build release clean help screenshots
+.PHONY: setup build release test clean help screenshots
 
 # Colors for output
 BLUE = \033[0;34m
@@ -10,6 +10,7 @@ help:
 	@echo "  make setup        - Install dependencies (Flutter & CocoaPods)"
 	@echo "  make build        - Build the iOS IPA"
 	@echo "  make release      - Build and upload the IPA to TestFlight"
+	@echo "  make test         - Run unit tests"
 	@echo "  make screenshots  - Generate screenshots using integration tests"
 	@echo "  make clean        - Clean build artifacts"
 
@@ -25,6 +26,10 @@ build:
 release:
 	@echo "$(BLUE)Starting automated build and release to TestFlight...$(NC)"
 	cd ios && bundle exec fastlane beta
+
+test:
+	@echo "$(BLUE)Running unit tests...$(NC)"
+	flutter test
 
 screenshots:
 	@echo "$(BLUE)Generating screenshots...$(NC)"
