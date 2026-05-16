@@ -12,6 +12,6 @@ Future<void> main() async {
       },
     );
   } catch (e) {
-    print('Error occurred: $e');
+    stderr.writeln('Error occurred: $e');
   }
 }

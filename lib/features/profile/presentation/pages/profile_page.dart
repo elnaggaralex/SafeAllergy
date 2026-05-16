@@ -36,11 +36,10 @@ class _ProfilePageState extends State<ProfilePage> {
       final bytes = await File(image.path).readAsBytes();
       final String base64Image = 'data:image/jpeg;base64,${base64Encode(bytes)}';
       
-      if (mounted) {
-        context.read<ProfileBloc>().add(UploadImageEvent(base64Image));
-      }
+      if (!context.mounted) return;
+      context.read<ProfileBloc>().add(UploadImageEvent(base64Image));
     } catch (e) {
-      if (mounted) {
+      if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Failed to read image: $e')),
         );
@@ -80,7 +79,7 @@ class _ProfilePageState extends State<ProfilePage> {
         ],
       ),
     );
-    if (confirmed == true && mounted) {
+    if (confirmed == true && context.mounted) {
       context.read<ProfileBloc>().add(LogoutEvent());
     }
   }

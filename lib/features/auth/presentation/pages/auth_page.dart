@@ -205,91 +205,6 @@ class _AuthPageState extends State<AuthPage> {
     );
   }
 
-class _LogoWidget extends StatelessWidget {
-  const _LogoWidget();
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: ClipOval(
-        child: Image.asset(
-          'assets/images/app_icon.png',
-          width: 72,
-          height: 72,
-          fit: BoxFit.cover,
-        ),
-      ),
-    );
-  }
-}
-
-class _AppTitleWidget extends StatelessWidget {
-  const _AppTitleWidget();
-  @override
-  Widget build(BuildContext context) {
-    return const Text(
-      'حساسية آمنة',
-      textAlign: TextAlign.center,
-      style: TextStyle(
-        fontSize: 28,
-        fontWeight: FontWeight.w900,
-        color: Color(0xFF0F172A),
-      ),
-    );
-  }
-}
-
-class _SubtitleWidget extends StatelessWidget {
-  final AppLocalizations l10n;
-  const _SubtitleWidget({required this.l10n});
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      l10n.eatWithConfidence,
-      textAlign: TextAlign.center,
-      style: const TextStyle(fontSize: 16, color: Color(0xFF64748B)),
-    );
-  }
-}
-
-class _HeaderWidget extends StatelessWidget {
-  final bool isLoginMode;
-  final AppLocalizations l10n;
-  const _HeaderWidget({super.key, required this.isLoginMode, required this.l10n});
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      isLoginMode ? l10n.welcomeBack : l10n.createAccount,
-      textAlign: TextAlign.center,
-      style: const TextStyle(
-        fontSize: 22,
-        fontWeight: FontWeight.bold,
-        color: Color(0xFF0F172A),
-      ),
-    );
-  }
-}
-
-class _HeaderSubtitleWidget extends StatelessWidget {
-  final bool isLoginMode;
-  final AppLocalizations l10n;
-  const _HeaderSubtitleWidget({super.key, required this.isLoginMode, required this.l10n});
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-      child: Text(
-        isLoginMode ? l10n.signInSubtitle : l10n.joinCommunity,
-        textAlign: TextAlign.center,
-        style: const TextStyle(
-          fontSize: 14,
-          color: Color(0xFF64748B),
-          height: 1.4,
-        ),
-      ),
-    );
-  }
-}
-
   Widget _buildNameField(AppLocalizations l10n, bool isLoading) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -456,6 +371,91 @@ class _HeaderSubtitleWidget extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _LogoWidget extends StatelessWidget {
+  const _LogoWidget();
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: ClipOval(
+        child: Image.asset(
+          'assets/images/app_icon.png',
+          width: 72,
+          height: 72,
+          fit: BoxFit.cover,
+        ),
+      ),
+    );
+  }
+}
+
+class _AppTitleWidget extends StatelessWidget {
+  const _AppTitleWidget();
+  @override
+  Widget build(BuildContext context) {
+    return const Text(
+      'حساسية آمنة',
+      textAlign: TextAlign.center,
+      style: TextStyle(
+        fontSize: 28,
+        fontWeight: FontWeight.w900,
+        color: Color(0xFF0F172A),
+      ),
+    );
+  }
+}
+
+class _SubtitleWidget extends StatelessWidget {
+  final AppLocalizations l10n;
+  const _SubtitleWidget({required this.l10n});
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      l10n.eatWithConfidence,
+      textAlign: TextAlign.center,
+      style: const TextStyle(fontSize: 16, color: Color(0xFF64748B)),
+    );
+  }
+}
+
+class _HeaderWidget extends StatelessWidget {
+  final bool isLoginMode;
+  final AppLocalizations l10n;
+  const _HeaderWidget({super.key, required this.isLoginMode, required this.l10n});
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      isLoginMode ? l10n.welcomeBack : l10n.createAccount,
+      textAlign: TextAlign.center,
+      style: const TextStyle(
+        fontSize: 22,
+        fontWeight: FontWeight.bold,
+        color: Color(0xFF0F172A),
+      ),
+    );
+  }
+}
+
+class _HeaderSubtitleWidget extends StatelessWidget {
+  final bool isLoginMode;
+  final AppLocalizations l10n;
+  const _HeaderSubtitleWidget({super.key, required this.isLoginMode, required this.l10n});
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+      child: Text(
+        isLoginMode ? l10n.signInSubtitle : l10n.joinCommunity,
+        textAlign: TextAlign.center,
+        style: const TextStyle(
+          fontSize: 14,
+          color: Color(0xFF64748B),
+          height: 1.4,
+        ),
       ),
     );
   }
