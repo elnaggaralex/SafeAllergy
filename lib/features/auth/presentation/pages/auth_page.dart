@@ -1,8 +1,11 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/services/preferences_service.dart';
 import 'package:safe_allergy/core/injection/injection_container.dart';
+import 'package:safe_allergy/features/legal/presentation/pages/terms_page.dart';
+import 'package:safe_allergy/features/legal/presentation/pages/privacy_page.dart';
 import '../blocs/auth_bloc.dart';
 import '../blocs/auth_event.dart';
 import '../blocs/auth_state.dart';
@@ -320,11 +323,44 @@ class _AuthPageState extends State<AuthPage> {
   }
 
   Widget _buildTermsPrivacyText(AppLocalizations l10n) {
-    final fullText = l10n.termsPrivacyText;
-    return Text(
-      fullText,
+    return RichText(
       textAlign: TextAlign.center,
-      style: const TextStyle(fontSize: 11, color: Color(0xFF94A3B8), height: 1.5),
+      text: TextSpan(
+        style: const TextStyle(fontSize: 11, color: Color(0xFF94A3B8), height: 1.5),
+        children: [
+          const TextSpan(text: 'بالتسجيل، فإنك توافق على '),
+          TextSpan(
+            text: 'شروط الاستخدام',
+            style: const TextStyle(
+              color: Color(0xFF13EC5B),
+              fontWeight: FontWeight.bold,
+            ),
+            recognizer: TapGestureRecognizer()
+              ..onTap = () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const TermsPage(),
+                    ),
+                  ),
+          ),
+          const TextSpan(text: ' و'),
+          TextSpan(
+            text: 'سياسة الخصوصية',
+            style: const TextStyle(
+              color: Color(0xFF13EC5B),
+              fontWeight: FontWeight.bold,
+            ),
+            recognizer: TapGestureRecognizer()
+              ..onTap = () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const PrivacyPage(),
+                    ),
+                  ),
+          ),
+          const TextSpan(text: ' الخاصة بنا'),
+        ],
+      ),
     );
   }
 
