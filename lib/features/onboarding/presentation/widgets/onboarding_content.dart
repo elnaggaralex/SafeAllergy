@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:safe_allergy/core/presentation/widgets/fade_in_slide.dart';
 
 class OnboardingContent extends StatelessWidget {
   final String title;
@@ -22,33 +23,44 @@ class OnboardingContent extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Expanded(
-          child: Align(
-            alignment: Alignment.center,
-            child: widget,
+          child: FadeInSlide(
+            duration: const Duration(milliseconds: 800),
+            offset: const Offset(0, 0.1),
+            child: Align(
+              alignment: Alignment.center,
+              child: widget,
+            ),
           ),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24.0),
           child: Column(
             children: [
-              Text(
-                title,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: textColor,
-                  fontSize: 32,
-                  fontWeight: FontWeight.bold,
-                  height: 1.2,
+              FadeInSlide(
+                duration: const Duration(milliseconds: 600),
+                child: Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: textColor,
+                    fontSize: 32,
+                    fontWeight: FontWeight.bold,
+                    height: 1.2,
+                  ),
                 ),
               ),
               const SizedBox(height: 16),
-              Text(
-                description,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: subTextColor,
-                  fontSize: 16,
-                  height: 1.5,
+              FadeInSlide(
+                duration: const Duration(milliseconds: 600),
+                delay: const Duration(milliseconds: 200),
+                child: Text(
+                  description,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: subTextColor,
+                    fontSize: 16,
+                    height: 1.5,
+                  ),
                 ),
               ),
             ],

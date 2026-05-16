@@ -6,6 +6,7 @@ import 'package:safe_allergy/core/injection/injection_container.dart';
 import '../blocs/auth_bloc.dart';
 import '../blocs/auth_event.dart';
 import '../blocs/auth_state.dart';
+import 'package:safe_allergy/core/presentation/widgets/fade_in_slide.dart';
 
 class AuthPage extends StatefulWidget {
   const AuthPage({super.key});
@@ -123,28 +124,76 @@ class _AuthPageState extends State<AuthPage> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const SizedBox(height: 16),
-                    _buildLogo(),
+                    const FadeInSlide(
+                      delay: Duration(milliseconds: 200),
+                      child: _LogoWidget(),
+                    ),
                     const SizedBox(height: 16),
-                    _buildAppTitle(),
+                    const FadeInSlide(
+                      delay: Duration(milliseconds: 300),
+                      child: _AppTitleWidget(),
+                    ),
                     const SizedBox(height: 4),
-                    _buildSubtitle(l10n),
+                    FadeInSlide(
+                      delay: const Duration(milliseconds: 400),
+                      child: _SubtitleWidget(l10n: l10n),
+                    ),
                     const SizedBox(height: 40),
-                    _buildHeader(l10n),
+                    FadeInSlide(
+                      delay: const Duration(milliseconds: 500),
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 300),
+                        child: _HeaderWidget(isLoginMode: _isLoginMode, l10n: l10n, key: ValueKey(_isLoginMode)),
+                      ),
+                    ),
                     const SizedBox(height: 8),
-                    _buildHeaderSubtitle(l10n),
+                    FadeInSlide(
+                      delay: const Duration(milliseconds: 600),
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 300),
+                        child: _HeaderSubtitleWidget(isLoginMode: _isLoginMode, l10n: l10n, key: ValueKey(_isLoginMode)),
+                      ),
+                    ),
                     const SizedBox(height: 32),
-                    if (!_isLoginMode) _buildNameField(l10n, isLoading),
-                    _buildEmailField(l10n, isLoading),
+                    FadeInSlide(
+                      delay: const Duration(milliseconds: 700),
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 400),
+                        transitionBuilder: (Widget child, Animation<double> animation) {
+                          return FadeTransition(opacity: animation, child: SizeTransition(sizeFactor: animation, child: child));
+                        },
+                        child: !_isLoginMode ? _buildNameField(l10n, isLoading) : const SizedBox.shrink(),
+                      ),
+                    ),
+                    FadeInSlide(
+                      delay: const Duration(milliseconds: 800),
+                      child: _buildEmailField(l10n, isLoading),
+                    ),
                     const SizedBox(height: 20),
-                    _buildPasswordField(l10n, isLoading, context),
+                    FadeInSlide(
+                      delay: const Duration(milliseconds: 900),
+                      child: _buildPasswordField(l10n, isLoading, context),
+                    ),
                     const SizedBox(height: 24),
-                    _buildSubmitButton(l10n, isLoading, context),
+                    FadeInSlide(
+                      delay: const Duration(milliseconds: 1000),
+                      child: _buildSubmitButton(l10n, isLoading, context),
+                    ),
                     const SizedBox(height: 12),
-                    _buildTermsPrivacyText(l10n),
+                    FadeInSlide(
+                      delay: const Duration(milliseconds: 1100),
+                      child: _buildTermsPrivacyText(l10n),
+                    ),
                     const SizedBox(height: 24),
-                    _buildToggleMode(l10n, isLoading),
+                    FadeInSlide(
+                      delay: const Duration(milliseconds: 1200),
+                      child: _buildToggleMode(l10n, isLoading),
+                    ),
                     const SizedBox(height: 48),
-                    _buildSecureInfo(l10n),
+                    FadeInSlide(
+                      delay: const Duration(milliseconds: 1300),
+                      child: _buildSecureInfo(l10n),
+                    ),
                     const SizedBox(height: 40),
                   ],
                 ),
@@ -156,7 +205,10 @@ class _AuthPageState extends State<AuthPage> {
     );
   }
 
-  Widget _buildLogo() {
+class _LogoWidget extends StatelessWidget {
+  const _LogoWidget();
+  @override
+  Widget build(BuildContext context) {
     return Center(
       child: ClipOval(
         child: Image.asset(
@@ -168,8 +220,12 @@ class _AuthPageState extends State<AuthPage> {
       ),
     );
   }
+}
 
-  Widget _buildAppTitle() {
+class _AppTitleWidget extends StatelessWidget {
+  const _AppTitleWidget();
+  @override
+  Widget build(BuildContext context) {
     return const Text(
       'حساسية آمنة',
       textAlign: TextAlign.center,
@@ -180,18 +236,29 @@ class _AuthPageState extends State<AuthPage> {
       ),
     );
   }
+}
 
-  Widget _buildSubtitle(AppLocalizations l10n) {
+class _SubtitleWidget extends StatelessWidget {
+  final AppLocalizations l10n;
+  const _SubtitleWidget({required this.l10n});
+  @override
+  Widget build(BuildContext context) {
     return Text(
       l10n.eatWithConfidence,
       textAlign: TextAlign.center,
       style: const TextStyle(fontSize: 16, color: Color(0xFF64748B)),
     );
   }
+}
 
-  Widget _buildHeader(AppLocalizations l10n) {
+class _HeaderWidget extends StatelessWidget {
+  final bool isLoginMode;
+  final AppLocalizations l10n;
+  const _HeaderWidget({super.key, required this.isLoginMode, required this.l10n});
+  @override
+  Widget build(BuildContext context) {
     return Text(
-      _isLoginMode ? l10n.welcomeBack : l10n.createAccount,
+      isLoginMode ? l10n.welcomeBack : l10n.createAccount,
       textAlign: TextAlign.center,
       style: const TextStyle(
         fontSize: 22,
@@ -200,12 +267,18 @@ class _AuthPageState extends State<AuthPage> {
       ),
     );
   }
+}
 
-  Widget _buildHeaderSubtitle(AppLocalizations l10n) {
+class _HeaderSubtitleWidget extends StatelessWidget {
+  final bool isLoginMode;
+  final AppLocalizations l10n;
+  const _HeaderSubtitleWidget({super.key, required this.isLoginMode, required this.l10n});
+  @override
+  Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: Text(
-        _isLoginMode ? l10n.signInSubtitle : l10n.joinCommunity,
+        isLoginMode ? l10n.signInSubtitle : l10n.joinCommunity,
         textAlign: TextAlign.center,
         style: const TextStyle(
           fontSize: 14,
@@ -215,6 +288,7 @@ class _AuthPageState extends State<AuthPage> {
       ),
     );
   }
+}
 
   Widget _buildNameField(AppLocalizations l10n, bool isLoading) {
     return Column(
