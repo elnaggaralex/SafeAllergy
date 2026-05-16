@@ -111,8 +111,8 @@ class SavedPage extends StatelessWidget {
               context.read<SavedBloc>().add(UnsaveStoreEvent(r.title));
             },
             secondaryBackground: Container(
-              alignment: Alignment.centerRight,
-              padding: const EdgeInsets.only(right: 20),
+              alignment: Alignment.centerLeft,
+              padding: const EdgeInsets.only(left: 20),
               decoration: BoxDecoration(
                 color: Colors.red.shade400,
                 borderRadius: BorderRadius.circular(16),
@@ -148,8 +148,8 @@ class SavedPage extends StatelessWidget {
               context.read<SavedBloc>().add(UnsaveProductEvent(p.barcode));
             },
             secondaryBackground: Container(
-              alignment: Alignment.centerRight,
-              padding: const EdgeInsets.only(right: 20),
+              alignment: Alignment.centerLeft,
+              padding: const EdgeInsets.only(left: 20),
               decoration: BoxDecoration(
                 color: Colors.red.shade400,
                 borderRadius: BorderRadius.circular(16),
