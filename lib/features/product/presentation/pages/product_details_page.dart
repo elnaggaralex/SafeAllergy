@@ -72,76 +72,70 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
     final product = widget.product;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFBFBFB),
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        centerTitle: true,
-        title: Text(
-          l10n.productDetails,
-          style: const TextStyle(
-            color: Colors.black,
-            fontWeight: FontWeight.bold,
-            fontSize: 18,
-          ),
-        ),
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back_ios_new,
-            color: Colors.black,
-          ),
-          onPressed: () => Navigator.pop(context),
-        ),
-        actions: [
-          IconButton(
-            icon: Icon(
-              _isSaved ? Icons.favorite : Icons.favorite_border,
-              color: _isSaved ? _primary : Colors.grey,
+      backgroundColor: Colors.white,
+      body: CustomScrollView(
+        slivers: [
+          // Collapsible Hero Image with floating buttons
+          SliverAppBar(
+            expandedHeight: 280.0,
+            floating: false,
+            pinned: true,
+            elevation: 0,
+            backgroundColor: Colors.white,
+            leading: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: CircleAvatar(
+                backgroundColor: Colors.white,
+                child: IconButton(
+                  icon: const Icon(Icons.arrow_back, color: Colors.black, size: 20),
+                  onPressed: () => Navigator.pop(context),
+                ),
+              ),
             ),
-            onPressed: _toggleSave,
-          ),
-          IconButton(
-            icon: const Icon(Icons.share, color: _primary),
-            onPressed: () {},
-          ),
-        ],
-      ),
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Product Image Area
-            Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Stack(
-                children: [
-                  Container(
-                    width: double.infinity,
-                    height: 320,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(24),
-                      image: product.imageUrl != null
-                          ? DecorationImage(
-                              image: NetworkImage(product.imageUrl!),
-                              fit: BoxFit.cover,
-                            )
-                          : null,
-                      color: Colors.grey[200],
+            actions: [
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: CircleAvatar(
+                  backgroundColor: Colors.white,
+                  child: IconButton(
+                    icon: Icon(
+                      _isSaved ? Icons.favorite : Icons.favorite_border,
+                      color: _isSaved ? _primary : Colors.black,
+                      size: 20,
                     ),
-                    child: product.imageUrl == null
-                        ? const Center(
-                            child: Icon(Icons.inventory,
-                                size: 80, color: Colors.grey))
-                        : null,
+                    onPressed: _toggleSave,
                   ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: CircleAvatar(
+                  backgroundColor: Colors.white,
+                  child: IconButton(
+                    icon: const Icon(Icons.share_outlined, color: Colors.black, size: 20),
+                    onPressed: () {},
+                  ),
+                ),
+              ),
+            ],
+            flexibleSpace: FlexibleSpaceBar(
+              background: Stack(
+                fit: StackFit.expand,
+                children: [
+                  product.imageUrl != null
+                      ? Image.network(product.imageUrl!, fit: BoxFit.cover)
+                      : Container(
+                          color: Colors.grey.shade200,
+                          child: const Center(
+                              child: Icon(Icons.inventory, size: 80, color: Colors.grey)),
+                        ),
                   if (product.isSafe)
                     Positioned(
-                      top: 16,
+                      bottom: 16,
                       right: isAr ? 16 : null,
                       left: isAr ? null : 16,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 12, vertical: 6),
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                         decoration: BoxDecoration(
                           color: _primary,
                           borderRadius: BorderRadius.circular(20),
@@ -149,8 +143,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(Icons.check_circle,
-                                color: Colors.white, size: 16),
+                            const Icon(Icons.check_circle, color: Colors.white, size: 16),
                             const SizedBox(width: 4),
                             Text(
                               l10n.certifiedSafe,
@@ -167,10 +160,12 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                 ],
               ),
             ),
+          ),
 
-            // Product Header
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          // Product Header
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -186,26 +181,25 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                   Text(
                     product.name,
                     style: const TextStyle(
-                      color: Colors.black,
+                      fontSize: 28,
                       fontWeight: FontWeight.w900,
-                      fontSize: 26,
+                      letterSpacing: -0.5,
                     ),
                   ),
                   Text(
                     product.brand,
-                    style: TextStyle(
-                      color: Colors.grey[600],
-                      fontSize: 16,
-                    ),
+                    style: TextStyle(color: Colors.grey[600], fontSize: 16),
                   ),
                 ],
               ),
             ),
+          ),
 
-            const SizedBox(height: 16),
+          const SliverToBoxAdapter(child: SizedBox(height: 16)),
 
-            // About Product Section
-            ProductSection(
+          // About Product Section
+          SliverToBoxAdapter(
+            child: ProductSection(
               title: l10n.aboutProduct,
               primaryColor: _primary,
               child: Text(
@@ -217,12 +211,14 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                 ),
               ),
             ),
+          ),
 
-            const SizedBox(height: 16),
+          const SliverToBoxAdapter(child: SizedBox(height: 16)),
 
-            if (_linkedStore != null || _isLoadingStore)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
+          if (_linkedStore != null || _isLoadingStore)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                 child: GestureDetector(
                   onTap: _linkedStore != null
                       ? () => Navigator.push(
@@ -293,10 +289,12 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                   ),
                 ),
               ),
+            ),
 
-            const SizedBox(height: 24),
+          const SliverToBoxAdapter(child: SizedBox(height: 24)),
 
-            ProductSection(
+          SliverToBoxAdapter(
+            child: ProductSection(
               title: l10n.freeFromIngredients,
               primaryColor: _primary,
               child: product.freeFrom.isNotEmpty
@@ -313,15 +311,15 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                       }).toList(),
                     )
                   : Text(
-                      l10n.noAllergyInfo, // You might need to add this to l10n
+                      l10n.noAllergyInfo,
                       style: TextStyle(color: Colors.grey[600]),
                     ),
             ),
+          ),
 
-
-
-            // Detail Cards Row
-            Padding(
+          // Detail Cards Row
+          SliverToBoxAdapter(
+            child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
               child: Row(
                 children: [
@@ -346,10 +344,10 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                 ],
               ),
             ),
+          ),
 
-            const SizedBox(height: 24),
-          ],
-        ),
+          const SliverToBoxAdapter(child: SizedBox(height: 40)),
+        ],
       ),
     );
   }

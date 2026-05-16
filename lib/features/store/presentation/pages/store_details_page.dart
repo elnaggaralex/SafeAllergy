@@ -101,7 +101,7 @@ class _StoreDetailsPageState extends State<StoreDetailsPage> {
       backgroundColor: Colors.white,
       body: CustomScrollView(
         slivers: [
-          // Collapsible Header Image
+          // Collapsible Hero Image with floating buttons
           SliverAppBar(
             expandedHeight: 280.0,
             floating: false,
@@ -164,7 +164,6 @@ class _StoreDetailsPageState extends State<StoreDetailsPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Title and Verified Badge
                   Row(
                     children: [
                       Expanded(
