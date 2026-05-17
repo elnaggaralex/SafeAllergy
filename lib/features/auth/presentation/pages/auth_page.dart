@@ -10,6 +10,8 @@ import '../blocs/auth_bloc.dart';
 import '../blocs/auth_event.dart';
 import '../blocs/auth_state.dart';
 import 'package:safe_allergy/core/presentation/widgets/fade_in_slide.dart';
+import 'package:safe_allergy/features/home/presentation/pages/home_page.dart';
+import 'package:safe_allergy/features/allergy/presentation/pages/allergy_selection_page.dart';
 
 class AuthPage extends StatefulWidget {
   const AuthPage({super.key});
@@ -110,9 +112,19 @@ class _AuthPageState extends State<AuthPage> {
         listener: (context, state) {
           if (state is AuthAuthenticated) {
             PreferencesService.hasSeenOnboarding = true;
-            Navigator.of(context).popUntil((route) => route.isFirst);
+            if (context.mounted) {
+              final hasCompleted = PreferencesService.hasCompletedSetup;
+              Navigator.of(context).pushAndRemoveUntil(
+                MaterialPageRoute(
+                  builder: (ctx) => hasCompleted ? const HomePage() : const AllergySelectionPage(),
+                ),
+                (route) => false,
+              );
+            }
           } else if (state is AuthError) {
-            _showError(context, _friendlyError(context, state.message));
+            if (context.mounted) {
+              _showError(context, _friendlyError(context, state.message));
+            }
           }
         },
         builder: (context, state) {
