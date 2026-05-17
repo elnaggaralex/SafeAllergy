@@ -35,9 +35,9 @@ class ProfileRepositoryImpl implements ProfileRepository {
       final user = auth.currentUser;
       if (user == null) return Left(ServerFailure('User not logged in'));
 
-      await firestore.collection('users').doc(user.uid).update({
+      await firestore.collection('users').doc(user.uid).set({
         'photoUrl': base64Image,
-      });
+      }, SetOptions(merge: true));
 
       // Try to update Auth photoURL as well
       try {

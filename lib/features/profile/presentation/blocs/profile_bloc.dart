@@ -38,28 +38,46 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     });
 
     on<UploadImageEvent>((event, emit) async {
+      final currentUserState = state;
       emit(ProfileLoading());
       final result = await updateProfileImage(event.base64Image);
       result.fold(
-        (failure) => emit(ProfileError(failure.message)),
+        (failure) {
+          emit(ProfileError(failure.message));
+          if (currentUserState is ProfileLoaded) {
+            emit(ProfileLoaded(currentUserState.user));
+          }
+        },
         (_) => {}, // Stream will handle the update
       );
     });
 
     on<LogoutEvent>((event, emit) async {
+      final currentUserState = state;
       emit(ProfileLoading());
       final result = await logout(NoParams());
       result.fold(
-        (failure) => emit(ProfileError(failure.message)),
+        (failure) {
+          emit(ProfileError(failure.message));
+          if (currentUserState is ProfileLoaded) {
+            emit(ProfileLoaded(currentUserState.user));
+          }
+        },
         (_) => emit(ProfileLoggedOut()),
       );
     });
 
     on<DeleteAccountEvent>((event, emit) async {
+      final currentUserState = state;
       emit(ProfileLoading());
       final result = await deleteAccount(NoParams());
       result.fold(
-        (failure) => emit(ProfileError(failure.message)),
+        (failure) {
+          emit(ProfileError(failure.message));
+          if (currentUserState is ProfileLoaded) {
+            emit(ProfileLoaded(currentUserState.user));
+          }
+        },
         (_) => emit(ProfileLoggedOut()),
       );
     });

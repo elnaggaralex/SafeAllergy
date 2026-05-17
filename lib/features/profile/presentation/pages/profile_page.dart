@@ -10,6 +10,9 @@ import '../blocs/profile_bloc.dart';
 import '../blocs/profile_event.dart';
 import '../blocs/profile_state.dart';
 import '../../domain/entities/user_entity.dart';
+import 'package:safe_allergy/features/home/presentation/pages/home_page.dart';
+import 'package:safe_allergy/features/onboarding/presentation/pages/onboarding_page.dart';
+import 'package:safe_allergy/services/preferences_service.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -130,14 +133,24 @@ class _ProfilePageState extends State<ProfilePage> {
       child: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
           if (state is ProfileLoggedOut) {
-            Navigator.of(context).popUntil((route) => route.isFirst);
+            if (context.mounted) {
+              final hasSeen = PreferencesService.hasSeenOnboarding;
+              Navigator.of(context).pushAndRemoveUntil(
+                MaterialPageRoute(
+                  builder: (ctx) => hasSeen ? const HomePage() : const OnboardingPage(),
+                ),
+                (route) => false,
+              );
+            }
           } else if (state is ProfileError) {
             final message = state.message == 'requires-recent-login'
                 ? l10n.deleteAccountError
                 : state.message;
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(message)),
-            );
+            if (context.mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(message)),
+              );
+            }
           }
         },
         builder: (context, state) {
@@ -219,41 +232,43 @@ class _ProfilePageState extends State<ProfilePage> {
                 ],
               ),
             ),
-            // Info Section
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Column(
-                children: [
-                  Text(
-                    user.displayName ?? 'User',
-                    style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 4),
-                  if (user.email != null)
+              child: SizedBox(
+                width: double.infinity,
+                child: Column(
+                  children: [
                     Text(
-                      user.email!,
-                      style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+                      user.displayName ?? 'User',
+                      style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                     ),
-                  const SizedBox(height: 16),
-                  if (!user.isAnonymous)
-                    GestureDetector(
-                      onTap: () => _pickAndUploadImage(context),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFE8F5E9),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Text(
-                          l10n.changePhoto,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 14,
+                    const SizedBox(height: 4),
+                    if (user.email != null)
+                      Text(
+                        user.email!,
+                        style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+                      ),
+                    const SizedBox(height: 16),
+                    if (!user.isAnonymous)
+                      GestureDetector(
+                        onTap: () => _pickAndUploadImage(context),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFE8F5E9),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Text(
+                            l10n.changePhoto,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 14,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                ],
+                  ],
+                ),
               ),
             ),
             const SizedBox(height: 32),
@@ -351,7 +366,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
   Widget _buildSectionHeader(String title) {
     return Align(
-      alignment: Alignment.centerRight,
+      alignment: AlignmentDirectional.centerStart,
       child: Text(
         title,
         style: const TextStyle(
