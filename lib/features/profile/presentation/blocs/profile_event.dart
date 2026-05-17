@@ -26,3 +26,5 @@ class UploadImageEvent extends ProfileEvent {
 }
 
 class LogoutEvent extends ProfileEvent {}
+
+class DeleteAccountEvent extends ProfileEvent {}

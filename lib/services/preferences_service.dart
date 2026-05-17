@@ -57,4 +57,12 @@ class PreferencesService {
         )['icon']
         as IconData;
   }
+
+  static Future<void> clearAll() async {
+    await prefs.remove('hasSeenOnboarding');
+    await prefs.remove('hasCompletedSetup');
+    await prefs.remove('selectedAllergies');
+    await prefs.remove('saved_stores');
+    await prefs.remove('saved_products');
+  }
 }

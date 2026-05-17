@@ -192,5 +192,9 @@
     "noAllergyInfo": "No allergy information available",
     "noDescriptionAvailable": "No description available for this product",
     "notOrganic": "Standard Product",
-    "openFoodFactsDowntime": "Open Food Facts servers are currently busy or undergoing maintenance. Please try again in a moment."
+    "openFoodFactsDowntime": "Open Food Facts servers are currently busy or undergoing maintenance. Please try again in a moment.",
+    "deleteAccount": "Delete Account",
+    "deleteAccountConfirmTitle": "Delete Account?",
+    "deleteAccountConfirmMessage": "Are you sure you want to permanently delete your account and all associated data? This action cannot be undone.",
+    "deleteAccountError": "Failed to delete account. You may need to log out and sign back in to re-authenticate first."
 }

@@ -6,6 +6,7 @@ import 'package:safe_allergy/features/profile/domain/entities/user_entity.dart';
 import 'package:safe_allergy/features/profile/domain/usecases/get_profile_stream.dart';
 import 'package:safe_allergy/features/profile/domain/usecases/logout.dart';
 import 'package:safe_allergy/features/profile/domain/usecases/update_profile_image.dart';
+import 'package:safe_allergy/features/profile/domain/usecases/delete_account.dart';
 import 'package:safe_allergy/features/profile/presentation/blocs/profile_bloc.dart';
 import 'package:safe_allergy/features/profile/presentation/blocs/profile_event.dart';
 import 'package:safe_allergy/features/profile/presentation/blocs/profile_state.dart';
@@ -14,21 +15,25 @@ import 'package:safe_allergy/core/usecases/usecase.dart';
 class MockGetProfileStream extends Mock implements GetProfileStream {}
 class MockUpdateProfileImage extends Mock implements UpdateProfileImage {}
 class MockLogout extends Mock implements Logout {}
+class MockDeleteAccount extends Mock implements DeleteAccount {}
 
 void main() {
   late ProfileBloc profileBloc;
   late MockGetProfileStream mockGetProfileStream;
   late MockUpdateProfileImage mockUpdateProfileImage;
   late MockLogout mockLogout;
+  late MockDeleteAccount mockDeleteAccount;
 
   setUp(() {
     mockGetProfileStream = MockGetProfileStream();
     mockUpdateProfileImage = MockUpdateProfileImage();
     mockLogout = MockLogout();
+    mockDeleteAccount = MockDeleteAccount();
     profileBloc = ProfileBloc(
       getProfileStream: mockGetProfileStream,
       updateProfileImage: mockUpdateProfileImage,
       logout: mockLogout,
+      deleteAccount: mockDeleteAccount,
     );
   });
 
@@ -71,6 +76,22 @@ void main() {
         return profileBloc;
       },
       act: (bloc) => bloc.add(LogoutEvent()),
+      expect: () => [
+        ProfileLoading(),
+        ProfileLoggedOut(),
+      ],
+    );
+  });
+
+  group('DeleteAccountEvent', () {
+    blocTest<ProfileBloc, ProfileState>(
+      'emits [ProfileLoggedOut] when deleteAccount is successful',
+      build: () {
+        when(() => mockDeleteAccount(any()))
+            .thenAnswer((_) async => const Right(null));
+        return profileBloc;
+      },
+      act: (bloc) => bloc.add(DeleteAccountEvent()),
       expect: () => [
         ProfileLoading(),
         ProfileLoggedOut(),

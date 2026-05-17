@@ -578,4 +578,18 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get openFoodFactsDowntime =>
       'خوادم Open Food Facts مشغولة حالياً أو تخضع للصيانة. يرجى المحاولة مرة أخرى بعد قليل.';
+
+  @override
+  String get deleteAccount => 'حذف الحساب';
+
+  @override
+  String get deleteAccountConfirmTitle => 'حذف الحساب؟';
+
+  @override
+  String get deleteAccountConfirmMessage =>
+      'هل أنت متأكد من أنك تريد حذف حسابك وجميع البيانات المرتبطة به نهائياً؟ لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get deleteAccountError =>
+      'فشل حذف الحساب. قد تحتاج إلى تسجيل الخروج وإعادة تسجيل الدخول للمصادقة أولاً.';
 }

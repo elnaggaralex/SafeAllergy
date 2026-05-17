@@ -1177,6 +1177,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open Food Facts servers are currently busy or undergoing maintenance. Please try again in a moment.'**
   String get openFoodFactsDowntime;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account?'**
+  String get deleteAccountConfirmTitle;
+
+  /// No description provided for @deleteAccountConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to permanently delete your account and all associated data? This action cannot be undone.'**
+  String get deleteAccountConfirmMessage;
+
+  /// No description provided for @deleteAccountError.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to delete account. You may need to log out and sign back in to re-authenticate first.'**
+  String get deleteAccountError;
 }
 
 class _AppLocalizationsDelegate

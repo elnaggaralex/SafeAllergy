@@ -192,5 +192,9 @@
     "noAllergyInfo": "لا تتوفر معلومات عن الحساسية",
     "noDescriptionAvailable": "لا يتوفر وصف لهذا المنتج",
     "notOrganic": "غير عضوي",
-    "openFoodFactsDowntime": "خوادم Open Food Facts مشغولة حالياً أو تخضع للصيانة. يرجى المحاولة مرة أخرى بعد قليل."
+    "openFoodFactsDowntime": "خوادم Open Food Facts مشغولة حالياً أو تخضع للصيانة. يرجى المحاولة مرة أخرى بعد قليل.",
+    "deleteAccount": "حذف الحساب",
+    "deleteAccountConfirmTitle": "حذف الحساب؟",
+    "deleteAccountConfirmMessage": "هل أنت متأكد من أنك تريد حذف حسابك وجميع البيانات المرتبطة به نهائياً؟ لا يمكن التراجع عن هذا الإجراء.",
+    "deleteAccountError": "فشل حذف الحساب. قد تحتاج إلى تسجيل الخروج وإعادة تسجيل الدخول للمصادقة أولاً."
 }

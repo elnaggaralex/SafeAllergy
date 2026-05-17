@@ -579,4 +579,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get openFoodFactsDowntime =>
       'Open Food Facts servers are currently busy or undergoing maintenance. Please try again in a moment.';
+
+  @override
+  String get deleteAccount => 'Delete Account';
+
+  @override
+  String get deleteAccountConfirmTitle => 'Delete Account?';
+
+  @override
+  String get deleteAccountConfirmMessage =>
+      'Are you sure you want to permanently delete your account and all associated data? This action cannot be undone.';
+
+  @override
+  String get deleteAccountError =>
+      'Failed to delete account. You may need to log out and sign back in to re-authenticate first.';
 }

@@ -26,6 +26,7 @@ import 'package:safe_allergy/features/profile/domain/repositories/profile_reposi
 import 'package:safe_allergy/features/profile/domain/usecases/get_profile_stream.dart';
 import 'package:safe_allergy/features/profile/domain/usecases/update_profile_image.dart';
 import 'package:safe_allergy/features/profile/domain/usecases/logout.dart' as profile_logout;
+import 'package:safe_allergy/features/profile/domain/usecases/delete_account.dart';
 import 'package:safe_allergy/features/profile/presentation/blocs/profile_bloc.dart';
 import 'package:safe_allergy/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:safe_allergy/features/auth/domain/repositories/auth_repository.dart';
@@ -62,6 +63,7 @@ Future<void> init() async {
         getProfileStream: sl(),
         updateProfileImage: sl(),
         logout: sl(),
+        deleteAccount: sl(),
       ));
   sl.registerFactory(() => AuthBloc(
         loginWithEmail: sl(),
@@ -80,6 +82,7 @@ Future<void> init() async {
   sl.registerLazySingleton(() => GetProfileStream(sl()));
   sl.registerLazySingleton(() => UpdateProfileImage(sl()));
   sl.registerLazySingleton(() => profile_logout.Logout(sl()));
+  sl.registerLazySingleton(() => DeleteAccount(sl()));
   sl.registerLazySingleton(() => LoginWithEmail(sl()));
   sl.registerLazySingleton(() => SignupWithEmail(sl()));
 

@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:safe_allergy/services/preferences_service.dart';
 import '../../../../core/error/failures.dart';
 import '../../domain/entities/user_entity.dart';
 import '../../domain/repositories/profile_repository.dart';
@@ -54,6 +55,34 @@ class ProfileRepositoryImpl implements ProfileRepository {
     try {
       await auth.signOut();
       return const Right(null);
+    } catch (e) {
+      return Left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> deleteAccount() async {
+    try {
+      final user = auth.currentUser;
+      if (user == null) return Left(ServerFailure('User not logged in'));
+
+      final uid = user.uid;
+
+      // 1. Delete Firestore user document
+      await firestore.collection('users').doc(uid).delete();
+
+      // 2. Delete Firebase Auth user
+      await user.delete();
+
+      // 3. Clear all local preferences & saved data
+      await PreferencesService.clearAll();
+
+      return const Right(null);
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'requires-recent-login') {
+        return Left(ServerFailure('requires-recent-login'));
+      }
+      return Left(ServerFailure(e.message ?? e.toString()));
     } catch (e) {
       return Left(ServerFailure(e.toString()));
     }

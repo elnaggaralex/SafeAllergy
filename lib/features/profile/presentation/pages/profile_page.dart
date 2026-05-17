@@ -84,6 +84,43 @@ class _ProfilePageState extends State<ProfilePage> {
     }
   }
 
+  Future<void> _handleDeleteAccount(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: Text(
+          l10n.deleteAccountConfirmTitle,
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
+        content: Text(l10n.deleteAccountConfirmMessage),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(
+              l10n.cancel,
+              style: const TextStyle(color: Colors.grey),
+            ),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(
+              l10n.deleteAccount,
+              style: const TextStyle(
+                color: Colors.red,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true && context.mounted) {
+      context.read<ProfileBloc>().add(DeleteAccountEvent());
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -95,8 +132,11 @@ class _ProfilePageState extends State<ProfilePage> {
           if (state is ProfileLoggedOut) {
             Navigator.of(context).popUntil((route) => route.isFirst);
           } else if (state is ProfileError) {
+            final message = state.message == 'requires-recent-login'
+                ? l10n.deleteAccountError
+                : state.message;
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(state.message)),
+              SnackBar(content: Text(message)),
             );
           }
         },
@@ -243,13 +283,14 @@ class _ProfilePageState extends State<ProfilePage> {
                     ),
                     child: Column(
                       children: [
-                        if (user.email != null)
+                        if (user.email != null) ...[
                           _buildActionTile(
                             l10n.emailAddress,
                             Icons.email,
                             trailingText: user.email,
                           ),
-                        const Divider(height: 1, indent: 16, endIndent: 16),
+                          const Divider(height: 1, indent: 16, endIndent: 16),
+                        ],
                         _buildActionTile(
                           l10n.logOutText,
                           Icons.logout,
@@ -257,6 +298,16 @@ class _ProfilePageState extends State<ProfilePage> {
                           iconColor: Colors.red,
                           onTap: () => _handleLogout(context),
                         ),
+                        if (!user.isAnonymous) ...[
+                          const Divider(height: 1, indent: 16, endIndent: 16),
+                          _buildActionTile(
+                            l10n.deleteAccount,
+                            Icons.delete_forever,
+                            textColor: Colors.red[800],
+                            iconColor: Colors.red[800],
+                            onTap: () => _handleDeleteAccount(context),
+                          ),
+                        ],
                       ],
                     ),
                   ),
