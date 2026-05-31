@@ -4,6 +4,64 @@ import 'package:safe_allergy/services/preferences_service.dart';
 import 'package:safe_allergy/widgets/allergy_item_chip.dart';
 import 'package:safe_allergy/features/allergy/presentation/pages/allergy_selection_page.dart';
 
+class DashedBorderPainter extends CustomPainter {
+  final Color color;
+  final double strokeWidth;
+  final double radius;
+  final double dashWidth;
+  final double dashGap;
+
+  DashedBorderPainter({
+    required this.color,
+    this.strokeWidth = 1.5,
+    this.radius = 14.0,
+    this.dashWidth = 5.0,
+    this.dashGap = 4.0,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = strokeWidth
+      ..style = PaintingStyle.stroke;
+
+    final path = Path()
+      ..addRRect(RRect.fromRectAndRadius(
+        Rect.fromLTWH(
+          strokeWidth / 2,
+          strokeWidth / 2,
+          size.width - strokeWidth,
+          size.height - strokeWidth,
+        ),
+        Radius.circular(radius),
+      ));
+
+    final dashPath = Path();
+    for (final pathMetric in path.computeMetrics()) {
+      double distance = 0.0;
+      while (distance < pathMetric.length) {
+        final length = dashWidth;
+        dashPath.addPath(
+          pathMetric.extractPath(distance, distance + length),
+          Offset.zero,
+        );
+        distance += length + dashGap;
+      }
+    }
+
+    canvas.drawPath(dashPath, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant DashedBorderPainter oldDelegate) =>
+      oldDelegate.color != color ||
+      oldDelegate.strokeWidth != strokeWidth ||
+      oldDelegate.radius != radius ||
+      oldDelegate.dashWidth != dashWidth ||
+      oldDelegate.dashGap != dashGap;
+}
+
 class AllergyProfileSection extends StatefulWidget {
   const AllergyProfileSection({super.key});
 
@@ -16,100 +74,124 @@ class _AllergyProfileSectionState extends State<AllergyProfileSection> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16.0),
+      padding: const EdgeInsets.symmetric(horizontal: 18.0, vertical: 6.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  l10n.allergyProfile,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 1.2,
-                    color: Colors.black54,
-                  ),
-                ),
-                TextButton(
-                  onPressed: () async {
-                    await Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (context) =>
-                              const AllergySelectionPage(isEditing: true),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.allergyProfile,
+                      style: const TextStyle(
+                        fontFamily: 'Cairo',
+                        fontSize: 16,
+                        fontWeight: FontWeight.w800,
+                        color: Color(0xFF14532D), // green-900
                       ),
-                    );
-                    setState(() {}); // Refresh after editing
-                  },
-                  style: TextButton.styleFrom(
-                    foregroundColor: const Color(0xFF10C44B),
-                    padding: EdgeInsets.zero,
-                    minimumSize: const Size(0, 0),
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                    const SizedBox(height: 2),
+                    const Text(
+                      'تفضيلاتك الغذائية الحالية لتنبيهات السلامة',
+                      style: TextStyle(
+                        fontFamily: 'Cairo',
+                        fontSize: 12,
+                        fontWeight: FontWeight.w400,
+                        color: Color(0xFF9CA3AF), // gray-400
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              InkWell(
+                onTap: () async {
+                  await Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (context) =>
+                            const AllergySelectionPage(isEditing: true),
+                    ),
+                  );
+                  setState(() {}); // Refresh after editing
+                },
+                borderRadius: BorderRadius.circular(10),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFDCFCE7), // green-100
+                    borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
                     l10n.edit,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                      fontFamily: 'Cairo',
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                      color: Color(0xFF16A34A), // green-700
+                    ),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-          const SizedBox(height: 12),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
-            child: Wrap(
-              spacing: 12,
-              runSpacing: 12,
-              alignment: WrapAlignment.start,
-              children: [
-                ...PreferencesService.selectedAllergies.map((allergy) {
-                  return AllergyItemChip(allergyName: allergy);
-                }),
-                Container(
-                  height: 40,
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: Colors.grey.shade400,
-                      style: BorderStyle.none,
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            alignment: WrapAlignment.start,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              ...PreferencesService.selectedAllergies.map((allergy) {
+                return AllergyItemChip(allergyName: allergy);
+              }),
+              GestureDetector(
+                onTap: () async {
+                  await Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (context) =>
+                          const AllergySelectionPage(isEditing: true),
                     ),
+                  );
+                  setState(() {}); // Refresh after editing
+                },
+                child: CustomPaint(
+                  painter: DashedBorderPainter(
+                    color: const Color(0x809CA3AF), // rgba(156,163,175,0.5)
+                    radius: 14,
+                    dashWidth: 4,
+                    dashGap: 4,
                   ),
-                  child: OutlinedButton.icon(
-                    onPressed: () async {
-                      await Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (context) =>
-                              const AllergySelectionPage(isEditing: true),
-                        ),
-                      );
-                      setState(() {}); // Refresh after editing
-                    },
-                    style: OutlinedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      side: BorderSide(
-                        color: Colors.grey.shade400,
-                        width: 1.5,
-                        strokeAlign: BorderSide.strokeAlignInside,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20),
-                      ),
+                  child: Container(
+                    height: 46, // Matching output height of AllergyItemChip
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF9FAFB), // gray-50
+                      borderRadius: BorderRadius.circular(14),
                     ),
-                    icon: const Icon(Icons.add, size: 18, color: Colors.grey),
-                    label: Text(
-                      l10n.add,
-                      style: const TextStyle(
-                        color: Colors.grey,
-                        fontWeight: FontWeight.bold,
-                      ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.add, size: 16, color: Color(0xFF9CA3AF)),
+                        const SizedBox(width: 8),
+                        Text(
+                          l10n.add,
+                          style: const TextStyle(
+                            fontFamily: 'Cairo',
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFF9CA3AF),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ],
       ),

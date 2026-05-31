@@ -17,37 +17,59 @@ class RecommendedStoresSection extends StatelessWidget {
     return BlocProvider(
       create: (context) => sl<StoreBloc>()..add(LoadStoresEvent()),
       child: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.symmetric(horizontal: 18.0, vertical: 6.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  l10n.recommendedForYou,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black87,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.recommendedForYou,
+                        style: const TextStyle(
+                          fontFamily: 'Cairo',
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                          color: Color(0xFF14532D), // green-900
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      const Text(
+                        'أماكن آمنة لتناول الطعام تم التحقق منها لحالتك',
+                        style: TextStyle(
+                          fontFamily: 'Cairo',
+                          fontSize: 12,
+                          fontWeight: FontWeight.w400,
+                          color: Color(0xFF9CA3AF), // gray-400
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 TextButton(
                   onPressed: onSeeAllTap,
                   style: TextButton.styleFrom(
-                    foregroundColor: const Color(0xFF10C44B),
+                    foregroundColor: const Color(0xFF16A34A), // green-700
                     padding: EdgeInsets.zero,
                     minimumSize: const Size(0, 0),
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                   child: Text(
                     l10n.seeAll,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                      fontFamily: 'Cairo',
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             BlocBuilder<StoreBloc, StoreState>(
               builder: (context, state) {
                 if (state is StoreLoading || state is StoreInitial) {
@@ -69,7 +91,7 @@ class RecommendedStoresSection extends StatelessWidget {
                         padding: EdgeInsets.all(20.0),
                         child: Text(
                           'No stores available',
-                          style: TextStyle(color: Colors.grey),
+                          style: TextStyle(color: Colors.grey, fontFamily: 'Cairo'),
                         ),
                       ),
                     );
@@ -78,12 +100,14 @@ class RecommendedStoresSection extends StatelessWidget {
                   final displayStores = stores.take(2).toList();
 
                   return Column(
-                    children: displayStores
-                        .map((store) => Padding(
-                              padding: const EdgeInsets.only(bottom: 12.0),
-                              child: _StoreCard(store: store),
-                            ))
-                        .toList(),
+                    children: displayStores.asMap().entries.map((entry) {
+                      final idx = entry.key;
+                      final store = entry.value;
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 12.0),
+                        child: _StoreCard(store: store, index: idx),
+                      );
+                    }).toList(),
                   );
                 }
                 return const SizedBox.shrink();
@@ -98,8 +122,39 @@ class RecommendedStoresSection extends StatelessWidget {
 
 class _StoreCard extends StatelessWidget {
   final StoreEntity store;
+  final int index;
 
-  const _StoreCard({required this.store});
+  const _StoreCard({required this.store, required this.index});
+
+  String _getCategoryTag(String title) {
+    if (title.contains('Gluten') || title.contains('حمدي')) {
+      return 'خالٍ من الجلوتين';
+    } else if (title.contains('KAJU') || title.contains('كاجو')) {
+      return 'نباتي';
+    } else if (title.contains('Tasty') || title.contains('صحي')) {
+      return 'صحي وعضوي';
+    }
+    return 'طعام آمن';
+  }
+
+  String _getEmoji(int idx) {
+    return idx == 0 ? '🥗' : '🍰';
+  }
+
+  LinearGradient _getThumbnailGradient(int idx) {
+    if (idx == 0) {
+      return const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [Color(0xFFD1FAE5), Color(0xFFA7F3D0)], // green gradient
+      );
+    }
+    return const LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [Color(0xFFFEF9C3), Color(0xFFFDE68A)], // yellow gradient
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -112,81 +167,111 @@ class _StoreCard extends StatelessWidget {
         );
       },
       child: Container(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Colors.grey.shade200),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: const Color(0x1A22C55E)), // rgba(34,197,94,0.1)
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.02),
-              blurRadius: 4,
+              color: Colors.black.withValues(alpha: 0.06),
+              blurRadius: 16,
               offset: const Offset(0, 2),
             ),
           ],
         ),
         child: Row(
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: store.imageUrl != null && store.imageUrl!.isNotEmpty
-                  ? Image.network(
-                      store.imageUrl!,
-                      width: 64,
-                      height: 64,
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) => Container(
-                        width: 64,
-                        height: 64,
-                        color: Colors.grey.shade200,
-                        child: Icon(Icons.store, color: Colors.grey.shade400),
-                      ),
-                    )
-                  : Container(
-                      width: 64,
-                      height: 64,
-                      color: Colors.grey.shade200,
-                      child: Icon(Icons.store, color: Colors.grey.shade400),
-                    ),
+            // Thumbnail container
+            Container(
+              width: 64,
+              height: 64,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                gradient: _getThumbnailGradient(index),
+              ),
+              child: Text(
+                _getEmoji(index),
+                style: const TextStyle(fontSize: 28),
+              ),
             ),
             const SizedBox(width: 12),
+            // Middle detail block
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Expanded(
-                        child: Text(
-                          store.title,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 15,
-                          ),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ],
+                  Text(
+                    store.title,
+                    style: const TextStyle(
+                      fontFamily: 'Cairo',
+                      fontWeight: FontWeight.w800,
+                      fontSize: 13,
+                      color: Color(0xFF1F2937), // gray-800
+                    ),
+                    overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 4),
                   if (store.description != null)
                     Text(
                       store.description!,
-                      style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                      style: const TextStyle(
+                        fontFamily: 'Cairo',
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w400,
+                        color: Color(0xFF9CA3AF), // gray-400
+                      ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 8),
                   Row(
                     children: [
-                      const Icon(Icons.star, size: 14, color: Colors.amber),
-                      const SizedBox(width: 4),
-                      Text(
-                        store.rating,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
+                      // Amber rating badge
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(8),
+                          gradient: const LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [Color(0xFFFEF9C3), Color(0xFFFDE68A)],
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(Icons.star, size: 12, color: Color(0xFF92400E)),
+                            const SizedBox(width: 4),
+                            Text(
+                              store.rating,
+                              style: const TextStyle(
+                                fontFamily: 'Cairo',
+                                fontSize: 10,
+                                fontWeight: FontWeight.w800,
+                                color: Color(0xFF92400E), // amber-800
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      // Mint category tag
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFECFDF5), // emerald-50
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          _getCategoryTag(store.title),
+                          style: const TextStyle(
+                            fontFamily: 'Cairo',
+                            fontSize: 10,
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFF10B981), // emerald-500 equivalent for readability
+                          ),
                         ),
                       ),
                     ],
@@ -194,10 +279,12 @@ class _StoreCard extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(
-              Icons.arrow_forward_ios,
-              color: Colors.grey[300],
-              size: 14,
+            const SizedBox(width: 8),
+            // Forward chevron in RTL (pointing left)
+            const Icon(
+              Icons.chevron_left,
+              color: Color(0xFFD1D5DB), // gray-300
+              size: 20,
             ),
           ],
         ),

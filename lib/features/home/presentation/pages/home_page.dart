@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'dart:ui';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/features/scanner/presentation/pages/scanner_page.dart';
@@ -51,71 +52,131 @@ class _HomePageState extends State<HomePage> {
         );
     }
 
-    return Scaffold(
-      body: activeScreen,
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          Navigator.of(context).push(
-            MaterialPageRoute(builder: (context) => const ScannerPage()),
-          );
-        },
-        backgroundColor: const Color(0xFF13EC5B),
-        shape: const CircleBorder(),
-        elevation: 8,
-        child: const Icon(Icons.qr_code_scanner, color: Colors.black, size: 30),
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 390),
+        child: Scaffold(
+          body: activeScreen,
+          bottomNavigationBar: _buildBottomNavigationBar(context),
+        ),
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      bottomNavigationBar: _buildBottomNavigationBar(context),
     );
   }
 
   Widget _buildBottomNavigationBar(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return BottomAppBar(
-      color: Colors.white,
-      shape: const CircularNotchedRectangle(),
-      notchMargin: 8.0,
-      elevation: 10,
-      padding: EdgeInsets.zero, // Remove default padding to control layout better
-      height: 70, // Increased height for better clearance
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: <Widget>[
-          Expanded(
-            child: _buildNavItem(
-              Icons.home,
-              l10n.home,
-              _currentIndex == 0,
-              onTap: () => setState(() => _currentIndex = 0),
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        ClipRect(
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+            child: Container(
+              padding: const EdgeInsets.only(top: 10, left: 8, right: 8, bottom: 24),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.92),
+                border: const Border(
+                  top: BorderSide(
+                    color: Color(0x1F22C55E), // rgba(34,197,94,0.12)
+                    width: 1,
+                  ),
+                ),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: <Widget>[
+                  Expanded(
+                    child: _buildNavItem(
+                      Icons.home,
+                      l10n.home,
+                      _currentIndex == 0,
+                      onTap: () => setState(() => _currentIndex = 0),
+                    ),
+                  ),
+                  Expanded(
+                    child: _buildNavItem(
+                      Icons.explore,
+                      l10n.discover,
+                      _currentIndex == 1,
+                      onTap: () => setState(() => _currentIndex = 1),
+                    ),
+                  ),
+                  const SizedBox(width: 70), // Spacing for floating center FAB
+                  Expanded(
+                    child: _buildNavItem(
+                      Icons.bookmark,
+                      l10n.saved,
+                      _currentIndex == 2,
+                      onTap: () => setState(() => _currentIndex = 2),
+                    ),
+                  ),
+                  Expanded(
+                    child: _buildNavItem(
+                      Icons.person,
+                      l10n.profile,
+                      _currentIndex == 3,
+                      onTap: () => setState(() => _currentIndex = 3),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
-          Expanded(
-            child: _buildNavItem(
-              Icons.explore,
-              l10n.discover,
-              _currentIndex == 1,
-              onTap: () => setState(() => _currentIndex = 1),
+        ),
+        Positioned(
+          top: -24,
+          left: 0,
+          right: 0,
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                GestureDetector(
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (context) => const ScannerPage()),
+                    );
+                  },
+                  child: Container(
+                    width: 60,
+                    height: 60,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [Color(0xFF22C55E), Color(0xFF16A34A)],
+                      ),
+                      border: Border.all(color: Colors.white, width: 3.5),
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(0xFF22C55E).withValues(alpha: 0.55),
+                          blurRadius: 24,
+                          offset: const Offset(0, 6),
+                        ),
+                      ],
+                    ),
+                    child: const Icon(
+                      Icons.qr_code_scanner,
+                      color: Colors.white,
+                      size: 28,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  l10n.scanNow,
+                  style: const TextStyle(
+                    color: Color(0xFF16A34A),
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
             ),
           ),
-          const SizedBox(width: 80), // Balanced spacing for floating action button
-          Expanded(
-            child: _buildNavItem(
-              Icons.bookmark,
-              l10n.saved,
-              _currentIndex == 2,
-              onTap: () => setState(() => _currentIndex = 2),
-            ),
-          ),
-          Expanded(
-            child: _buildNavItem(
-              Icons.person,
-              l10n.profile,
-              _currentIndex == 3,
-              onTap: () => setState(() => _currentIndex = 3),
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -125,21 +186,39 @@ class _HomePageState extends State<HomePage> {
     bool isSelected, {
     VoidCallback? onTap,
   }) {
-    final color = isSelected ? const Color(0xFF10C44B) : Colors.grey[400];
     return InkWell(
       onTap: onTap ?? () {},
+      borderRadius: BorderRadius.circular(14),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, color: color, size: 24),
-          const SizedBox(height: 2),
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(14),
+              gradient: isSelected
+                  ? const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [Color(0xFFDCFCE7), Color(0xFFBBF7D0)],
+                    )
+                  : null,
+            ),
+            child: Icon(
+              icon,
+              color: isSelected ? const Color(0xFF16A34A) : const Color(0xFF9CA3AF),
+              size: 20,
+            ),
+          ),
+          const SizedBox(height: 4),
           Text(
             label,
             style: TextStyle(
-              color: color,
-              fontSize: 10,
-              fontWeight: FontWeight.w600,
+              color: isSelected ? const Color(0xFF16A34A) : const Color(0xFF9CA3AF),
+              fontSize: 10.5,
+              fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
             ),
           ),
         ],

@@ -47,25 +47,22 @@ class AllergyItemChip extends StatelessWidget {
     }
 
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final color = isWarning ? Colors.red : const Color(0xFF10C44B);
-    final icon = isWarning ? Icons.error_outline : Icons.check_circle;
 
     return Container(
-      height: 42,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
       decoration: BoxDecoration(
         color: isDark ? const Color(0xFF1E2E21) : Colors.white,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: isWarning
               ? Colors.red.withValues(alpha: 0.3)
-              : (isDark ? Colors.grey[800]! : Colors.grey.shade200),
-          width: isWarning ? 1.5 : 1,
+              : (isDark ? const Color(0x3822C55E) : const Color(0x3822C55E)),
+          width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 4,
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 10,
             offset: const Offset(0, 2),
           ),
         ],
@@ -73,20 +70,61 @@ class AllergyItemChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 18)),
-          const SizedBox(width: 10),
+          // Icon tile
+          Container(
+            width: 32,
+            height: 32,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8),
+              gradient: isWarning
+                  ? const LinearGradient(
+                      colors: [Color(0xFFFFEBEE), Color(0xFFFFCDD2)],
+                    )
+                  : const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [Color(0xFFF0FDF4), Color(0xFFDCFCE7)],
+                    ),
+            ),
+            child: Text(emoji, style: const TextStyle(fontSize: 18)),
+          ),
+          const SizedBox(width: 8),
+          // Label
           Text(
             localizedName,
             style: TextStyle(
-              fontWeight: FontWeight.w600,
-              fontSize: 14,
+              fontFamily: 'Cairo',
+              fontSize: 13,
+              fontWeight: FontWeight.w800,
               color: isWarning
-                  ? (isDark ? Colors.red[300] : Colors.red[700])
-                  : (isDark ? Colors.white : Colors.black87),
+                  ? (isDark ? Colors.red[300] : const Color(0xFFC62828))
+                  : (isDark ? Colors.white : const Color(0xFF1F2937)),
             ),
           ),
           const SizedBox(width: 8),
-          Icon(icon, color: color, size: 18),
+          // Checkmark / warning badge
+          Container(
+            width: 18,
+            height: 18,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: isWarning
+                  ? const LinearGradient(
+                      colors: [Colors.red, Color(0xFFD32F2F)],
+                    )
+                  : const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [Color(0xFF22C55E), Color(0xFF16A34A)],
+                    ),
+            ),
+            child: Icon(
+              isWarning ? Icons.error_outline : Icons.check,
+              color: Colors.white,
+              size: 11,
+            ),
+          ),
         ],
       ),
     );

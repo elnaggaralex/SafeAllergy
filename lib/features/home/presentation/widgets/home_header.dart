@@ -12,14 +12,21 @@ class HomeHeader extends StatelessWidget {
   Widget _buildAvatarImage(String? photoUrl, String displayName) {
     if (photoUrl == null || photoUrl.isEmpty) {
       return Container(
-        color: const Color(0xFFD4E7D6),
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF22C55E), Color(0xFF16A34A)],
+          ),
+        ),
         alignment: Alignment.center,
         child: Text(
           displayName.isNotEmpty ? displayName[0].toUpperCase() : 'U',
           style: const TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF13EC5B),
+            color: Colors.white,
+            fontFamily: 'Cairo',
           ),
         ),
       );
@@ -31,17 +38,17 @@ class HomeHeader extends StatelessWidget {
         return Image.memory(
           base64Decode(base64String),
           fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) => const Icon(Icons.error),
+          errorBuilder: (context, error, stackTrace) => const Icon(Icons.error, color: Colors.white),
         );
       } catch (e) {
-        return const Icon(Icons.error);
+        return const Icon(Icons.error, color: Colors.white);
       }
     }
 
     return Image.network(
       photoUrl,
       fit: BoxFit.cover,
-      errorBuilder: (context, error, stackTrace) => const Icon(Icons.error),
+      errorBuilder: (context, error, stackTrace) => const Icon(Icons.error, color: Colors.white),
     );
   }
 
@@ -49,7 +56,6 @@ class HomeHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final user = FirebaseAuth.instance.currentUser;
-    // Use displayName, falling back to the part before '@' in the email.
     final displayName = (user?.displayName?.isNotEmpty == true)
         ? user!.displayName!
         : (user?.email?.split('@').first ?? 'User');
@@ -58,17 +64,51 @@ class HomeHeader extends StatelessWidget {
     return InkWell(
       onTap: onProfileTap,
       child: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.only(top: 10, left: 22, right: 22, bottom: 6),
         child: Row(
           children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'مرحباً بك 👋',
+                    style: TextStyle(
+                      fontFamily: 'Cairo',
+                      fontSize: 13,
+                      fontWeight: FontWeight.w500,
+                      color: Color(0xFF6B7280), // gray-500
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    (user == null || user.isAnonymous)
+                        ? l10n.guestGreeting
+                        : displayName,
+                    style: const TextStyle(
+                      fontFamily: 'Cairo',
+                      fontSize: 22,
+                      fontWeight: FontWeight.w800,
+                      color: Color(0xFF14532D), // green-900
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 12),
             Container(
               width: 48,
               height: 48,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: (user == null || user.isAnonymous)
-                    ? null
-                    : Border.all(color: const Color(0xFF13EC5B), width: 2),
+                border: Border.all(color: Colors.white, width: 2.5),
+                boxShadow: [
+                  BoxShadow(
+                    color: const Color(0xFF22C55E).withValues(alpha: 0.35),
+                    blurRadius: 16,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
               ),
               child: ClipOval(
                 child: (user == null || user.isAnonymous)
@@ -87,24 +127,6 @@ class HomeHeader extends StatelessWidget {
                           return _buildAvatarImage(firestorePhotoUrl ?? photoUrl, displayName);
                         },
                       ),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    (user == null || user.isAnonymous)
-                        ? l10n.guestGreeting
-                        : l10n.helloName(displayName),
-                    style: const TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black87,
-                    ),
-                  ),
-                ],
               ),
             ),
           ],

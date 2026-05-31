@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -38,9 +39,9 @@ class SafeFoodApp extends StatelessWidget {
       locale: const Locale('ar'), // Force Arabic for demonstration
       theme: ThemeData(
         brightness: Brightness.light,
-        scaffoldBackgroundColor: const Color(0xFFF6F8F6),
-        primaryColor: const Color(0xFF13EC5B),
-        fontFamily: 'Inter',
+        scaffoldBackgroundColor: const Color(0xFFF0FDF4),
+        primaryColor: const Color(0xFF16A34A),
+        textTheme: GoogleFonts.cairoTextTheme(ThemeData.light().textTheme),
         useMaterial3: true,
       ),
       home: StreamBuilder(
