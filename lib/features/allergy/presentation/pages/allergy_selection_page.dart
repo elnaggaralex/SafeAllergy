@@ -194,7 +194,7 @@ class _AllergySelectionViewState extends State<AllergySelectionView> {
       physics: const NeverScrollableScrollPhysics(),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        childAspectRatio: 2.6,
+        childAspectRatio: 2.85,
         crossAxisSpacing: 12,
         mainAxisSpacing: 12,
       ),
@@ -216,7 +216,7 @@ class _AllergySelectionViewState extends State<AllergySelectionView> {
                 duration: const Duration(milliseconds: 200),
                 width: double.infinity,
                 height: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(
                   color: isDark ? const Color(0xFF1B2B20) : Colors.white,
                   borderRadius: BorderRadius.circular(16),
