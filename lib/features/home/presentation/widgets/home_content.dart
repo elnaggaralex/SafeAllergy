@@ -5,6 +5,7 @@ import 'package:safe_allergy/features/home/presentation/blocs/resource_bloc.dart
 import 'home_header.dart';
 import 'scan_now_card.dart';
 import 'allergy_profile_section.dart';
+import 'environmental_status_card.dart';
 import 'recommended_stores_section.dart';
 import 'latest_tips_card.dart';
 import 'sources_banner.dart';
@@ -16,7 +17,7 @@ class SectionDivider extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 1,
-      margin: const EdgeInsets.symmetric(horizontal: 18, vertical: 24),
+      margin: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           colors: [
@@ -112,6 +113,8 @@ class HomeContent extends StatelessWidget {
                 const ScanNowCard(),
                 const SectionDivider(),
                 const AllergyProfileSection(),
+                const SectionDivider(),
+                const EnvironmentalStatusCard(),
                 const SectionDivider(),
                 RecommendedStoresSection(onSeeAllTap: onExploreTap),
                 const SectionDivider(),

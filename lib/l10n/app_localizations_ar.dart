@@ -650,4 +650,29 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mold => 'العفن';
+
+  @override
+  String get environmentalStatus => 'الحالة البيئية';
+
+  @override
+  String get sunny => 'مشمس';
+
+  @override
+  String humidity(int percentage) {
+    return 'الرطوبة: $percentage%';
+  }
+
+  @override
+  String get dustAlert => 'تنبيه: مستوى الغبار مرتفع اليوم. يرجى توخي الحذر.';
+
+  @override
+  String get pollenAlert =>
+      'تنبيه: مستوى حبوب اللقاح مرتفع اليوم في منطقتك. يرجى توخي الحذر.';
+
+  @override
+  String get moldAlert =>
+      'تنبيه: مستوى جراثيم العفن مرتفع اليوم في منطقتك. يرجى توخي الحذر.';
+
+  @override
+  String get noEnvironmentalAlert => 'الأجواء مناسبة للأنشطة الخارجية اليوم.';
 }

@@ -651,4 +651,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mold => 'Mold';
+
+  @override
+  String get environmentalStatus => 'Environmental Status';
+
+  @override
+  String get sunny => 'Sunny';
+
+  @override
+  String humidity(int percentage) {
+    return 'Humidity: $percentage%';
+  }
+
+  @override
+  String get dustAlert =>
+      'Warning: Dust level is high today. Please be careful.';
+
+  @override
+  String get pollenAlert =>
+      'Warning: Pollen level is high today in your area. Please be careful.';
+
+  @override
+  String get moldAlert =>
+      'Warning: Mold spores level is high today in your area. Please be careful.';
+
+  @override
+  String get noEnvironmentalAlert =>
+      'Conditions are great for outdoor activities today.';
 }

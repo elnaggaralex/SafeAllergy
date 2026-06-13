@@ -215,5 +215,19 @@
     "dustMites": "عث الغبار",
     "pollen": "حبوب اللقاح",
     "animalDander": "وبر حيوانات",
-    "mold": "العفن"
+    "mold": "العفن",
+    "environmentalStatus": "الحالة البيئية",
+    "sunny": "مشمس",
+    "humidity": "الرطوبة: {percentage}%",
+    "@humidity": {
+        "placeholders": {
+            "percentage": {
+                "type": "int"
+            }
+        }
+    },
+    "dustAlert": "تنبيه: مستوى الغبار مرتفع اليوم. يرجى توخي الحذر.",
+    "pollenAlert": "تنبيه: مستوى حبوب اللقاح مرتفع اليوم في منطقتك. يرجى توخي الحذر.",
+    "moldAlert": "تنبيه: مستوى جراثيم العفن مرتفع اليوم في منطقتك. يرجى توخي الحذر.",
+    "noEnvironmentalAlert": "الأجواء مناسبة للأنشطة الخارجية اليوم."
 }

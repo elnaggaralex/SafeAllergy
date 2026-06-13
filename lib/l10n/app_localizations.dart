@@ -1315,6 +1315,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mold'**
   String get mold;
+
+  /// No description provided for @environmentalStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Environmental Status'**
+  String get environmentalStatus;
+
+  /// No description provided for @sunny.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunny'**
+  String get sunny;
+
+  /// No description provided for @humidity.
+  ///
+  /// In en, this message translates to:
+  /// **'Humidity: {percentage}%'**
+  String humidity(int percentage);
+
+  /// No description provided for @dustAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning: Dust level is high today. Please be careful.'**
+  String get dustAlert;
+
+  /// No description provided for @pollenAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning: Pollen level is high today in your area. Please be careful.'**
+  String get pollenAlert;
+
+  /// No description provided for @moldAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning: Mold spores level is high today in your area. Please be careful.'**
+  String get moldAlert;
+
+  /// No description provided for @noEnvironmentalAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Conditions are great for outdoor activities today.'**
+  String get noEnvironmentalAlert;
 }
 
 class _AppLocalizationsDelegate

@@ -215,5 +215,19 @@
     "dustMites": "Dust Mites",
     "pollen": "Pollen",
     "animalDander": "Animal Dander",
-    "mold": "Mold"
+    "mold": "Mold",
+    "environmentalStatus": "Environmental Status",
+    "sunny": "Sunny",
+    "humidity": "Humidity: {percentage}%",
+    "@humidity": {
+        "placeholders": {
+            "percentage": {
+                "type": "int"
+            }
+        }
+    },
+    "dustAlert": "Warning: Dust level is high today. Please be careful.",
+    "pollenAlert": "Warning: Pollen level is high today in your area. Please be careful.",
+    "moldAlert": "Warning: Mold spores level is high today in your area. Please be careful.",
+    "noEnvironmentalAlert": "Conditions are great for outdoor activities today."
 }
