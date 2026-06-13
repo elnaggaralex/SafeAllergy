@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:safe_allergy/core/injection/injection_container.dart';
 import 'package:safe_allergy/features/store/domain/entities/store_entity.dart';
 import 'package:safe_allergy/features/product/domain/entities/product_entity.dart';
@@ -234,12 +235,24 @@ class _DiscoverPageState extends State<DiscoverPage> {
             ClipRRect(
               borderRadius: BorderRadius.circular(10),
               child: store.imageUrl != null && store.imageUrl!.isNotEmpty
-                  ? Image.network(
-                      store.imageUrl!,
+                  ? CachedNetworkImage(
+                      imageUrl: store.imageUrl!,
                       width: 64,
                       height: 64,
                       fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) => Container(
+                      placeholder: (context, url) => Container(
+                        width: 64,
+                        height: 64,
+                        color: Colors.grey.shade100,
+                        child: const Center(
+                          child: SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          ),
+                        ),
+                      ),
+                      errorWidget: (context, url, error) => Container(
                         width: 64,
                         height: 64,
                         color: Colors.grey.shade200,
@@ -338,12 +351,24 @@ class _DiscoverPageState extends State<DiscoverPage> {
             ClipRRect(
               borderRadius: BorderRadius.circular(10),
               child: product.imageUrl != null && product.imageUrl!.isNotEmpty
-                  ? Image.network(
-                      product.imageUrl!,
+                  ? CachedNetworkImage(
+                      imageUrl: product.imageUrl!,
                       width: 64,
                       height: 64,
                       fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) => Container(
+                      placeholder: (context, url) => Container(
+                        width: 64,
+                        height: 64,
+                        color: Colors.grey.shade100,
+                        child: const Center(
+                          child: SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          ),
+                        ),
+                      ),
+                      errorWidget: (context, url, error) => Container(
                         width: 64,
                         height: 64,
                         color: Colors.grey.shade200,

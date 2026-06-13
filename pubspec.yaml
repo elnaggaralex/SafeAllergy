@@ -57,6 +57,7 @@ dependencies:
   firebase_storage: ^13.3.0
   dartz: ^0.10.1
   google_fonts: ^6.2.1
+  cached_network_image: ^3.4.1
 
 flutter_launcher_icons:
   android: "ic_launcher"

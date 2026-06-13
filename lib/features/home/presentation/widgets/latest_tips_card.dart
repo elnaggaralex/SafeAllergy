@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:safe_allergy/features/home/domain/entities/resource_entity.dart';
 import 'package:safe_allergy/features/home/presentation/blocs/resource_bloc.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
@@ -141,12 +142,19 @@ class _ResourceCard extends StatelessWidget {
           children: [
             // Image
             if (resource.imageUrl != null && resource.imageUrl!.isNotEmpty)
-              Image.network(
-                resource.imageUrl!,
+              CachedNetworkImage(
+                imageUrl: resource.imageUrl!,
                 height: 120,
                 width: double.infinity,
                 fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => Container(
+                placeholder: (context, url) => Container(
+                  height: 120,
+                  color: Colors.grey.shade100,
+                  child: const Center(
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
+                ),
+                errorWidget: (context, url, error) => Container(
                   height: 120,
                   color: Colors.grey.shade100,
                   child: const Icon(Icons.article_outlined,

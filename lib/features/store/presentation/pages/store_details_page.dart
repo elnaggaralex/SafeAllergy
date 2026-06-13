@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
@@ -145,10 +146,20 @@ class _StoreDetailsPageState extends State<StoreDetailsPage> {
               ),
             ],
             flexibleSpace: FlexibleSpaceBar(
-              background: widget.store.imageUrl != null
-                  ? Image.network(
-                      widget.store.imageUrl!,
+              background: widget.store.imageUrl != null && widget.store.imageUrl!.isNotEmpty
+                  ? CachedNetworkImage(
+                      imageUrl: widget.store.imageUrl!,
                       fit: BoxFit.cover,
+                      placeholder: (context, url) => Container(
+                        color: Colors.grey.shade100,
+                        child: const Center(
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
+                      ),
+                      errorWidget: (context, url, error) => Container(
+                        color: Colors.grey.shade200,
+                        child: Icon(Icons.storefront, size: 80, color: Colors.grey.shade400),
+                      ),
                     )
                   : Container(
                       color: Colors.grey.shade200,

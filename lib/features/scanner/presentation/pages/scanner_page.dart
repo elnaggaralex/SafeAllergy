@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
@@ -180,11 +181,16 @@ class _ScannerViewState extends State<ScannerView>
     return Stack(
       children: [
         Positioned.fill(
-          child: Image.network(
-            'https://lh3.googleusercontent.com/aida-public/AB6AXuDYn92LPdgWMwq3WPE6QJBhllHjipBdDffLiCWEbYT6-i-F2y0sHoBlxNx1UNsQKVAJ7TS9J-fhLNI3fKoMCW__zQ-NjODE9YpmTiR30q66lLTrDJAbQEHbw_pXStGeAVmky6J23KXGRxdVCXT78jfPalI1vW8zXCNpl6cCxJrjlexPP7PtjEkyjX6gQSlE2z6E_CGu7AA73yaQgv4l4E4WU8UYK5Vf-2h4ASEXoHCR0-rRgbuao2Fu1vdZiS_Sx1aptmCLuo2wX_o',
+          child: CachedNetworkImage(
+            imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDYn92LPdgWMwq3WPE6QJBhllHjipBdDffLiCWEbYT6-i-F2y0sHoBlxNx1UNsQKVAJ7TS9J-fhLNI3fKoMCW__zQ-NjODE9YpmTiR30q66lLTrDJAbQEHbw_pXStGeAVmky6J23KXGRxdVCXT78jfPalI1vW8zXCNpl6cCxJrjlexPP7PtjEkyjX6gQSlE2z6E_CGu7AA73yaQgv4l4E4WU8UYK5Vf-2h4ASEXoHCR0-rRgbuao2Fu1vdZiS_Sx1aptmCLuo2wX_o',
             fit: BoxFit.cover,
             color: Colors.black.withValues(alpha: 0.5),
             colorBlendMode: BlendMode.darken,
+            placeholder: (context, url) => Container(
+              color: Colors.black,
+              child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+            ),
+            errorWidget: (context, url, error) => Container(color: Colors.black),
           ),
         ),
         Positioned.fill(
@@ -507,10 +513,28 @@ class _ScannerViewState extends State<ScannerView>
                       color: isSafe ? _primaryColor : Colors.redAccent,
                       shape: BoxShape.circle,
                     ),
-                    child: product.imageFrontUrl != null
+                    child: product.imageFrontUrl != null && product.imageFrontUrl!.isNotEmpty
                         ? ClipRRect(
                             borderRadius: BorderRadius.circular(28),
-                            child: Image.network(product.imageFrontUrl!, fit: BoxFit.cover),
+                            child: CachedNetworkImage(
+                              imageUrl: product.imageFrontUrl!,
+                              fit: BoxFit.cover,
+                              placeholder: (context, url) => Container(
+                                color: Colors.grey.shade100,
+                                child: const Center(
+                                  child: SizedBox(
+                                    width: 16,
+                                    height: 16,
+                                    child: CircularProgressIndicator(strokeWidth: 1.5),
+                                  ),
+                                ),
+                              ),
+                              errorWidget: (context, url, error) => Icon(
+                                isSafe ? Icons.check_circle : Icons.warning_rounded,
+                                size: 32,
+                                color: Colors.black,
+                              ),
+                            ),
                           )
                         : Icon(isSafe ? Icons.check_circle : Icons.warning_rounded, size: 32, color: Colors.black),
                   ),

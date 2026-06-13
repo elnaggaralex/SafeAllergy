@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import '../../../../services/saved_service.dart';
 
 class SavedProductTile extends StatelessWidget {
@@ -43,13 +44,20 @@ class SavedProductTile extends StatelessWidget {
                   color: Colors.grey.shade100,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: product.imageUrl != null
-                    ? Image.network(
-                        product.imageUrl!,
+                child: product.imageUrl != null && product.imageUrl!.isNotEmpty
+                    ? CachedNetworkImage(
+                        imageUrl: product.imageUrl!,
                         width: 64,
                         height: 64,
                         fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) => Icon(
+                        placeholder: (context, url) => const Center(
+                          child: SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(strokeWidth: 1.5),
+                          ),
+                        ),
+                        errorWidget: (context, url, error) => Icon(
                           Icons.inventory_2_outlined,
                           size: 24,
                           color: Colors.grey.shade400,

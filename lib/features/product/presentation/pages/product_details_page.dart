@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/features/product/domain/entities/product_entity.dart';
 import 'package:safe_allergy/features/store/domain/entities/store_entity.dart';
@@ -123,7 +124,21 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                 fit: StackFit.expand,
                 children: [
                   product.imageUrl != null
-                      ? Image.network(product.imageUrl!, fit: BoxFit.cover)
+                      ? CachedNetworkImage(
+                          imageUrl: product.imageUrl!,
+                          fit: BoxFit.cover,
+                          placeholder: (context, url) => Container(
+                            color: Colors.grey.shade100,
+                            child: const Center(
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            ),
+                          ),
+                          errorWidget: (context, url, error) => Container(
+                            color: Colors.grey.shade200,
+                            child: const Center(
+                                child: Icon(Icons.inventory, size: 80, color: Colors.grey)),
+                          ),
+                        )
                       : Container(
                           color: Colors.grey.shade200,
                           child: const Center(

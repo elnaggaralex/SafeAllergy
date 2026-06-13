@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'dart:convert';
@@ -45,10 +46,16 @@ class HomeHeader extends StatelessWidget {
       }
     }
 
-    return Image.network(
-      photoUrl,
+    return CachedNetworkImage(
+      imageUrl: photoUrl,
       fit: BoxFit.cover,
-      errorBuilder: (context, error, stackTrace) => const Icon(Icons.error, color: Colors.white),
+      placeholder: (context, url) => Container(
+        color: Colors.grey.shade100,
+        child: const Center(
+          child: CircularProgressIndicator(strokeWidth: 2),
+        ),
+      ),
+      errorWidget: (context, url, error) => const Icon(Icons.error, color: Colors.white),
     );
   }
 
