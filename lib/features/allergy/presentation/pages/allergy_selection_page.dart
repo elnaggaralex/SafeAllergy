@@ -228,7 +228,7 @@ class _AllergySelectionViewState extends State<AllergySelectionView> {
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.02),
+                      color: Colors.black.withValues(alpha: 0.02),
                       blurRadius: 8,
                       offset: const Offset(0, 4),
                     ),
@@ -240,7 +240,7 @@ class _AllergySelectionViewState extends State<AllergySelectionView> {
                       width: 36,
                       height: 36,
                       decoration: BoxDecoration(
-                        color: isDark ? softBgColor.withOpacity(0.15) : softBgColor,
+                        color: isDark ? softBgColor.withValues(alpha: 0.15) : softBgColor,
                         shape: BoxShape.circle,
                       ),
                       alignment: Alignment.center,
