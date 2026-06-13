@@ -162,4 +162,25 @@ class FirestoreService {
       'updatedAt': FieldValue.serverTimestamp(),
     }, SetOptions(merge: true));
   }
+
+  // ── Allergies ─────────────────────────────────────────────────────────────
+
+  Future<void> seedAllergies(List<Map<String, dynamic>> allergies) async {
+    final batch = _db.batch();
+    for (var a in allergies) {
+      final id = a['name'].toString().toLowerCase().replaceAll(' ', '_');
+      final docRef = _db.collection('allergies').doc(id);
+      batch.set(docRef, a);
+    }
+    await batch.commit();
+  }
+
+  Future<void> deleteAllAllergies() async {
+    final snapshot = await _db.collection('allergies').get();
+    final batch = _db.batch();
+    for (var doc in snapshot.docs) {
+      batch.delete(doc.reference);
+    }
+    await batch.commit();
+  }
 }
