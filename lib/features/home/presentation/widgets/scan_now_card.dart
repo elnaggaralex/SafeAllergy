@@ -49,11 +49,11 @@ class _ScanNowCardState extends State<ScanNowCard> with SingleTickerProviderStat
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 18.0, vertical: 10.0),
+      padding: const EdgeInsets.symmetric(horizontal: 18.0, vertical: 6.0),
       child: Container(
         width: double.infinity,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(28),
+          borderRadius: BorderRadius.circular(24),
           gradient: const LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -115,7 +115,7 @@ class _ScanNowCardState extends State<ScanNowCard> with SingleTickerProviderStat
             ),
             // Card Content
             Padding(
-              padding: const EdgeInsets.only(top: 24.0, left: 22.0, right: 22.0, bottom: 22.0),
+              padding: const EdgeInsets.all(18.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -153,34 +153,32 @@ class _ScanNowCardState extends State<ScanNowCard> with SingleTickerProviderStat
                       ),
                     ],
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 6),
                   // Title
                   Text(
                     l10n.scanNow,
                     style: const TextStyle(
                       fontFamily: 'Cairo',
-                      fontSize: 30,
+                      fontSize: 24,
                       fontWeight: FontWeight.w900,
                       color: Colors.white,
                       height: 1.2,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 4),
                   // Body
-                  SizedBox(
-                    width: 220,
-                    child: Text(
-                      l10n.scanNowDesc,
-                      style: TextStyle(
-                        fontFamily: 'Cairo',
-                        fontSize: 13.5,
-                        color: Colors.white.withValues(alpha: 0.85),
-                        fontWeight: FontWeight.w400,
-                        height: 1.4,
-                      ),
+                  Text(
+                    l10n.scanNowDesc,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: 'Cairo',
+                      fontSize: 12,
+                      color: Colors.white.withValues(alpha: 0.85),
+                      fontWeight: FontWeight.w400,
                     ),
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 14),
                   // Frosted Glass CTA Button
                   GestureDetector(
                     onTapDown: _onTapDown,
@@ -198,7 +196,7 @@ class _ScanNowCardState extends State<ScanNowCard> with SingleTickerProviderStat
                         child: BackdropFilter(
                           filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                             decoration: BoxDecoration(
                               color: Colors.black.withValues(alpha: 0.22),
                               borderRadius: BorderRadius.circular(16),
