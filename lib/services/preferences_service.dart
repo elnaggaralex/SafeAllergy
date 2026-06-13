@@ -24,15 +24,28 @@ class PreferencesService {
       prefs.setStringList('selectedAllergies', allergies);
 
   static final List<Map<String, dynamic>> allergyData = [
-    {'name': 'Dairy', 'labelKey': 'dairy', 'emoji': '🥛', 'icon': Icons.water_drop},
-    {'name': 'Peanuts', 'labelKey': 'peanuts', 'emoji': '🥜', 'icon': Icons.eco},
-    {'name': 'Gluten', 'labelKey': 'gluten', 'emoji': '🌾', 'icon': Icons.grass},
-    {'name': 'Shellfish', 'labelKey': 'shellfish', 'emoji': '🦐', 'icon': Icons.set_meal},
-    {'name': 'Eggs', 'labelKey': 'eggs', 'emoji': '🥚', 'icon': Icons.egg},
-    {'name': 'Soy', 'labelKey': 'soy', 'emoji': '🌱', 'icon': Icons.spa},
-    {'name': 'Tree Nuts', 'labelKey': 'treeNuts', 'emoji': '🌰', 'icon': Icons.park},
-    {'name': 'Other', 'labelKey': 'other', 'emoji': '❓', 'icon': Icons.more_horiz},
+    // Food Allergies
+    {'name': 'Wheat', 'labelKey': 'wheat', 'emoji': '🌾', 'category': 'food', 'bgColor': 0xFFFEF9C3, 'icon': Icons.grass},
+    {'name': 'Gluten', 'labelKey': 'celiacGluten', 'emoji': '🍞', 'category': 'food', 'bgColor': 0xFFFDE68A, 'icon': Icons.bakery_dining},
+    {'name': 'Dairy', 'labelKey': 'milkAllergy', 'emoji': '🥛', 'category': 'food', 'bgColor': 0xFFE0F2FE, 'icon': Icons.water_drop},
+    {'name': 'Eggs', 'labelKey': 'eggAllergy', 'emoji': '🥚', 'category': 'food', 'bgColor': 0xFFF3F4F6, 'icon': Icons.egg},
+    {'name': 'Peanuts', 'labelKey': 'peanuts', 'emoji': '🥜', 'category': 'food', 'bgColor': 0xFFFEF3C7, 'icon': Icons.eco},
+    {'name': 'Tree Nuts', 'labelKey': 'treeNuts', 'emoji': '🌳', 'category': 'food', 'bgColor': 0xFFDCFCE7, 'icon': Icons.park},
+    {'name': 'Fish', 'labelKey': 'fish', 'emoji': '🐟', 'category': 'food', 'bgColor': 0xFFE0F2FE, 'icon': Icons.set_meal},
+    {'name': 'Shellfish', 'labelKey': 'shellfish', 'emoji': '🦐', 'category': 'food', 'bgColor': 0xFFFFE4E6, 'icon': Icons.set_meal},
+    {'name': 'Soy', 'labelKey': 'soy', 'emoji': '🫘', 'category': 'food', 'bgColor': 0xFFFEE2E2, 'icon': Icons.spa},
+    {'name': 'Sesame', 'labelKey': 'sesame', 'emoji': '🥯', 'category': 'food', 'bgColor': 0xFFFEF3C7, 'icon': Icons.circle},
+    {'name': 'Mustard', 'labelKey': 'mustard', 'emoji': '🌭', 'category': 'food', 'bgColor': 0xFFFEF9C3, 'icon': Icons.soup_kitchen},
+    {'name': 'Celery', 'labelKey': 'celery', 'emoji': '🥬', 'category': 'food', 'bgColor': 0xFFDCFCE7, 'icon': Icons.grass},
+    {'name': 'Lupin', 'labelKey': 'lupin', 'emoji': '🌱', 'category': 'food', 'bgColor': 0xFFDCFCE7, 'icon': Icons.spa},
+    {'name': 'Sulfites', 'labelKey': 'sulfites', 'emoji': '🍷', 'category': 'food', 'bgColor': 0xFFFEE2E2, 'icon': Icons.wine_bar},
+    // Environmental Allergies
+    {'name': 'Dust Mites', 'labelKey': 'dustMites', 'emoji': '🕷️', 'category': 'environmental', 'bgColor': 0xFFF3F4F6, 'icon': Icons.bug_report},
+    {'name': 'Pollen', 'labelKey': 'pollen', 'emoji': '🌼', 'category': 'environmental', 'bgColor': 0xFFFEF9C3, 'icon': Icons.local_florist},
+    {'name': 'Animal Dander', 'labelKey': 'animalDander', 'emoji': '🐈', 'category': 'environmental', 'bgColor': 0xFFFEF3C7, 'icon': Icons.pets},
+    {'name': 'Mold', 'labelKey': 'mold', 'emoji': '🍄', 'category': 'environmental', 'bgColor': 0xFFFFE4E6, 'icon': Icons.warning},
   ];
+
 
   static String getEmojiForAllergy(String name) {
     return allergyData.firstWhere(

@@ -11,6 +11,13 @@ class AllergyService {
     'Eggs': ['en:eggs', 'fr:oeufs', 'en:egg'],
     'Soy': ['en:soya', 'fr:soja', 'en:soy', 'en:soybeans', 'en:soybean'],
     'Tree Nuts': ['en:nuts', 'fr:fruits-a-coque', 'en:hazelnuts', 'en:hazelnut', 'en:almonds', 'en:almond', 'en:walnuts', 'en:walnut', 'en:cashews', 'en:cashew', 'en:pistachios', 'en:pistachio'],
+    'Wheat': ['en:wheat', 'fr:ble'],
+    'Fish': ['en:fish', 'fr:poisson', 'en:salmon', 'en:tuna', 'en:cod'],
+    'Sesame': ['en:sesame-seeds', 'en:sesame', 'fr:sesame'],
+    'Mustard': ['en:mustard', 'fr:moutarde'],
+    'Celery': ['en:celery', 'fr:celeri'],
+    'Lupin': ['en:lupin', 'fr:lupin'],
+    'Sulfites': ['en:sulphur-dioxide-and-sulphites', 'en:sulphites', 'en:sulfites', 'fr:anhydride-sulfureux-et-sulfites'],
   };
 
   static List<String> getProductAllergens(Product product) {

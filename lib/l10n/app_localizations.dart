@@ -1201,6 +1201,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Failed to delete account. You may need to log out and sign back in to re-authenticate first.'**
   String get deleteAccountError;
+
+  /// No description provided for @determineAllergyTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'Determine Allergy Types'**
+  String get determineAllergyTypes;
+
+  /// No description provided for @determineAllergyTypesDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Select the allergens that concern you to customize your experience and ensure your food and daily safety.'**
+  String get determineAllergyTypesDesc;
+
+  /// No description provided for @foodAllergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Food Allergy (The Nine Allergens)'**
+  String get foodAllergy;
+
+  /// No description provided for @environmentalAllergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Environmental'**
+  String get environmentalAllergy;
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get saveChanges;
+
+  /// No description provided for @wheat.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat Allergy'**
+  String get wheat;
+
+  /// No description provided for @celiacGluten.
+  ///
+  /// In en, this message translates to:
+  /// **'Celiac Disease (Gluten)'**
+  String get celiacGluten;
+
+  /// No description provided for @milkAllergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Milk Allergy'**
+  String get milkAllergy;
+
+  /// No description provided for @eggAllergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Egg Allergy'**
+  String get eggAllergy;
+
+  /// No description provided for @fish.
+  ///
+  /// In en, this message translates to:
+  /// **'Fish'**
+  String get fish;
+
+  /// No description provided for @sesame.
+  ///
+  /// In en, this message translates to:
+  /// **'Sesame'**
+  String get sesame;
+
+  /// No description provided for @mustard.
+  ///
+  /// In en, this message translates to:
+  /// **'Mustard'**
+  String get mustard;
+
+  /// No description provided for @celery.
+  ///
+  /// In en, this message translates to:
+  /// **'Celery'**
+  String get celery;
+
+  /// No description provided for @lupin.
+  ///
+  /// In en, this message translates to:
+  /// **'Lupin'**
+  String get lupin;
+
+  /// No description provided for @sulfites.
+  ///
+  /// In en, this message translates to:
+  /// **'Sulfites'**
+  String get sulfites;
+
+  /// No description provided for @dustMites.
+  ///
+  /// In en, this message translates to:
+  /// **'Dust Mites'**
+  String get dustMites;
+
+  /// No description provided for @pollen.
+  ///
+  /// In en, this message translates to:
+  /// **'Pollen'**
+  String get pollen;
+
+  /// No description provided for @animalDander.
+  ///
+  /// In en, this message translates to:
+  /// **'Animal Dander'**
+  String get animalDander;
+
+  /// No description provided for @mold.
+  ///
+  /// In en, this message translates to:
+  /// **'Mold'**
+  String get mold;
 }
 
 class _AppLocalizationsDelegate

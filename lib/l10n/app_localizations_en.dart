@@ -593,4 +593,62 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get deleteAccountError =>
       'Failed to delete account. You may need to log out and sign back in to re-authenticate first.';
+
+  @override
+  String get determineAllergyTypes => 'Determine Allergy Types';
+
+  @override
+  String get determineAllergyTypesDesc =>
+      'Select the allergens that concern you to customize your experience and ensure your food and daily safety.';
+
+  @override
+  String get foodAllergy => 'Food Allergy (The Nine Allergens)';
+
+  @override
+  String get environmentalAllergy => 'Environmental';
+
+  @override
+  String get saveChanges => 'Save Changes';
+
+  @override
+  String get wheat => 'Wheat Allergy';
+
+  @override
+  String get celiacGluten => 'Celiac Disease (Gluten)';
+
+  @override
+  String get milkAllergy => 'Milk Allergy';
+
+  @override
+  String get eggAllergy => 'Egg Allergy';
+
+  @override
+  String get fish => 'Fish';
+
+  @override
+  String get sesame => 'Sesame';
+
+  @override
+  String get mustard => 'Mustard';
+
+  @override
+  String get celery => 'Celery';
+
+  @override
+  String get lupin => 'Lupin';
+
+  @override
+  String get sulfites => 'Sulfites';
+
+  @override
+  String get dustMites => 'Dust Mites';
+
+  @override
+  String get pollen => 'Pollen';
+
+  @override
+  String get animalDander => 'Animal Dander';
+
+  @override
+  String get mold => 'Mold';
 }

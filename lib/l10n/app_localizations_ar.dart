@@ -592,4 +592,62 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get deleteAccountError =>
       'فشل حذف الحساب. قد تحتاج إلى تسجيل الخروج وإعادة تسجيل الدخول للمصادقة أولاً.';
+
+  @override
+  String get determineAllergyTypes => 'تحديد أنواع الحساسية';
+
+  @override
+  String get determineAllergyTypesDesc =>
+      'اختر مسببات الحساسية التي تهمك لتخصيص تجربتك وضمان سلامتك الغذائية واليومية.';
+
+  @override
+  String get foodAllergy => 'حساسية الطعام (المسببات التسعة)';
+
+  @override
+  String get environmentalAllergy => 'بيئية';
+
+  @override
+  String get saveChanges => 'حفظ التغييرات';
+
+  @override
+  String get wheat => 'حساسية القمح';
+
+  @override
+  String get celiacGluten => 'مرض السيلياك (جلوتين)';
+
+  @override
+  String get milkAllergy => 'حساسية الحليب';
+
+  @override
+  String get eggAllergy => 'حساسية البيض';
+
+  @override
+  String get fish => 'الأسماك';
+
+  @override
+  String get sesame => 'السمسم';
+
+  @override
+  String get mustard => 'الخردل';
+
+  @override
+  String get celery => 'الكرفس';
+
+  @override
+  String get lupin => 'الترمس';
+
+  @override
+  String get sulfites => 'الكبريتات';
+
+  @override
+  String get dustMites => 'عث الغبار';
+
+  @override
+  String get pollen => 'حبوب اللقاح';
+
+  @override
+  String get animalDander => 'وبر حيوانات';
+
+  @override
+  String get mold => 'العفن';
 }
