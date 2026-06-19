@@ -54,7 +54,7 @@ dependencies:
   equatable: ^2.0.8
   share_plus: ^13.1.0
   image_picker: ^1.2.2
-  firebase_storage: ^13.3.0
+  firebase_storage: ^13.4.3
   dartz: ^0.10.1
 
 flutter_launcher_icons:
