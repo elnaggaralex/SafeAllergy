@@ -41,6 +41,11 @@ import 'package:safe_allergy/features/saved/domain/repositories/saved_repository
 import 'package:safe_allergy/features/saved/data/repositories/saved_repository_impl.dart';
 import 'package:safe_allergy/features/allergy/domain/repositories/allergy_repository.dart';
 import 'package:safe_allergy/features/allergy/data/repositories/allergy_repository_impl.dart';
+import 'package:safe_allergy/features/home/data/datasources/pollen_remote_data_source.dart';
+import 'package:safe_allergy/features/home/data/repositories/pollen_repository_impl.dart';
+import 'package:safe_allergy/features/home/domain/repositories/pollen_repository.dart';
+import 'package:safe_allergy/features/home/domain/usecases/get_pollen_forecast.dart';
+import 'package:safe_allergy/features/home/presentation/blocs/pollen_bloc.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 final sl = GetIt.instance;
@@ -48,6 +53,7 @@ final sl = GetIt.instance;
 Future<void> init() async {
   // Features - Home
   // Bloc
+  sl.registerFactory(() => PollenBloc(getPollenForecast: sl()));
   sl.registerFactory(() => ResourceBloc(getResources: sl()));
   sl.registerFactory(() => StoreBloc(getStores: sl()));
   sl.registerFactory(() => ProductBloc(getProducts: sl()));
@@ -71,6 +77,7 @@ Future<void> init() async {
       ));
 
   // Use cases
+  sl.registerLazySingleton(() => GetPollenForecast(sl()));
   sl.registerLazySingleton(() => GetResources(sl()));
   sl.registerLazySingleton(() => GetStores(sl()));
   sl.registerLazySingleton(() => GetProducts(sl()));
@@ -87,6 +94,9 @@ Future<void> init() async {
   sl.registerLazySingleton(() => SignupWithEmail(sl()));
 
   // Repository
+  sl.registerLazySingleton<PollenRepository>(
+    () => PollenRepositoryImpl(remoteDataSource: sl()),
+  );
   sl.registerLazySingleton<ResourceRepository>(
     () => ResourceRepositoryImpl(firestore: sl()),
   );
@@ -113,6 +123,9 @@ Future<void> init() async {
   );
 
   // Data sources
+  sl.registerLazySingleton<PollenRemoteDataSource>(
+    () => PollenRemoteDataSourceImpl(),
+  );
   sl.registerLazySingleton<ScannerRemoteDataSource>(
     () => ScannerRemoteDataSourceImpl(),
   );

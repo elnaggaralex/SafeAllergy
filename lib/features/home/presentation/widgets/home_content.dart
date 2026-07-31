@@ -10,6 +10,8 @@ import 'recommended_stores_section.dart';
 import 'latest_tips_card.dart';
 import 'sources_banner.dart';
 
+import 'package:safe_allergy/features/home/presentation/blocs/pollen_bloc.dart';
+
 class SectionDivider extends StatelessWidget {
   const SectionDivider({super.key});
 
@@ -114,7 +116,14 @@ class HomeContent extends StatelessWidget {
                 const SectionDivider(),
                 const AllergyProfileSection(),
                 const SectionDivider(),
-                const EnvironmentalStatusCard(),
+                BlocProvider(
+                  create: (context) {
+                    final locale = Localizations.localeOf(context).languageCode;
+                    return sl<PollenBloc>()
+                      ..add(FetchPollenForecastEvent(languageCode: locale));
+                  },
+                  child: const EnvironmentalStatusCard(),
+                ),
                 const SectionDivider(),
                 RecommendedStoresSection(onSeeAllTap: onExploreTap),
                 const SectionDivider(),

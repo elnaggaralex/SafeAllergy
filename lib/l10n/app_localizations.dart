@@ -1357,6 +1357,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Conditions are great for outdoor activities today.'**
   String get noEnvironmentalAlert;
+
+  /// No description provided for @pollenRiskVeryLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Very Low'**
+  String get pollenRiskVeryLow;
+
+  /// No description provided for @pollenRiskLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get pollenRiskLow;
+
+  /// No description provided for @pollenRiskModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get pollenRiskModerate;
+
+  /// No description provided for @pollenRiskHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get pollenRiskHigh;
+
+  /// No description provided for @pollenRiskVeryHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Very High'**
+  String get pollenRiskVeryHigh;
+
+  /// No description provided for @pollenTypeTree.
+  ///
+  /// In en, this message translates to:
+  /// **'Tree Pollen'**
+  String get pollenTypeTree;
+
+  /// No description provided for @pollenTypeGrass.
+  ///
+  /// In en, this message translates to:
+  /// **'Grass Pollen'**
+  String get pollenTypeGrass;
+
+  /// No description provided for @pollenTypeWeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Weed Pollen'**
+  String get pollenTypeWeed;
+
+  /// No description provided for @healthRecommendations.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Advice'**
+  String get healthRecommendations;
+
+  /// No description provided for @pollenDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pollen & Air Forecast'**
+  String get pollenDetailsTitle;
+
+  /// No description provided for @pollenIndex.
+  ///
+  /// In en, this message translates to:
+  /// **'Pollen Index'**
+  String get pollenIndex;
 }
 
 class _AppLocalizationsDelegate

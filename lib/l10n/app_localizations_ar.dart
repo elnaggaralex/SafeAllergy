@@ -675,4 +675,37 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noEnvironmentalAlert => 'الأجواء مناسبة للأنشطة الخارجية اليوم.';
+
+  @override
+  String get pollenRiskVeryLow => 'منخفض جداً';
+
+  @override
+  String get pollenRiskLow => 'منخفض';
+
+  @override
+  String get pollenRiskModerate => 'متوسط';
+
+  @override
+  String get pollenRiskHigh => 'مرتفع';
+
+  @override
+  String get pollenRiskVeryHigh => 'مرتفع جداً';
+
+  @override
+  String get pollenTypeTree => 'لقاح الأشجار';
+
+  @override
+  String get pollenTypeGrass => 'لقاح الأعشاب';
+
+  @override
+  String get pollenTypeWeed => 'لقاح النباتات الضارة';
+
+  @override
+  String get healthRecommendations => 'نصائح صحية';
+
+  @override
+  String get pollenDetailsTitle => 'توقع حبوب اللقاح والطقس';
+
+  @override
+  String get pollenIndex => 'مؤشر اللقاح';
 }

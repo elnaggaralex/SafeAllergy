@@ -229,5 +229,16 @@
     "dustAlert": "تنبيه: مستوى الغبار مرتفع اليوم. يرجى توخي الحذر.",
     "pollenAlert": "تنبيه: مستوى حبوب اللقاح مرتفع اليوم في منطقتك. يرجى توخي الحذر.",
     "moldAlert": "تنبيه: مستوى جراثيم العفن مرتفع اليوم في منطقتك. يرجى توخي الحذر.",
-    "noEnvironmentalAlert": "الأجواء مناسبة للأنشطة الخارجية اليوم."
+    "noEnvironmentalAlert": "الأجواء مناسبة للأنشطة الخارجية اليوم.",
+    "pollenRiskVeryLow": "منخفض جداً",
+    "pollenRiskLow": "منخفض",
+    "pollenRiskModerate": "متوسط",
+    "pollenRiskHigh": "مرتفع",
+    "pollenRiskVeryHigh": "مرتفع جداً",
+    "pollenTypeTree": "لقاح الأشجار",
+    "pollenTypeGrass": "لقاح الأعشاب",
+    "pollenTypeWeed": "لقاح النباتات الضارة",
+    "healthRecommendations": "نصائح صحية",
+    "pollenDetailsTitle": "توقع حبوب اللقاح والطقس",
+    "pollenIndex": "مؤشر اللقاح"
 }

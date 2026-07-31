@@ -229,5 +229,16 @@
     "dustAlert": "Warning: Dust level is high today. Please be careful.",
     "pollenAlert": "Warning: Pollen level is high today in your area. Please be careful.",
     "moldAlert": "Warning: Mold spores level is high today in your area. Please be careful.",
-    "noEnvironmentalAlert": "Conditions are great for outdoor activities today."
+    "noEnvironmentalAlert": "Conditions are great for outdoor activities today.",
+    "pollenRiskVeryLow": "Very Low",
+    "pollenRiskLow": "Low",
+    "pollenRiskModerate": "Moderate",
+    "pollenRiskHigh": "High",
+    "pollenRiskVeryHigh": "Very High",
+    "pollenTypeTree": "Tree Pollen",
+    "pollenTypeGrass": "Grass Pollen",
+    "pollenTypeWeed": "Weed Pollen",
+    "healthRecommendations": "Health Advice",
+    "pollenDetailsTitle": "Pollen & Air Forecast",
+    "pollenIndex": "Pollen Index"
 }

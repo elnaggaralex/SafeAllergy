@@ -678,4 +678,37 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noEnvironmentalAlert =>
       'Conditions are great for outdoor activities today.';
+
+  @override
+  String get pollenRiskVeryLow => 'Very Low';
+
+  @override
+  String get pollenRiskLow => 'Low';
+
+  @override
+  String get pollenRiskModerate => 'Moderate';
+
+  @override
+  String get pollenRiskHigh => 'High';
+
+  @override
+  String get pollenRiskVeryHigh => 'Very High';
+
+  @override
+  String get pollenTypeTree => 'Tree Pollen';
+
+  @override
+  String get pollenTypeGrass => 'Grass Pollen';
+
+  @override
+  String get pollenTypeWeed => 'Weed Pollen';
+
+  @override
+  String get healthRecommendations => 'Health Advice';
+
+  @override
+  String get pollenDetailsTitle => 'Pollen & Air Forecast';
+
+  @override
+  String get pollenIndex => 'Pollen Index';
 }
