@@ -117,11 +117,7 @@ class HomeContent extends StatelessWidget {
                 const AllergyProfileSection(),
                 const SectionDivider(),
                 BlocProvider(
-                  create: (context) {
-                    final locale = Localizations.localeOf(context).languageCode;
-                    return sl<PollenBloc>()
-                      ..add(FetchPollenForecastEvent(languageCode: locale));
-                  },
+                  create: (context) => sl<PollenBloc>(),
                   child: const EnvironmentalStatusCard(),
                 ),
                 const SectionDivider(),

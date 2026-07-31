@@ -46,13 +46,19 @@ import 'package:safe_allergy/features/home/data/repositories/pollen_repository_i
 import 'package:safe_allergy/features/home/domain/repositories/pollen_repository.dart';
 import 'package:safe_allergy/features/home/domain/usecases/get_pollen_forecast.dart';
 import 'package:safe_allergy/features/home/presentation/blocs/pollen_bloc.dart';
+import 'package:safe_allergy/core/services/location_service.dart';
+import 'package:safe_allergy/core/presentation/blocs/location_cubit.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 final sl = GetIt.instance;
 
 Future<void> init() async {
+  // Core Services
+  sl.registerLazySingleton<LocationService>(() => LocationServiceImpl());
+
   // Features - Home
   // Bloc
+  sl.registerLazySingleton(() => LocationCubit(locationService: sl()));
   sl.registerFactory(() => PollenBloc(getPollenForecast: sl()));
   sl.registerFactory(() => ResourceBloc(getResources: sl()));
   sl.registerFactory(() => StoreBloc(getStores: sl()));

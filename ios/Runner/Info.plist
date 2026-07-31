@@ -43,6 +43,8 @@
 	<string>This app needs camera access to scan food barcodes and take profile pictures.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>This app needs access to your photo library to let you upload a profile picture.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>This app requires access to your location to display local environmental allergy risks and nearby stores.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

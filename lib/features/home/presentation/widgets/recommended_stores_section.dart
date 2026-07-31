@@ -5,6 +5,7 @@ import 'package:safe_allergy/features/store/domain/entities/store_entity.dart';
 import 'package:safe_allergy/features/store/presentation/blocs/store_bloc.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/features/store/presentation/pages/store_details_page.dart';
+import 'package:safe_allergy/core/presentation/blocs/location_cubit.dart';
 
 class RecommendedStoresSection extends StatelessWidget {
   final VoidCallback onSeeAllTap;
@@ -273,6 +274,48 @@ class _StoreCard extends StatelessWidget {
                             color: Color(0xFF10B981), // emerald-500 equivalent for readability
                           ),
                         ),
+                      ),
+                      // Distance badge if address is present
+                      Builder(
+                        builder: (context) {
+                          if (store.addresses != null && store.addresses!.isNotEmpty) {
+                            final addr = store.addresses!.first;
+                            if (addr.latitude != 0 && addr.longitude != 0) {
+                              final dist = context.read<LocationCubit>().calculateDistanceToStore(
+                                    storeLatitude: addr.latitude,
+                                    storeLongitude: addr.longitude,
+                                  );
+                              final text = dist < 1.0
+                                  ? '${(dist * 1000).round()} م'
+                                  : '${dist.toStringAsFixed(1)} كم';
+                              return Container(
+                                margin: const EdgeInsets.only(right: 6),
+                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFFEFF6FF),
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    const Icon(Icons.near_me, size: 10, color: Color(0xFF3B82F6)),
+                                    const SizedBox(width: 2),
+                                    Text(
+                                      text,
+                                      style: const TextStyle(
+                                        fontFamily: 'Cairo',
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.w700,
+                                        color: Color(0xFF2563EB),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            }
+                          }
+                          return const SizedBox.shrink();
+                        },
                       ),
                     ],
                   ),

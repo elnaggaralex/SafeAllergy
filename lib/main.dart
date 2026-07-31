@@ -10,6 +10,8 @@ import 'package:safe_allergy/services/preferences_service.dart';
 import 'package:safe_allergy/features/onboarding/presentation/pages/onboarding_page.dart';
 import 'package:safe_allergy/features/allergy/presentation/pages/allergy_selection_page.dart';
 import 'package:safe_allergy/features/home/presentation/pages/home_page.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safe_allergy/core/presentation/blocs/location_cubit.dart';
 import 'package:safe_allergy/core/injection/injection_container.dart' as di;
 
 void main() async {
@@ -31,7 +33,9 @@ class SafeFoodApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return BlocProvider<LocationCubit>(
+      create: (context) => di.sl<LocationCubit>()..fetchUserLocation(locale: 'ar'),
+      child: MaterialApp(
       title: 'حساسية آمنة',
       debugShowCheckedModeBanner: false,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -66,6 +70,7 @@ class SafeFoodApp extends StatelessWidget {
           return const HomePage();
         },
       ),
-    );
-  }
+    ),
+  );
+}
 }

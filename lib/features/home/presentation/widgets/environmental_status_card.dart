@@ -4,9 +4,39 @@ import 'package:safe_allergy/features/home/domain/entities/pollen_forecast.dart'
 import 'package:safe_allergy/features/home/presentation/blocs/pollen_bloc.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/services/preferences_service.dart';
+import 'package:safe_allergy/core/presentation/blocs/location_cubit.dart';
+import 'package:safe_allergy/core/presentation/blocs/location_state.dart';
 
-class EnvironmentalStatusCard extends StatelessWidget {
+class EnvironmentalStatusCard extends StatefulWidget {
   const EnvironmentalStatusCard({super.key});
+
+  @override
+  State<EnvironmentalStatusCard> createState() => _EnvironmentalStatusCardState();
+}
+
+class _EnvironmentalStatusCardState extends State<EnvironmentalStatusCard> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final locState = context.read<LocationCubit>().state;
+      final locale = Localizations.localeOf(context).languageCode;
+      if (locState is LocationLoaded) {
+        context.read<PollenBloc>().add(
+          FetchPollenForecastEvent(
+            latitude: locState.latitude,
+            longitude: locState.longitude,
+            languageCode: locale,
+          ),
+        );
+      } else {
+        context.read<PollenBloc>().add(
+          FetchPollenForecastEvent(languageCode: locale),
+        );
+      }
+    });
+  }
 
   Color _getRiskColor(String category) {
     switch (category.toUpperCase()) {
@@ -264,6 +294,58 @@ class EnvironmentalStatusCard extends StatelessWidget {
                 '🌤️',
                 style: TextStyle(fontSize: 16),
               ),
+              const Spacer(),
+              BlocBuilder<LocationCubit, LocationState>(
+                builder: (context, locState) {
+                  String label = 'جاري التحميل...';
+                  IconData icon = Icons.location_searching;
+                  Color color = isDark ? Colors.grey[400]! : const Color(0xFF16A34A);
+
+                  if (locState is LocationLoaded) {
+                    label = locState.cityName ?? 'موقعك الحالي';
+                    icon = Icons.location_on;
+                    if (locState.isFallback) {
+                      label = '$label (افتراضي)';
+                    }
+                  } else if (locState is LocationPermissionDenied || locState is LocationDisabled) {
+                    label = 'حدد الموقع';
+                    icon = Icons.location_off;
+                    color = Colors.orange;
+                  }
+
+                  return InkWell(
+                    onTap: () {
+                      final locale = Localizations.localeOf(context).languageCode;
+                      context.read<LocationCubit>().fetchUserLocation(locale: locale);
+                    },
+                    borderRadius: BorderRadius.circular(12),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: color.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: color.withValues(alpha: 0.3)),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(icon, size: 13, color: color),
+                          const SizedBox(width: 4),
+                          Text(
+                            label,
+                            style: TextStyle(
+                              fontFamily: 'Cairo',
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              color: color,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
             ],
           ),
           const SizedBox(height: 12),
@@ -285,7 +367,20 @@ class EnvironmentalStatusCard extends StatelessWidget {
                 ),
               ],
             ),
-            child: BlocBuilder<PollenBloc, PollenState>(
+            child: BlocListener<LocationCubit, LocationState>(
+              listener: (context, locState) {
+                if (locState is LocationLoaded) {
+                  final locale = Localizations.localeOf(context).languageCode;
+                  context.read<PollenBloc>().add(
+                    FetchPollenForecastEvent(
+                      latitude: locState.latitude,
+                      longitude: locState.longitude,
+                      languageCode: locale,
+                    ),
+                  );
+                }
+              },
+              child: BlocBuilder<PollenBloc, PollenState>(
               builder: (context, state) {
                 if (state is PollenLoading) {
                   return const SizedBox(
@@ -492,8 +587,9 @@ class EnvironmentalStatusCard extends StatelessWidget {
               },
             ),
           ),
-        ],
-      ),
-    );
+        ),
+      ],
+    ),
+  );
   }
 }
