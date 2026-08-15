@@ -11,9 +11,7 @@ import '../blocs/profile_bloc.dart';
 import '../blocs/profile_event.dart';
 import '../blocs/profile_state.dart';
 import '../../domain/entities/user_entity.dart';
-import 'package:safe_allergy/features/home/presentation/pages/home_page.dart';
-import 'package:safe_allergy/features/onboarding/presentation/pages/onboarding_page.dart';
-import 'package:safe_allergy/services/preferences_service.dart';
+import 'package:safe_allergy/features/auth/presentation/pages/auth_page.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -134,15 +132,7 @@ class _ProfilePageState extends State<ProfilePage> {
       child: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
           if (state is ProfileLoggedOut) {
-            if (context.mounted) {
-              final hasSeen = PreferencesService.hasSeenOnboarding;
-              Navigator.of(context).pushAndRemoveUntil(
-                MaterialPageRoute(
-                  builder: (ctx) => hasSeen ? const HomePage() : const OnboardingPage(),
-                ),
-                (route) => false,
-              );
-            }
+            context.read<ProfileBloc>().add(WatchProfileEvent());
           } else if (state is ProfileError) {
             final message = state.message == 'requires-recent-login'
                 ? l10n.deleteAccountError
@@ -239,8 +229,11 @@ class _ProfilePageState extends State<ProfilePage> {
                 width: double.infinity,
                 child: Column(
                   children: [
+                    const SizedBox(height: 8),
                     Text(
-                      user.displayName ?? 'User',
+                      user.isAnonymous
+                          ? l10n.guestGreeting
+                          : (user.displayName ?? 'User'),
                       style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 4),
@@ -262,6 +255,29 @@ class _ProfilePageState extends State<ProfilePage> {
                           child: Text(
                             l10n.changePhoto,
                             style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 14,
+                            ),
+                          ),
+                        ),
+                      )
+                    else
+                      GestureDetector(
+                        onTap: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute(builder: (_) => const AuthPage()),
+                          );
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF16A34A),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Text(
+                            l10n.logInText,
+                            style: const TextStyle(
+                              color: Colors.white,
                               fontWeight: FontWeight.bold,
                               fontSize: 14,
                             ),
@@ -299,22 +315,34 @@ class _ProfilePageState extends State<ProfilePage> {
                     ),
                     child: Column(
                       children: [
-                        if (user.email != null) ...[
+                        if (user.isAnonymous) ...[
                           _buildActionTile(
-                            l10n.emailAddress,
-                            Icons.email,
-                            trailingText: user.email,
+                            l10n.logInText,
+                            Icons.login,
+                            textColor: const Color(0xFF16A34A),
+                            iconColor: const Color(0xFF16A34A),
+                            onTap: () {
+                              Navigator.of(context).push(
+                                MaterialPageRoute(builder: (_) => const AuthPage()),
+                              );
+                            },
                           ),
-                          const Divider(height: 1, indent: 16, endIndent: 16),
-                        ],
-                        _buildActionTile(
-                          l10n.logOutText,
-                          Icons.logout,
-                          textColor: Colors.red,
-                          iconColor: Colors.red,
-                          onTap: () => _handleLogout(context),
-                        ),
-                        if (!user.isAnonymous) ...[
+                        ] else ...[
+                          if (user.email != null) ...[
+                            _buildActionTile(
+                              l10n.emailAddress,
+                              Icons.email,
+                              trailingText: user.email,
+                            ),
+                            const Divider(height: 1, indent: 16, endIndent: 16),
+                          ],
+                          _buildActionTile(
+                            l10n.logOutText,
+                            Icons.logout,
+                            textColor: Colors.red,
+                            iconColor: Colors.red,
+                            onTap: () => _handleLogout(context),
+                          ),
                           const Divider(height: 1, indent: 16, endIndent: 16),
                           _buildActionTile(
                             l10n.deleteAccount,

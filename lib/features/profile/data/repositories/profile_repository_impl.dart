@@ -15,7 +15,15 @@ class ProfileRepositoryImpl implements ProfileRepository {
   @override
   Stream<UserEntity?> getProfileStream() {
     final user = auth.currentUser;
-    if (user == null) return Stream.value(null);
+    if (user == null) {
+      return Stream.value(const UserEntity(
+        uid: '',
+        email: null,
+        displayName: null,
+        photoUrl: null,
+        isAnonymous: true,
+      ));
+    }
 
     return firestore.collection('users').doc(user.uid).snapshots().map((snapshot) {
       final data = snapshot.data();

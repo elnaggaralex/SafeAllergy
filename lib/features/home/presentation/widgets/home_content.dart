@@ -4,7 +4,6 @@ import 'package:safe_allergy/core/injection/injection_container.dart';
 import 'package:safe_allergy/features/home/presentation/blocs/resource_bloc.dart';
 import 'home_header.dart';
 import 'scan_now_card.dart';
-import 'allergy_profile_section.dart';
 import 'environmental_status_card.dart';
 import 'recommended_stores_section.dart';
 import 'latest_tips_card.dart';
@@ -113,8 +112,6 @@ class HomeContent extends StatelessWidget {
               children: [
                 HomeHeader(onProfileTap: onProfileTap),
                 const ScanNowCard(),
-                const SectionDivider(),
-                const AllergyProfileSection(),
                 const SectionDivider(),
                 BlocProvider(
                   create: (context) => sl<PollenBloc>(),

@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'dart:ui';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/features/scanner/presentation/pages/scanner_page.dart';
 import 'package:safe_allergy/features/discover/presentation/pages/discover_page.dart';
 import 'package:safe_allergy/features/saved/presentation/pages/saved_page.dart';
 import 'package:safe_allergy/features/profile/presentation/pages/profile_page.dart';
-import 'package:safe_allergy/features/auth/presentation/pages/auth_page.dart';
 import '../widgets/home_content.dart';
 
 class HomePage extends StatefulWidget {
@@ -18,7 +16,6 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   int _currentIndex = 0;
-  bool get _isLoggedIn => FirebaseAuth.instance.currentUser != null;
 
   @override
   Widget build(BuildContext context) {
@@ -41,9 +38,7 @@ class _HomePageState extends State<HomePage> {
         );
         break;
       case 3:
-        activeScreen = _isLoggedIn
-            ? const ProfilePage()
-            : const AuthPage();
+        activeScreen = const ProfilePage();
         break;
       default:
         activeScreen = HomeContent(
