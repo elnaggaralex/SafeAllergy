@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safe_allergy/core/config/feature_flags.dart';
 import 'package:safe_allergy/core/injection/injection_container.dart';
 import 'package:safe_allergy/features/home/presentation/blocs/resource_bloc.dart';
 import 'home_header.dart';
@@ -112,11 +113,13 @@ class HomeContent extends StatelessWidget {
               children: [
                 HomeHeader(onProfileTap: onProfileTap),
                 const ScanNowCard(),
-                const SectionDivider(),
-                BlocProvider(
-                  create: (context) => sl<PollenBloc>(),
-                  child: const EnvironmentalStatusCard(),
-                ),
+                if (FeatureFlags.enableEnvironmentalAllergies) ...[
+                  const SectionDivider(),
+                  BlocProvider(
+                    create: (context) => sl<PollenBloc>(),
+                    child: const EnvironmentalStatusCard(),
+                  ),
+                ],
                 const SectionDivider(),
                 RecommendedStoresSection(onSeeAllTap: onExploreTap),
                 const SectionDivider(),

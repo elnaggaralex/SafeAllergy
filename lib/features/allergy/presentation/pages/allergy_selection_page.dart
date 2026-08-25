@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:safe_allergy/core/config/feature_flags.dart';
 import 'package:safe_allergy/services/preferences_service.dart';
 import 'package:safe_allergy/l10n/app_localizations.dart';
 import 'package:safe_allergy/features/home/presentation/pages/home_page.dart';
@@ -141,14 +142,17 @@ class _AllergySelectionViewState extends State<AllergySelectionView> {
                         ),
                         const SizedBox(height: 12),
                         _buildGrid(foodAllergies, isDark, textColor),
-                        const SizedBox(height: 24),
-                        _buildSectionHeader(
-                          title: l10n.environmentalAllergy,
-                          icon: Icons.eco,
-                          textColor: textColor,
-                        ),
-                        const SizedBox(height: 12),
-                        _buildGrid(envAllergies, isDark, textColor),
+                        if (FeatureFlags.enableEnvironmentalAllergies &&
+                            envAllergies.isNotEmpty) ...[
+                          const SizedBox(height: 24),
+                          _buildSectionHeader(
+                            title: l10n.environmentalAllergy,
+                            icon: Icons.eco,
+                            textColor: textColor,
+                          ),
+                          const SizedBox(height: 12),
+                          _buildGrid(envAllergies, isDark, textColor),
+                        ],
                         const SizedBox(height: 32),
                       ],
                     ),
