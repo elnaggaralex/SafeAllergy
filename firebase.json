@@ -1,40 +1,4 @@
 {
-  "flutter": {
-    "platforms": {
-      "android": {
-        "default": {
-          "projectId": "safeallergy-61ab7",
-          "appId": "1:918108027355:android:984efb46ca23b274a8cffe",
-          "fileOutput": "android/app/google-services.json"
-        }
-      },
-      "ios": {
-        "default": {
-          "projectId": "safeallergy-61ab7",
-          "appId": "1:918108027355:ios:bad0cf6566d29b50a8cffe",
-          "uploadDebugSymbols": false,
-          "fileOutput": "ios/Runner/GoogleService-Info.plist"
-        }
-      },
-      "dart": {
-        "lib/firebase_options.dart": {
-          "projectId": "safeallergy-61ab7",
-          "configurations": {
-            "android": "1:918108027355:android:984efb46ca23b274a8cffe",
-            "ios": "1:918108027355:ios:bad0cf6566d29b50a8cffe"
-          }
-        }
-      }
-    }
-  },
-  "auth": {
-    "providers": {
-      "googleSignIn": {
-        "oAuthBrandDisplayName": "SafeAllergy",
-        "supportEmail": "elnaggaralex2@gmail.com"
-      }
-    }
-  },
   "firestore": {
     "database": "(default)",
     "location": "nam5",
@@ -45,7 +9,18 @@
     "public": "docs",
     "ignore": [
       "firebase.json",
-      "**/.*"
+      "**/.*",
+      "**/*.md"
     ]
+  },
+  "emulators": {
+    "firestore": {
+      "host": "127.0.0.1",
+      "port": 8080
+    },
+    "ui": {
+      "enabled": false
+    },
+    "singleProjectMode": true
   }
 }

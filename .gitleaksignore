@@ -1,0 +1,10 @@
+# Historical Firebase client identifiers, reviewed individually.
+# Exact commit fingerprints keep new findings subject to scanning.
+# API restrictions and deployed rules require owner review before public access.
+# See docs/PUBLIC_ACCESS_REVIEW.md.
+214ac6d7d0aca7735989cc01a547606730e61719:android/app/google-services.json:gcp-api-key:23
+214ac6d7d0aca7735989cc01a547606730e61719:lib/firebase_options.dart:gcp-api-key:53
+214ac6d7d0aca7735989cc01a547606730e61719:lib/firebase_options.dart:gcp-api-key:61
+46204e8a03f4ea1a46f00280e2a9bdb6b5bd93c5:android/app/google-services.json:gcp-api-key:18
+46204e8a03f4ea1a46f00280e2a9bdb6b5bd93c5:lib/firebase_options.dart:gcp-api-key:53
+46204e8a03f4ea1a46f00280e2a9bdb6b5bd93c5:lib/firebase_options.dart:gcp-api-key:61

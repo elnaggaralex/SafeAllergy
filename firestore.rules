@@ -1,8 +1,45 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Profiles are private, including when a user is signed in anonymously.
+    match /users/{userId} {
+      allow read, create, update, delete: if request.auth != null
+                                        && request.auth.uid == userId;
+    }
+
+    // Catalogue data is readable by guests. Writes use a trusted Admin SDK
+    // process with IAM credentials, which bypasses client Security Rules.
+    match /stores/{storeId} {
+      allow read: if true;
+      allow write: if false;
+
+      // Both names exist in current and legacy app callers.
+      match /menuItems/{itemId} {
+        allow read: if true;
+        allow write: if false;
+      }
+      match /menu_items/{itemId} {
+        allow read: if true;
+        allow write: if false;
+      }
+    }
+
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /resources/{resourceId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /allergies/{allergyId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // New collections and all unspecified subcollections are private by default.
     match /{document=**} {
-      allow read, write: if true;
+      allow read, write: if false;
     }
   }
 }

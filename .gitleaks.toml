@@ -1,0 +1,14 @@
+title = "SafeAllergy secret scanning"
+
+[extend]
+useDefault = true
+
+# CocoaPods SPEC CHECKSUMS contain dependency hashes, not API credentials.
+# Match only the known dependency labels, SHA-1 format, and exact lockfile path.
+[[rules]]
+id = "generic-api-key"
+[[rules.allowlists]]
+condition = "AND"
+regexTarget = "match"
+paths = ['''^ios/Podfile\.lock$''']
+regexes = ['''(?:AppAuth|firebase_auth|FirebaseAuth|FirebaseAuthInterop|GTMAppAuth): [a-f0-9]{40}\s*$''']

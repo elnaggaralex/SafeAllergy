@@ -49,3 +49,31 @@ app.*.map.json
 .tmp_auth_key.p8
 fastlane/report.xml
 .agents/mcp_config.json
+
+# Local Firebase project configuration (generate with flutterfire configure)
+/lib/firebase_options.dart
+/android/app/google-services.json
+/ios/Runner/GoogleService-Info.plist
+/firebase.local.json
+/.firebaserc
+/.firebase/
+
+# Local credentials and signing materials
+.env.*
+!.env.example
+*.p8
+*.p12
+*.pfx
+*.pem
+*.key
+*.jks
+*.keystore
+*.mobileprovision
+*service-account*.json
+*service_account*.json
+application_default_credentials.json
+
+# Generated Fastlane reports and security tooling output
+**/fastlane/report.xml
+/secret-scan*.json
+node_modules/
