@@ -110,22 +110,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get eatWithConfidence => 'تناول طعامك بثقة';
 
   @override
-  String get eatWithConfidenceDesc =>
-      'تصفح القوائم، امسح الملصقات، واكتشف خيارات تناول طعام آمنة مخصصة خصيصاً لملف الحساسية الفريد الخاص بك.';
+  String get onboardingProfileTitle => 'ابدأ بتحديد مسببات الحساسية';
 
   @override
-  String get scanAndVerify => 'امسح وتحقق';
+  String get onboardingProfileDescription =>
+      'حدّد مسببات الحساسية لديك لتخصيص المعلومات التي تظهر لك عند مسح المنتجات وتصفّح قوائم الطعام.';
 
   @override
-  String get scanAndVerifyDesc =>
-      'تحقق فوراً من الباركود الخاص بأي منتج لمعرفة ما إذا كان آمناً لملف الحساسية الخاص بك.';
+  String get onboardingScanTitle => 'امسح باركود المنتج';
 
   @override
-  String get findSafePlaces => 'ابحث عن الأماكن الآمنة';
+  String get onboardingScanDescription =>
+      'قارن معلومات المنتج المتاحة بملف الحساسية لديك، ثم راجع الملصق قبل الشراء.';
 
   @override
-  String get findSafePlacesDesc =>
-      'اكتشف المتاجر والمتاجر القريبة التي تقدم خدمات مخصصة لاحتياجات الحساسية لديك مع قوائم طعام تم التحقق منها.';
+  String get onboardingDirectoryTitle => 'اكتشف أماكن لتناول الطعام';
+
+  @override
+  String get onboardingDirectoryDescription =>
+      'تصفّح المطاعم والمتاجر، واطّلع على قوائم الطعام، واسأل العاملين عن مسببات الحساسية لديك.';
 
   @override
   String get scanProduct => 'امسح المنتج';

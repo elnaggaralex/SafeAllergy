@@ -110,22 +110,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eatWithConfidence => 'Eat with Confidence';
 
   @override
-  String get eatWithConfidenceDesc =>
-      'Browse menus, scan labels, and discover safe dining options personalized just for your unique allergy profile.';
+  String get onboardingProfileTitle => 'Start with your allergies';
 
   @override
-  String get scanAndVerify => 'Scan and Verify';
+  String get onboardingProfileDescription =>
+      'Choose your allergens to personalize the information you see when you scan products and browse menus.';
 
   @override
-  String get scanAndVerifyDesc =>
-      'Instantly verify any product\'s barcode to see if it\'s safe for your profile.';
+  String get onboardingScanTitle => 'Scan a product barcode';
 
   @override
-  String get findSafePlaces => 'Find Safe Places';
+  String get onboardingScanDescription =>
+      'Compare available product information with your allergy profile, then check the label before you buy.';
 
   @override
-  String get findSafePlacesDesc =>
-      'Discover nearby shops and stores offering expert service for your allergy with verified menus.';
+  String get onboardingDirectoryTitle => 'Explore places to eat';
+
+  @override
+  String get onboardingDirectoryDescription =>
+      'Browse restaurants and shops, review menu information, and ask staff about your allergens.';
 
   @override
   String get scanProduct => 'Scan Product';

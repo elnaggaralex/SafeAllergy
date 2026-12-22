@@ -1,9 +1,11 @@
-import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:safe_allergy/l10n/app_localizations.dart';
-import 'package:safe_allergy/services/preferences_service.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:safe_allergy/features/allergy/presentation/pages/allergy_selection_page.dart';
 import 'package:safe_allergy/features/auth/presentation/pages/auth_page.dart';
+import 'package:safe_allergy/l10n/app_localizations.dart';
+import 'package:safe_allergy/services/preferences_service.dart';
+
 import '../widgets/onboarding_content.dart';
 
 class OnboardingPage extends StatefulWidget {
@@ -15,311 +17,141 @@ class OnboardingPage extends StatefulWidget {
 
 class _OnboardingPageState extends State<OnboardingPage> {
   final PageController _pageController = PageController();
-  int _currentPageIndex = 0;
 
-  final Color _primaryColor = const Color(0xFF13EC5B);
-  final Color _backgroundLight = const Color(0xFFF6F8F6);
-  final Color _backgroundDark = const Color(0xFF102216);
-
-  List<Map<String, dynamic>> _getPages(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return [
-      {
-        'title': l10n.eatWithConfidence,
-        'description': l10n.eatWithConfidenceDesc,
-        'widget': _buildFirstScreenImage(),
-      },
-      {
-        'title': l10n.scanAndVerify,
-        'description': l10n.scanAndVerifyDesc,
-        'widget': _buildSecondScreenImage(),
-      },
-      {
-        'title': l10n.findSafePlaces,
-        'description': l10n.findSafePlacesDesc,
-        'widget': _buildThirdScreenImage(),
-      },
-    ];
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
   }
 
-  Widget _buildFirstScreenImage() {
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: Container(
-        width: double.infinity,
-        height: 400,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-          image: const DecorationImage(
-            image: AssetImage('assets/images/onboarding1.jpg'),
-            fit: BoxFit.cover,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.05),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSecondScreenImage() {
-    return Padding(
-      padding: const EdgeInsets.all(24.0),
-      child: AspectRatio(
-        aspectRatio: 1,
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
-            image: const DecorationImage(
-              image: AssetImage('assets/images/onboarding2.jpg'),
-              fit: BoxFit.contain,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildThirdScreenImage() {
-    return Padding(
-      padding: const EdgeInsets.all(32.0),
-      child: AspectRatio(
-        aspectRatio: 1,
-        child: Container(
-          decoration: BoxDecoration(
-            color: _primaryColor.withValues(alpha: 0.1),
-            shape: BoxShape.circle,
-          ),
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              Container(
-                width: 220,
-                height: 220,
-                decoration: BoxDecoration(
-                  color: Theme.of(context).brightness == Brightness.dark
-                      ? Colors.grey[800]
-                      : Colors.white,
-                  borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: _primaryColor.withValues(alpha: 0.2)),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.1),
-                      blurRadius: 15,
-                    ),
-                  ],
-                ),
-                child: Stack(
-                  children: [
-                    Positioned(
-                      top: 40,
-                      left: 60,
-                      child: Icon(Icons.location_on, color: _primaryColor, size: 40),
-                    ),
-                    Positioned(
-                      bottom: 60,
-                      right: 40,
-                      child: Icon(Icons.location_on, color: _primaryColor.withValues(alpha: 0.6), size: 30),
-                    ),
-                  ],
-                ),
-              ),
-              Positioned(
-                bottom: 20,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).brightness == Brightness.dark
-                        ? Colors.grey[700]
-                        : Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border(left: BorderSide(color: _primaryColor, width: 4)),
-                    boxShadow: [
-                      BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 10),
-                    ],
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(6),
-                        decoration: BoxDecoration(
-                          color: _primaryColor.withValues(alpha: 0.2),
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        child: Icon(Icons.store, color: _primaryColor, size: 16),
-                      ),
-                      const SizedBox(width: 8),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(width: 60, height: 8, decoration: BoxDecoration(color: Colors.grey[300], borderRadius: BorderRadius.circular(4))),
-                          const SizedBox(height: 4),
-                          Container(width: 40, height: 6, decoration: BoxDecoration(color: Colors.grey[200], borderRadius: BorderRadius.circular(4))),
-                        ],
-                      ),
-                      const SizedBox(width: 16),
-                      Icon(Icons.verified_user, color: _primaryColor),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  void _onNext() {
-    if (_currentPageIndex < 2) {
-      _pageController.nextPage(
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
-      );
-    } else {
-      PreferencesService.hasSeenOnboarding = true;
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (context) => const AllergySelectionPage()),
-      );
-    }
-  }
-
-  void _onSkip() {
+  void _finish() {
     PreferencesService.hasSeenOnboarding = true;
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (context) => const AllergySelectionPage()),
+      MaterialPageRoute(builder: (_) => const AllergySelectionPage()),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    var isDark = Theme.of(context).brightness == Brightness.dark;
-    var bgColor = isDark ? _backgroundDark : _backgroundLight;
-    var textColor = isDark ? Colors.white : const Color(0xFF111813);
-    var subTextColor = isDark ? Colors.grey[400]! : const Color(0xFF4B5563);
-    var pages = _getPages(context);
     final l10n = AppLocalizations.of(context)!;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final background = isDark
+        ? const Color(0xFF172821)
+        : const Color(0xFFF8F7F1);
+    final foreground = isDark
+        ? const Color(0xFFF8F7F1)
+        : const Color(0xFF182E24);
+    final secondary = isDark
+        ? const Color(0xFFC1D0C5)
+        : const Color(0xFF4D6056);
+    final accent = isDark ? const Color(0xFFBCE5BF) : const Color(0xFF21553F);
+    final buttonText = isDark ? const Color(0xFF172821) : Colors.white;
+    final canSignIn = FirebaseAuth.instance.currentUser == null;
+    final pages = [
+      (l10n.onboardingProfileTitle, l10n.onboardingProfileDescription),
+      (l10n.onboardingScanTitle, l10n.onboardingScanDescription),
+      (l10n.onboardingDirectoryTitle, l10n.onboardingDirectoryDescription),
+    ];
 
-    return Scaffold(
-      backgroundColor: bgColor,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        actions: [
-          TextButton(
-            onPressed: _onSkip,
-            child: Text(
-              l10n.skip,
-              style: TextStyle(
-                color: isDark ? Colors.grey[400] : Colors.grey[600],
-                fontWeight: FontWeight.w600,
-                fontSize: 16,
-              ),
-            ),
-          ),
-          const SizedBox(width: 8),
-        ],
-      ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: PageView.builder(
-                controller: _pageController,
-                onPageChanged: (index) {
-                  setState(() => _currentPageIndex = index);
-                },
-                itemCount: pages.length,
-                itemBuilder: (context, index) {
-                  final page = pages[index];
-                  return OnboardingContent(
-                    title: page['title'],
-                    description: page['description'],
-                    widget: page['widget'] as Widget,
-                    textColor: textColor,
-                    subTextColor: subTextColor,
-                  );
-                },
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(24.0),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+      child: Scaffold(
+        backgroundColor: background,
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 500),
               child: Column(
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: List.generate(
-                      pages.length,
-                      (index) => Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 4),
-                        height: 8,
-                        width: _currentPageIndex == index ? 24 : 8,
-                        decoration: BoxDecoration(
-                          color: _currentPageIndex == index
-                              ? _primaryColor
-                              : (isDark ? Colors.grey[700] : Colors.grey[300]),
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 32),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 56,
-                    child: ElevatedButton(
-                      onPressed: _onNext,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: _primaryColor,
-                        foregroundColor: const Color(0xFF102216),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                        elevation: 0,
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            _currentPageIndex == 2 ? l10n.getStarted : l10n.next,
-                            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(24, 4, 16, 8),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 34,
+                          height: 34,
+                          decoration: BoxDecoration(
+                            color: accent,
+                            borderRadius: BorderRadius.circular(11),
                           ),
-                          const SizedBox(width: 8),
-                          const Icon(Icons.arrow_forward),
-                        ],
-                      ),
+                          child: Icon(
+                            Icons.shield_outlined,
+                            size: 21,
+                            color: buttonText,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            'SafeAllergy',
+                            textDirection: TextDirection.ltr,
+                            textAlign:
+                                Directionality.of(context) == TextDirection.rtl
+                                ? TextAlign.right
+                                : TextAlign.left,
+                            style: TextStyle(
+                              color: foreground,
+                              fontSize: 17,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: _finish,
+                          style: TextButton.styleFrom(
+                            foregroundColor: secondary,
+                            minimumSize: const Size(48, 48),
+                          ),
+                          child: Text(l10n.skip),
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 16),
-                  if (FirebaseAuth.instance.currentUser == null)
-                    TextButton(
-                      onPressed: () {
-                        Navigator.of(context).push(
-                          MaterialPageRoute(builder: (context) => const AuthPage()),
+                  Expanded(
+                    child: PageView.builder(
+                      controller: _pageController,
+                      itemCount: pages.length,
+                      itemBuilder: (context, index) {
+                        final (title, description) = pages[index];
+                        final isLast = index == pages.length - 1;
+                        return OnboardingContent(
+                          index: index,
+                          count: pages.length,
+                          title: title,
+                          description: description,
+                          foreground: foreground,
+                          secondary: secondary,
+                          accent: accent,
+                          buttonText: buttonText,
+                          actionLabel: isLast ? l10n.getStarted : l10n.next,
+                          onContinue: isLast
+                              ? _finish
+                              : () {
+                                  if (MediaQuery.disableAnimationsOf(context)) {
+                                    _pageController.jumpToPage(index + 1);
+                                    return;
+                                  }
+                                  _pageController.animateToPage(
+                                    index + 1,
+                                    duration: const Duration(milliseconds: 320),
+                                    curve: Curves.easeOutCubic,
+                                  );
+                                },
+                          onSignIn: canSignIn
+                              ? () => Navigator.of(context).push(
+                                  MaterialPageRoute(
+                                    builder: (_) => const AuthPage(),
+                                  ),
+                                )
+                              : null,
                         );
                       },
-                      child: RichText(
-                        text: TextSpan(
-                          style: TextStyle(
-                            color: isDark ? Colors.grey[400] : Colors.grey[600],
-                            fontWeight: FontWeight.w600,
-                            fontFamily: 'Inter',
-                          ),
-                          children: [
-                            TextSpan(text: '${l10n.alreadyHaveAccount} '),
-                            TextSpan(text: l10n.logInText, style: TextStyle(color: _primaryColor)),
-                          ],
-                        ),
-                      ),
                     ),
+                  ),
                 ],
               ),
             ),
-          ],
+          ),
         ),
       ),
     );

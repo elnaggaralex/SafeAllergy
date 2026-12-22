@@ -290,35 +290,41 @@ abstract class AppLocalizations {
   /// **'Eat with Confidence'**
   String get eatWithConfidence;
 
-  /// No description provided for @eatWithConfidenceDesc.
+  /// No description provided for @onboardingProfileTitle.
   ///
   /// In en, this message translates to:
-  /// **'Browse menus, scan labels, and discover safe dining options personalized just for your unique allergy profile.'**
-  String get eatWithConfidenceDesc;
+  /// **'Start with your allergies'**
+  String get onboardingProfileTitle;
 
-  /// No description provided for @scanAndVerify.
+  /// No description provided for @onboardingProfileDescription.
   ///
   /// In en, this message translates to:
-  /// **'Scan and Verify'**
-  String get scanAndVerify;
+  /// **'Choose your allergens to personalize the information you see when you scan products and browse menus.'**
+  String get onboardingProfileDescription;
 
-  /// No description provided for @scanAndVerifyDesc.
+  /// No description provided for @onboardingScanTitle.
   ///
   /// In en, this message translates to:
-  /// **'Instantly verify any product\'s barcode to see if it\'s safe for your profile.'**
-  String get scanAndVerifyDesc;
+  /// **'Scan a product barcode'**
+  String get onboardingScanTitle;
 
-  /// No description provided for @findSafePlaces.
+  /// No description provided for @onboardingScanDescription.
   ///
   /// In en, this message translates to:
-  /// **'Find Safe Places'**
-  String get findSafePlaces;
+  /// **'Compare available product information with your allergy profile, then check the label before you buy.'**
+  String get onboardingScanDescription;
 
-  /// No description provided for @findSafePlacesDesc.
+  /// No description provided for @onboardingDirectoryTitle.
   ///
   /// In en, this message translates to:
-  /// **'Discover nearby shops and stores offering expert service for your allergy with verified menus.'**
-  String get findSafePlacesDesc;
+  /// **'Explore places to eat'**
+  String get onboardingDirectoryTitle;
+
+  /// No description provided for @onboardingDirectoryDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse restaurants and shops, review menu information, and ask staff about your allergens.'**
+  String get onboardingDirectoryDescription;
 
   /// No description provided for @scanProduct.
   ///
