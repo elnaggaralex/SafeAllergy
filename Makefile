@@ -19,7 +19,17 @@ setup:
 	flutter pub get
 	cd ios && pod install
 
-build:
+build: build-android build-ios
+
+build-android:
+	@echo "$(BLUE)Building Android App Bundle (AAB)...$(NC)"
+	flutter build appbundle --release
+
+build-apk:
+	@echo "$(BLUE)Building Android APK...$(NC)"
+	flutter build apk --release
+
+build-ios:
 	@echo "$(BLUE)Building iOS IPA...$(NC)"
 	flutter build ipa --release --export-options-plist=ios/ExportOptions.plist
 
